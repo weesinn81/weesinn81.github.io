@@ -5,9 +5,9 @@ const me=document.currentScript,c=me.dataset.c,url='https://weesinn81.github.io/
 const note=()=>{try{localStorage.setItem('tsk:last',JSON.stringify({c,h:location.hash.slice(1),t:Date.now()}))}catch(e){}};
 note();addEventListener('hashchange',note);addEventListener('scroll',(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(note,800)}})(),{passive:true});
 // ---------- 字放大：标准、大、特大，三段轮流，每门课都记得 ----------
-// 网址后面带 ?big 的（给长辈的链接），第一次打开就是大字。
+// 平常都是标准大小，自己按了才会变大。
 const SZ=[1,1.22,1.5],NM=['字放大','字再大','字变回标准'],px=/^(jp|malay|phys)$/.test(c),own=c==='fresh';
-let lv=0;try{const v=localStorage.getItem('tsk:fs');lv=v==null?(/[?&]big\b/.test(location.search)?1:0):+v||0}catch(e){}
+let lv=0;try{const v=localStorage.getItem('tsk:fs');lv=+v||0}catch(e){}
 const base=parseFloat(getComputedStyle(document.body).fontSize)||16;
 const size=()=>{const k=SZ[lv],r=document.documentElement;r.dataset.big=lv;
   if(own)return;
@@ -27,7 +27,7 @@ if(!own){
 }
 if(url){
   const b=document.createElement('button');b.type='button';b.textContent='复制链接';b.title='复制这门课的链接';
-  b.onclick=async()=>{const u=clean?url+c+'/'+(lv?'?big':''):url+'#c-'+c;let ok=true;try{await navigator.clipboard.writeText(u)}catch(e){ok=false}
+  b.onclick=async()=>{const u=clean?url+c+'/':url+'#c-'+c;let ok=true;try{await navigator.clipboard.writeText(u)}catch(e){ok=false}
     b.textContent=ok?'已复制':u;setTimeout(()=>b.textContent='复制链接',ok?2500:15000)};
   R.appendChild(b);
 }
