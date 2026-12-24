@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微积分通识课</title>
+<meta name="description" content="车速表在求导，里程表在求积分，从这两个表开始。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="微积分通识课">
+<meta property="og:description" content="车速表在求导，里程表在求积分，从这两个表开始。">
+<meta property="og:url" content="https://weesinn81.github.io/calc/">
+<meta property="og:image" content="https://weesinn81.github.io/media/calc.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/calc-icon.png">
+<link rel="apple-touch-icon" href="../media/calc-icon.png">
+<meta name="apple-mobile-web-app-title" content="微积分">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">微积分<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="tl" href="#tools">工具</a>
+  <a class="tl" href="#glossary">术语</a>
+</header>
+<div id="shade"></div>
+
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#tools" data-v="tools">实验室</a>
+  <a href="#quiz" data-v="quiz">全部自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+
+<main id="main">
+
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 四十九章</div>
+  <h1>微积分通识课</h1>
+  <p class="lead">每辆车的仪表板上都有微积分：车速表在求导数，里程表在求积分。这门课从这两个表出发，一路走到梯度和人工智能。只要会加减乘除和一点代数，就可以开始。</p>
+  <div class="facts">
+    <div><b>49</b>章正文</div>
+    <div><b id="nk">78</b>道跟着算的例题</div>
+    <div><b id="nq">147</b>道自测题</div>
+    <div><b id="ng">0</b>条术语</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin:10px 0 0" id="progtxt"></p>
+  <div id="bar"><i></i></div>
+  <div class="resume" id="resume" hidden></div>
+
+  <h2>先拉一拉时间</h2>
+  <p>同一趟车的两张图。上图的<b class="o">斜率</b>，就是下图的高度；下图的<b class="a">面积</b>，就是上图的高度。整门课都在说这一件事。</p>
+  <div class="tool" data-lab="twin"></div>
+
+  <h2>从哪里开始</h2>
+  <div class="paths" id="paths"></div>
+
+  <h2>全部章节</h2>
+  <div class="route" id="route"></div>
+  <p class="note">这门课给成人自学用。例题的算式一步一步藏起来，先自己想，再翻开。药物、疫情、刹车和保险的例子只示范数学，不能代替专业意见。学习进度、答题记录和读到的位置会自动记住，下次在这台设备打开就接着读。</p>
+</section>
+
+<section class="view" id="view-ch" hidden></section>
+
+<section class="view" id="view-tools" hidden>
+  <div class="kicker">工具</div>
+  <h1>实验室</h1>
+  <p class="lead">全部互动工具集中在这里。拉一拉滑杆，先猜会怎样，再看结果。</p>
+
+  <h2>基本练习</h2>
+  <section class="tool">
+    <h2>求导快练</h2>
+    <p>随机出题，错的选项都是常犯的错。</p>
+    <div data-lab="drill"></div>
+  </section>
+  <section class="tool">
+    <h2>该用哪条法则</h2>
+    <p>只练第一眼的判断。对应第 11 章。</p>
+    <div data-lab="rulepick"></div>
+  </section>
+  <section class="tool">
+    <h2>该用哪种积分办法</h2>
+    <p>换元、分部、部分分式，还是别的？对应第 27 章。</p>
+    <div data-lab="intpick"></div>
+  </section>
+  <section class="tool">
+    <h2>求导机</h2>
+    <p>输入任何函数，看答案和用到的法则。</p>
+    <div data-lab="diffm"></div>
+  </section>
+  <section class="tool">
+    <h2>公式速查</h2>
+    <p>输入“链式”“体积”“sin”都可以。</p>
+    <div data-lab="lookup"></div>
+  </section>
+  <section class="tool">
+    <h2>生活里的练习</h2>
+    <p>新闻、区间测速、电表、水库。</p>
+    <div data-lab="cases"></div>
+  </section>
+
+  <h2>极限与导数</h2>
+  <section class="tool">
+    <h2>走近看看</h2>
+    <p>八个函数，一步步走近。对应第 5 章。</p>
+    <div data-lab="limit"></div>
+  </section>
+  <section class="tool">
+    <h2>极限判断树</h2>
+    <p>代进去以后，下一步该做什么？对应第 6 章。</p>
+    <div data-lab="walk" data-opt='{"k":"lim"}'></div>
+  </section>
+  <section class="tool">
+    <h2>ε 和 δ 的合约</h2>
+    <p>对方开误差，你给范围。对应第 8 章。</p>
+    <div data-lab="eps"></div>
+  </section>
+  <section class="tool">
+    <h2>割线变切线</h2>
+    <p>拉近两个点。对应第 9 章。</p>
+    <div data-lab="secant"></div>
+  </section>
+  <section class="tool">
+    <h2>画图机</h2>
+    <p>输入函数，同时看 f、f′、f″。</p>
+    <div data-lab="graph" data-opt='{"f":"x^3-3x","m":"1"}'></div>
+  </section>
+  <section class="tool">
+    <h2>滑下来的梯子</h2>
+    <p>脚匀速，头越来越快。对应第 14 章。</p>
+    <div data-lab="ladder"></div>
+  </section>
+  <section class="tool">
+    <h2>折盒子</h2>
+    <p>剪多大，装最多？对应第 19 章。</p>
+    <div data-lab="optbox"></div>
+  </section>
+  <section class="tool">
+    <h2>牛顿法</h2>
+    <p>看它收敛，也看它失手。对应第 21 章。</p>
+    <div data-lab="newton"></div>
+  </section>
+  <section class="tool">
+    <h2>定价和利润</h2>
+    <p>边际收入等于边际成本。对应第 22 章。</p>
+    <div data-lab="profit"></div>
+  </section>
+
+  <h2>积分</h2>
+  <section class="tool">
+    <h2>切条求积</h2>
+    <p>五种办法比一比。对应第 23、28 章。</p>
+    <div data-lab="riemann"></div>
+  </section>
+  <section class="tool">
+    <h2>太阳能的一天</h2>
+    <p>千瓦是高度，度数是面积。对应第 23 章。</p>
+    <div data-lab="solar"></div>
+  </section>
+  <section class="tool">
+    <h2>积分判断树</h2>
+    <p>看到一题，先试哪一招？对应第 27 章。</p>
+    <div data-lab="walk" data-opt='{"k":"int"}'></div>
+  </section>
+  <section class="tool">
+    <h2>无限长的面积</h2>
+    <p>什么时候收得住？对应第 29 章。</p>
+    <div data-lab="imp"></div>
+  </section>
+  <section class="tool">
+    <h2>切片算体积</h2>
+    <p>球、圆锥和碗。对应第 30 章。</p>
+    <div data-lab="solid"></div>
+  </section>
+  <section class="tool">
+    <h2>刹车距离</h2>
+    <p>反应加刹车。对应第 32 章。</p>
+    <div data-lab="brake"></div>
+  </section>
+  <section class="tool">
+    <h2>钟形曲线</h2>
+    <p>面积就是概率。对应第 33 章。</p>
+    <div data-lab="normal"></div>
+  </section>
+
+  <h2>微分方程</h2>
+  <section class="tool">
+    <h2>斜率场与欧拉法</h2>
+    <p>五条方程，看解怎样走。对应第 34 章。</p>
+    <div data-lab="odef"></div>
+  </section>
+  <section class="tool">
+    <h2>药在体内</h2>
+    <p>半衰期和间隔。对应第 35 章。</p>
+    <div data-lab="dose"></div>
+  </section>
+  <section class="tool">
+    <h2>疫情模型</h2>
+    <p>拉平曲线。对应第 36 章。</p>
+    <div data-lab="sir"></div>
+  </section>
+  <section class="tool">
+    <h2>弹簧和阻尼</h2>
+    <p>找出刚刚好的那一点。对应第 37 章。</p>
+    <div data-lab="spring"></div>
+  </section>
+
+  <h2>级数与多元</h2>
+  <section class="tool">
+    <h2>一项一项加</h2>
+    <p>六个级数，谁收敛？对应第 38 章。</p>
+    <div data-lab="partial"></div>
+  </section>
+  <section class="tool">
+    <h2>泰勒多项式</h2>
+    <p>次方越高，贴得越远。对应第 39 章。</p>
+    <div data-lab="taylor"></div>
+  </section>
+  <section class="tool">
+    <h2>波的拼图</h2>
+    <p>用正弦波叠出方波。对应第 40 章。</p>
+    <div data-lab="fourier"></div>
+  </section>
+  <section class="tool">
+    <h2>极坐标</h2>
+    <p>扫过的面积。对应第 41 章。</p>
+    <div data-lab="polar"></div>
+  </section>
+  <section class="tool">
+    <h2>等高线与梯度</h2>
+    <p>四种地形。对应第 42 章。</p>
+    <div data-lab="contour"></div>
+  </section>
+  <section class="tool">
+    <h2>梯度下降</h2>
+    <p>机器怎样学习。对应第 43 章。</p>
+    <div data-lab="descent"></div>
+  </section>
+  <section class="tool">
+    <h2>带条件的最大值</h2>
+    <p>两支箭什么时候同方向？对应第 44 章。</p>
+    <div data-lab="lagr"></div>
+  </section>
+  <section class="tool">
+    <h2>顺风逆风</h2>
+    <p>线积分和格林定理。对应第 46 章。</p>
+    <div data-lab="field"></div>
+  </section>
+  <section class="tool">
+    <h2>量一块地</h2>
+    <p>点几个角，算出面积。对应第 47 章。</p>
+    <div data-lab="shoelace"></div>
+  </section>
+</section>
+
+<section class="view" id="view-quiz" hidden>
+  <div class="kicker">检查自己</div>
+  <h1>全部自测题</h1>
+  <p class="lead">每章三道，选完立刻显示解析。题目只考正文讲过的内容。</p>
+  <p class="score"><span id="score"></span>　<button class="btn ghost" type="button" id="resetq" style="padding:3px 12px;font-size:.84rem">清空答题记录</button></p>
+  <div id="quizall"></div>
+</section>
+
+<section class="view" id="view-glossary" hidden>
+  <div class="kicker">查一查</div>
+  <h1>术语表</h1>
+  <p class="lead">中文、英文对照，部分附马来文，用一句大白话解释。</p>
+  <input id="gq" type="search" placeholder="输入中文、英文或马来文查找" aria-label="查找术语">
+  <div id="glist"></div>
+</section>
+
+</main>
+</div>
+
+<script src="../up.js" data-c="calc"></script>
+<script src="../mark.js" data-k="calc"></script>
+<script src="tex.js"></script>
+<script src="cas.js"></script>
+<script src="core.js"></script>
+<script src="figs.js"></script>
+<script src="tools.js"></script>
+<script src="c1.js"></script>
+<script src="c2.js"></script>
+<script src="c3.js"></script>
+<script src="c4.js"></script>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公司金融与估值通识课</title>
+<meta name="description" content="机器该不该买，借多少才安全，一间面包厂值多少钱。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="公司金融与估值通识课">
+<meta property="og:description" content="机器该不该买，借多少才安全，一间面包厂值多少钱。">
+<meta property="og:url" content="https://weesinn81.github.io/corp/">
+<meta property="og:image" content="https://weesinn81.github.io/media/corp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/corp-icon.png">
+<link rel="apple-touch-icon" href="../media/corp-icon.png">
+<meta name="apple-mobile-web-app-title" content="公司金融">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">公司金融与估值<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="tl" href="#tools">工具</a>
+  <a class="tl" href="#glossary">术语</a>
+</header>
+<div id="shade"></div>
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#tools" data-v="tools">实验室</a>
+  <a href="#quiz" data-v="quiz">全部自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+<main id="main">
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 四十章</div>
+  <h1>公司金融与估值通识课</h1>
+  <p class="lead">一台机器该不该买，借多少才安全，一间面包厂值多少钱？这门课用一个屋顶光伏项目、一间面包厂和一间茶饮店，从“今天的一块钱”讲到收购和上市。每一步都有数字，每个数字都能自己拉动。</p>
+  <div class="facts">
+    <div><b>40</b>章正文</div>
+    <div><b>33</b>个计算工具和练习</div>
+    <div><b id="nq">120</b>道自测题</div>
+    <div><b id="ng">96</b>条术语</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin:10px 0 0" id="progtxt"></p>
+  <div id="bar"><i></i></div>
+  <div class="resume" id="resume" hidden></div>
+  <h2>先算一个项目</h2>
+  <p>拉动滑杆：这台机器值不值得买？绿色是进来的钱，赭色是付出去的。</p>
+  <div class="tool" data-lab="npvlab"></div>
+  <h2>从哪里开始</h2>
+  <div class="paths" id="paths"></div>
+  <h2>全部章节</h2>
+  <div class="route" id="route"></div>
+  <p class="note">这门课给成人自学用，例子里的公司都是虚构的，市场数据截至 2026 年 12 月。内容不是投资建议；买卖公司、报税和正式估值，请找有执照的专业人士。 学习进度、答题记录和读到的位置会自动记住，下次在这台设备打开就接着读。</p>
+</section>
+<section class="view" id="view-ch" hidden></section>
+<section class="view" id="view-tools" hidden>
+  <div class="kicker">工具</div>
+  <h1>实验室</h1>
+  <p class="lead">全部互动工具集中在这里。先猜会怎样，再动手看结果。</p>
+
+  <h2>钱和时间</h2>
+  <section class="tool">
+    <h2>现值和终值</h2>
+    <p> <a href="#pv">第 3 章</a></p>
+    <div data-lab="tvm"></div>
+  </section>
+  <section class="tool">
+    <h2>房贷和提早还款</h2>
+    <p> <a href="#annuity">第 4 章</a></p>
+    <div data-lab="loan"></div>
+  </section>
+  <section class="tool">
+    <h2>自由现金流</h2>
+    <p> <a href="#cash">第 2 章</a></p>
+    <div data-lab="fcf"></div>
+  </section>
+
+  <h2>项目</h2>
+  <section class="tool">
+    <h2>净现值</h2>
+    <p>机器值不值得买？ <a href="#npv">第 6 章</a></p>
+    <div data-lab="npvlab"></div>
+  </section>
+  <section class="tool">
+    <h2>内部收益率</h2>
+    <p>两个答案的矿场。 <a href="#irr">第 7 章</a></p>
+    <div data-lab="irrlab"></div>
+  </section>
+  <section class="tool">
+    <h2>钱不够，选哪几个</h2>
+    <p> <a href="#payback">第 8 章</a></p>
+    <div data-lab="ration"></div>
+  </section>
+  <section class="tool">
+    <h2>屋顶光伏</h2>
+    <p>改成你自己的数字。 <a href="#solarp">第 10 章</a></p>
+    <div data-lab="solar"></div>
+  </section>
+  <section class="tool">
+    <h2>跑四千次</h2>
+    <p>亏钱的机会有几成？ <a href="#sens">第 11 章</a></p>
+    <div data-lab="monte"></div>
+  </section>
+  <section class="tool">
+    <h2>先试点</h2>
+    <p>弹性值多少？ <a href="#realopt">第 12 章</a></p>
+    <div data-lab="pilot"></div>
+  </section>
+
+  <h2>风险和资本成本</h2>
+  <section class="tool">
+    <h2>分散</h2>
+    <p> <a href="#risk">第 13 章</a></p>
+    <div data-lab="divlab"></div>
+  </section>
+  <section class="tool">
+    <h2>贝塔</h2>
+    <p>去掉和加回债务。 <a href="#beta">第 14 章</a></p>
+    <div data-lab="betalab"></div>
+  </section>
+  <section class="tool">
+    <h2>股本成本</h2>
+    <p> <a href="#coe">第 15 章</a></p>
+    <div data-lab="kebuild"></div>
+  </section>
+  <section class="tool">
+    <h2>WACC 和 ROIC</h2>
+    <p> <a href="#wacc">第 16 章</a></p>
+    <div data-lab="waccl"></div>
+  </section>
+  <section class="tool">
+    <h2>杠杆</h2>
+    <p> <a href="#capstr">第 19 章</a></p>
+    <div data-lab="lever"></div>
+  </section>
+
+  <h2>集资和周转</h2>
+  <section class="tool">
+    <h2>还不还得起</h2>
+    <p>DSCR 压力测试。 <a href="#debt">第 17 章</a></p>
+    <div data-lab="dscr"></div>
+  </section>
+  <section class="tool">
+    <h2>优先清算权</h2>
+    <p>公司卖掉时怎样分。 <a href="#equity">第 18 章</a></p>
+    <div data-lab="liqpref"></div>
+  </section>
+  <section class="tool">
+    <h2>现金周期</h2>
+    <p> <a href="#wc">第 20 章</a></p>
+    <div data-lab="ccc"></div>
+  </section>
+  <section class="tool">
+    <h2>可持续增长</h2>
+    <p> <a href="#growthfin">第 22 章</a></p>
+    <div data-lab="sgr"></div>
+  </section>
+  <section class="tool">
+    <h2>稀释和股份池</h2>
+    <p> <a href="#startup">第 32 章</a></p>
+    <div data-lab="capt"></div>
+  </section>
+
+  <h2>估值</h2>
+  <section class="tool">
+    <h2>现金流折现</h2>
+    <p>晨光烘焙值多少？ <a href="#dcf">第 25 章</a></p>
+    <div data-lab="dcflab"></div>
+  </section>
+  <section class="tool">
+    <h2>终值和增长</h2>
+    <p> <a href="#tv">第 26 章</a></p>
+    <div data-lab="tvlab"></div>
+  </section>
+  <section class="tool">
+    <h2>走到股权</h2>
+    <p> <a href="#ev2eq">第 27 章</a></p>
+    <div data-lab="bridgelab"></div>
+  </section>
+  <section class="tool">
+    <h2>合理市盈率</h2>
+    <p> <a href="#multiple">第 28 章</a></p>
+    <div data-lab="pelab"></div>
+  </section>
+  <section class="tool">
+    <h2>挑同行</h2>
+    <p> <a href="#comps">第 29 章</a></p>
+    <div data-lab="compslab"></div>
+  </section>
+  <section class="tool">
+    <h2>利润正常化</h2>
+    <p> <a href="#sme">第 31 章</a></p>
+    <div data-lab="normal"></div>
+  </section>
+  <section class="tool">
+    <h2>银行的市净率</h2>
+    <p> <a href="#special">第 33 章</a></p>
+    <div data-lab="pbk"></div>
+  </section>
+
+  <h2>大交易和判断</h2>
+  <section class="tool">
+    <h2>收购值不值</h2>
+    <p> <a href="#ma">第 34 章</a></p>
+    <div data-lab="malab"></div>
+  </section>
+  <section class="tool">
+    <h2>杠杆收购</h2>
+    <p> <a href="#lbo">第 35 章</a></p>
+    <div data-lab="lbolab"></div>
+  </section>
+  <section class="tool">
+    <h2>看招股书</h2>
+    <p> <a href="#ipo">第 36 章</a></p>
+    <div data-lab="list" data-opt='{"k":"ipo"}'></div>
+  </section>
+  <section class="tool">
+    <h2>汇率避险</h2>
+    <p> <a href="#hedge">第 37 章</a></p>
+    <div data-lab="hedgelab"></div>
+  </section>
+  <section class="tool">
+    <h2>经济利润</h2>
+    <p> <a href="#gov">第 38 章</a></p>
+    <div data-lab="eva"></div>
+  </section>
+  <section class="tool">
+    <h2>看穿估值的把戏</h2>
+    <p> <a href="#bias">第 39 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"trick"}'></div>
+  </section>
+  <section class="tool">
+    <h2>给一间公司估价</h2>
+    <p>把整门课用一次。 <a href="#capstone2">第 40 章</a></p>
+    <div data-lab="case" data-opt='{"k":"value"}'></div>
+  </section>
+</section>
+<section class="view" id="view-quiz" hidden>
+  <div class="kicker">检查自己</div>
+  <h1>全部自测题</h1>
+  <p class="lead">每章三道，选完立刻显示解析。题目只考正文讲过的内容。</p>
+  <p class="score"><span id="score"></span>　<button class="btn ghost" type="button" id="resetq" style="padding:3px 12px;font-size:.84rem">清空答题记录</button></p>
+  <div id="quizall"></div>
+</section>
+<section class="view" id="view-glossary" hidden>
+  <div class="kicker">查一查</div>
+  <h1>术语表</h1>
+  <p class="lead">中文、英文对照，用一句大白话解释。</p>
+  <input id="gq" type="search" placeholder="输入中文或英文查找" aria-label="查找术语">
+  <div id="glist"></div>
+</section>
+</main>
+</div>
+<script src="../up.js" data-c="corp"></script>
+<script src="../mark.js" data-k="gongsi"></script>
+<script src="tex.js"></script>
+<script src="core.js"></script>
+<script src="figs.js"></script>
+<script src="tools.js"></script>
+<script src="content.js"></script>
+<script src="site.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

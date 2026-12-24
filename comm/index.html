@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>马来西亚民商法与合同法通识课</title>
+<meta name="description" content="从一张订单讲到公司清盘，看懂合约，收得到钱。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="马来西亚民商法与合同法通识课">
+<meta property="og:description" content="从一张订单讲到公司清盘，看懂合约，收得到钱。">
+<meta property="og:url" content="https://weesinn81.github.io/comm/">
+<meta property="og:image" content="https://weesinn81.github.io/media/comm.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/comm-icon.png">
+<link rel="apple-touch-icon" href="../media/comm-icon.png">
+<meta name="apple-mobile-web-app-title" content="民商法">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">马来西亚民商法与合同法<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="tl" href="#tools">工具</a>
+  <a class="tl" href="#glossary">术语</a>
+</header>
+<div id="shade"></div>
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#tools" data-v="tools">实验室</a>
+  <a href="#quiz" data-v="quiz">全部自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+<main id="main">
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 四十三章</div>
+  <h1>马来西亚民商法与合同法通识课</h1>
+  <p class="lead">报价、签名、交货、收款、合伙、贷款、翻脸：做生意的每一步，背后都有一条规矩。这门课从一张订单讲到公司清盘，教你看懂合约、改好合约、收得到钱，也知道什么时候该请律师。</p>
+  <div class="facts">
+    <div><b>43</b>章正文</div>
+    <div><b>26</b>个工具和练习</div>
+    <div><b id="nq">129</b>道自测题</div>
+    <div><b id="ng">103</b>条术语</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin:10px 0 0" id="progtxt"></p>
+  <div id="bar"><i></i></div>
+  <div class="resume" id="resume" hidden></div>
+  <h2>先拿红笔改一条</h2>
+  <p>下面都是合约里常见的写法。哪一个改法，两边都肯签，出事又站得住？</p>
+  <div class="tool" data-lab="redpen"></div>
+  <h2>从哪里开始</h2>
+  <div class="paths" id="paths"></div>
+  <h2>全部章节</h2>
+  <div class="route" id="route"></div>
+  <p class="note">这门课给成人自学用，讲的是一般情形，内容截至 2026 年 12 月，不是法律意见。遇到大金额、个人担保、清盘信或法庭文件，请找有执照的律师。 学习进度、答题记录和读到的位置会自动记住，下次在这台设备打开就接着读。</p>
+</section>
+<section class="view" id="view-ch" hidden></section>
+<section class="view" id="view-tools" hidden>
+  <div class="kicker">工具</div>
+  <h1>实验室</h1>
+  <p class="lead">全部互动工具集中在这里。先猜会怎样，再动手看结果。</p>
+
+  <h2>签约之前</h2>
+  <section class="tool">
+    <h2>红笔改条款</h2>
+    <p>七条常见的坏条款。 <a href="#negotiate">第 14 章</a></p>
+    <div data-lab="redpen"></div>
+  </section>
+  <section class="tool">
+    <h2>二十个条款</h2>
+    <p>管什么、怎样写、要小心什么。 <a href="#clauses">第 13 章</a></p>
+    <div data-lab="clause"></div>
+  </section>
+  <section class="tool">
+    <h2>签约前十件事</h2>
+    <p>一样一样打勾。 <a href="#life">第 3 章</a></p>
+    <div data-lab="list" data-opt='{"k":"presign"}'></div>
+  </section>
+  <section class="tool">
+    <h2>这算要约吗</h2>
+    <p>要约、承诺、反要约。 <a href="#offer">第 4 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"bind"}'></div>
+  </section>
+  <section class="tool">
+    <h2>有效、可撤销、无效</h2>
+    <p>八种情形。 <a href="#illegal">第 9 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"voidq"}'></div>
+  </section>
+  <section class="tool">
+    <h2>先看哪部法律</h2>
+    <p> <a href="#map">第 1 章</a></p>
+    <div data-lab="acts"></div>
+  </section>
+  <section class="tool">
+    <h2>印花税估算</h2>
+    <p> <a href="#taxdoc">第 39 章</a></p>
+    <div data-lab="stamp"></div>
+  </section>
+
+  <h2>做的时候</h2>
+  <section class="tool">
+    <h2>会后电邮</h2>
+    <p>三分钟写好，可以复制。 <a href="#proof">第 40 章</a></p>
+    <div data-lab="evidence"></div>
+  </section>
+  <section class="tool">
+    <h2>改正通知</h2>
+    <p>填五格，写成一封信。 <a href="#breach">第 16 章</a></p>
+    <div data-lab="notice"></div>
+  </section>
+  <section class="tool">
+    <h2>抽样验货</h2>
+    <p>抽几件才分得出好坏？ <a href="#goods">第 21 章</a></p>
+    <div data-lab="sample"></div>
+  </section>
+  <section class="tool">
+    <h2>收款的习惯</h2>
+    <p> <a href="#recover">第 20 章</a></p>
+    <div data-lab="list" data-opt='{"k":"credit"}'></div>
+  </section>
+  <section class="tool">
+    <h2>迟付利息</h2>
+    <p> <a href="#recover">第 20 章</a></p>
+    <div data-lab="lateint"></div>
+  </section>
+  <section class="tool">
+    <h2>时效计算</h2>
+    <p>最迟几时要起诉？ <a href="#recover">第 20 章</a></p>
+    <div data-lab="limit"></div>
+  </section>
+
+  <h2>出事的时候</h2>
+  <section class="tool">
+    <h2>能不能终止</h2>
+    <p>三个问题走一遍。 <a href="#breach">第 16 章</a></p>
+    <div data-lab="walk" data-opt='{"k":"terminate"}'></div>
+  </section>
+  <section class="tool">
+    <h2>迟交赔多少</h2>
+    <p>从心里的数目到拿得到的数目。 <a href="#damages">第 18 章</a></p>
+    <div data-lab="damage"></div>
+  </section>
+  <section class="tool">
+    <h2>打下去还是和解</h2>
+    <p> <a href="#settle">第 41 章</a></p>
+    <div data-lab="settle"></div>
+  </section>
+  <section class="tool">
+    <h2>去哪里解决</h2>
+    <p> <a href="#arbit">第 42 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"forum"}'></div>
+  </section>
+  <section class="tool">
+    <h2>清盘分钱</h2>
+    <p>你能拿回几分？ <a href="#security">第 32 章</a></p>
+    <div data-lab="waterfall"></div>
+  </section>
+
+  <h2>公司和股东</h2>
+  <section class="tool">
+    <h2>选哪种身份</h2>
+    <p> <a href="#entity">第 27 章</a></p>
+    <div data-lab="entity"></div>
+  </section>
+  <section class="tool">
+    <h2>股份和投票</h2>
+    <p>60% 可以做什么？ <a href="#company">第 28 章</a></p>
+    <div data-lab="votes"></div>
+  </section>
+  <section class="tool">
+    <h2>稀释</h2>
+    <p>拿投资之后剩多少。 <a href="#company">第 28 章</a></p>
+    <div data-lab="dilute"></div>
+  </section>
+  <section class="tool">
+    <h2>俄罗斯轮盘</h2>
+    <p>开价的人为什么要公平？ <a href="#holders">第 30 章</a></p>
+    <div data-lab="roulette"></div>
+  </section>
+  <section class="tool">
+    <h2>董事的利益冲突</h2>
+    <p> <a href="#directors">第 29 章</a></p>
+    <div data-lab="walk" data-opt='{"k":"director"}'></div>
+  </section>
+
+  <h2>守规矩</h2>
+  <section class="tool">
+    <h2>跟同行、经销商</h2>
+    <p>可不可以？ <a href="#compete">第 38 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"rival"}'></div>
+  </section>
+  <section class="tool">
+    <h2>个人资料</h2>
+    <p>这样处理行吗？ <a href="#secret">第 37 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"data"}'></div>
+  </section>
+  <section class="tool">
+    <h2>一单冷气工程</h2>
+    <p>把整门课用一次。 <a href="#capstone">第 43 章</a></p>
+    <div data-lab="case" data-opt='{"k":"final"}'></div>
+  </section>
+</section>
+<section class="view" id="view-quiz" hidden>
+  <div class="kicker">检查自己</div>
+  <h1>全部自测题</h1>
+  <p class="lead">每章三道，选完立刻显示解析。题目只考正文讲过的内容。</p>
+  <p class="score"><span id="score"></span>　<button class="btn ghost" type="button" id="resetq" style="padding:3px 12px;font-size:.84rem">清空答题记录</button></p>
+  <div id="quizall"></div>
+</section>
+<section class="view" id="view-glossary" hidden>
+  <div class="kicker">查一查</div>
+  <h1>术语表</h1>
+  <p class="lead">中文、英文对照，用一句大白话解释。</p>
+  <input id="gq" type="search" placeholder="输入中文或英文查找" aria-label="查找术语">
+  <div id="glist"></div>
+</section>
+</main>
+</div>
+<script src="../up.js" data-c="comm"></script>
+<script src="../mark.js" data-k="shangfa"></script>
+<script src="tex.js"></script>
+<script src="core.js"></script>
+<script src="figs.js"></script>
+<script src="tools.js"></script>
+<script src="content.js"></script>
+<script src="site.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

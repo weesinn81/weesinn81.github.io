@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>经济学通识课</title>
+<meta name="description" content="从一杯柠檬茶的价格，讲到整个国家的经济。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="经济学通识课">
+<meta property="og:description" content="从一杯柠檬茶的价格，讲到整个国家的经济。">
+<meta property="og:url" content="https://weesinn81.github.io/econ/">
+<meta property="og:image" content="https://weesinn81.github.io/media/econ.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/econ-icon.png">
+<link rel="apple-touch-icon" href="../media/econ-icon.png">
+<meta name="apple-mobile-web-app-title" content="经济学">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">经济学<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="tl" href="#tools">互动实验</a>
+  <a class="tl" href="#glossary">术语</a>
+</header>
+<div id="shade"></div>
+
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#tools" data-v="tools">互动实验</a>
+  <a href="#quiz" data-v="quiz">全部自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+
+<main id="main">
+
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 二十六章</div>
+  <h1>经济学通识课</h1>
+  <p class="lead">汽油津贴到底花了谁的钱？房租管制为什么会让房子更难找？关税是谁在付？这门课从一杯柠檬茶的价格讲起，一直讲到整个国家的经济。不需要数学基础，图可以自己拖，较难的内容收在可以展开的“想再深一点”里。</p>
+  <div class="facts">
+    <div><b>26</b>章正文</div>
+    <div><b>8</b>个互动实验</div>
+    <div><b id="nq">78</b>道自测题</div>
+    <div><b id="ng">0</b>条术语</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin:10px 0 0" id="progtxt"></p>
+  <div id="bar"><i></i></div>
+  <div class="resume" id="resume" hidden></div>
+
+  <h2>先动手玩一下</h2>
+  <p>假设一条街上的柠檬茶，每杯市价 5 元。选一种政策，拖动滑杆，看价格、数量和各方的得失怎样变。看不懂没关系，第 4 到第 8 章会一步一步解释。</p>
+  <div class="tool" data-lab="market"></div>
+
+  <h2>从哪里开始</h2>
+  <div class="paths" id="paths"></div>
+
+  <h2>全部章节</h2>
+  <div class="route" id="route"></div>
+  <p class="cap" style="margin-top:16px">学习进度、答题记录和读到的位置会自动记住，下次在这台设备打开就接着读。</p>
+</section>
+
+<section class="view" id="view-ch" hidden></section>
+
+<section class="view" id="view-tools" hidden>
+  <div class="kicker">动手试</div>
+  <h1>互动实验</h1>
+  <p class="lead">拖动滑杆或改动数字，结果立即更新。模型都做了简化，用来看方向和道理，不能用来预测真实的价格。</p>
+
+  <section class="tool">
+    <h2>1　市场与政策</h2>
+    <p>需求、供给怎样移动，征税、补贴、限价各有什么后果。对应第 4 到 8 章。</p>
+    <div data-lab="market"></div>
+  </section>
+
+  <section class="tool">
+    <h2>2　涨价会不会赚更多</h2>
+    <p>拖动价格，看总收入在哪里最高。对应第 5 章。</p>
+    <div data-lab="elastic"></div>
+  </section>
+
+  <section class="tool">
+    <h2>3　公司多几家，价格差多少</h2>
+    <p>从一家垄断到十家竞争。对应第 10、11 章。</p>
+    <div data-lab="mono"></div>
+  </section>
+
+  <section class="tool">
+    <h2>4　两个对手的博弈</h2>
+    <p>改动格子里的收益，看最后会落在哪一格。对应第 12 章。</p>
+    <div data-lab="game"></div>
+  </section>
+
+  <section class="tool">
+    <h2>5　比较优势</h2>
+    <p>两个人或两个国家，谁该做什么，怎样交换才都划算。对应第 2 章。</p>
+    <div data-lab="trade"></div>
+  </section>
+
+  <section class="tool">
+    <h2>6　实际购买力</h2>
+    <p>加薪赶不赶得上通胀，存款几十年后还值多少。对应第 20、21 章。</p>
+    <div data-lab="real"></div>
+  </section>
+
+  <section class="tool">
+    <h2>7　财政乘数</h2>
+    <p>政府多花一笔钱，最后带动多少。对应第 23 章。</p>
+    <div data-lab="mult"></div>
+  </section>
+
+  <section class="tool">
+    <h2>8　洛伦兹曲线与基尼系数</h2>
+    <p>改动各组的收入份额，看不平等怎样量出来。对应第 18 章。</p>
+    <div data-lab="gini"></div>
+  </section>
+
+</section>
+
+<section class="view" id="view-quiz" hidden>
+  <div class="kicker">检查自己</div>
+  <h1>全部自测题</h1>
+  <p class="lead">每章三道，选完立刻显示解析。题目只考正文讲过的内容。</p>
+  <p class="score"><span id="score"></span>　<button class="btn ghost" type="button" id="resetq" style="padding:3px 12px;font-size:.84rem">清空答题记录</button></p>
+  <div id="quizall"></div>
+</section>
+
+<section class="view" id="view-glossary" hidden>
+  <div class="kicker">查一查</div>
+  <h1>术语表</h1>
+  <p class="lead">中英对照，用一句大白话解释。</p>
+  <input id="gq" type="search" placeholder="输入中文或英文查找" aria-label="查找术语">
+  <div id="glist"></div>
+</section>
+
+</main>
+</div>
+
+<script src="../up.js" data-c="econ"></script>
+<script src="../mark.js" data-k="econ"></script>
+<script src="econlib.js"></script>
+<script src="e1.js"></script>
+<script src="e2.js"></script>
+<script src="e3.js"></script>
+<script src="e4.js"></script>
+<script src="e5.js"></script>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

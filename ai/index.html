@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人工智能与大模型原理通识课</title>
+<meta name="description" content="大模型其实只做一件事：猜下一个字。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="人工智能与大模型原理通识课">
+<meta property="og:description" content="大模型其实只做一件事：猜下一个字。">
+<meta property="og:url" content="https://weesinn81.github.io/ai/">
+<meta property="og:image" content="https://weesinn81.github.io/media/ai.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/ai-icon.png">
+<link rel="apple-touch-icon" href="../media/ai-icon.png">
+<meta name="apple-mobile-web-app-title" content="人工智能">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">人工智能与大模型原理<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="tl" href="#tools">工具</a>
+  <a class="tl" href="#glossary">术语</a>
+</header>
+<div id="shade"></div>
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#tools" data-v="tools">实验室</a>
+  <a href="#quiz" data-v="quiz">全部自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+<main id="main">
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 四十四章</div>
+  <h1>人工智能与大模型原理通识课</h1>
+  <p class="lead">大模型其实只做一件事：猜下一个字。它怎样学会，为什么会编，怎样用得好，又该怎样防？这门课从五个点画一条线开始，一直讲到推理模型、智能体和替公司设计方案。中间你会在手机里亲手训练一个神经网络。</p>
+  <div class="facts">
+    <div><b>44</b>章正文</div>
+    <div><b>37</b>个互动工具和练习</div>
+    <div><b id="nq">132</b>道自测题</div>
+    <div><b id="ng">86</b>条术语</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin:10px 0 0" id="progtxt"></p>
+  <div id="bar"><i></i></div>
+  <div class="resume" id="resume" hidden></div>
+  <h2>先训练一个小小的语言模型</h2>
+  <p>它只看过几段短文，只看前面一两个字，就开始写。往下拉，让它看多一点。</p>
+  <div class="tool" data-lab="ngram"></div>
+  <h2>从哪里开始</h2>
+  <div class="paths" id="paths"></div>
+  <h2>全部章节</h2>
+  <div class="route" id="route"></div>
+  <p class="note">这门课给成人自学用，讲原理，不推销任何一家的产品。行业数字和法规截至 2026 年 12 月，变得很快，用之前请再查一次。工具里的小模型是教学用的简化版。 学习进度、答题记录和读到的位置会自动记住，下次在这台设备打开就接着读。</p>
+</section>
+<section class="view" id="view-ch" hidden></section>
+<section class="view" id="view-tools" hidden>
+  <div class="kicker">工具</div>
+  <h1>实验室</h1>
+  <p class="lead">全部互动工具集中在这里。先猜会怎样，再动手看结果。</p>
+
+  <h2>学习的底子</h2>
+  <section class="tool">
+    <h2>哪一种 AI</h2>
+    <p> <a href="#whatai">第 1 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"kind"}'></div>
+  </section>
+  <section class="tool">
+    <h2>走下山</h2>
+    <p>一步一步把线放好。 <a href="#fitline">第 2 章</a></p>
+    <div data-lab="gdline"></div>
+  </section>
+  <section class="tool">
+    <h2>死背和真懂</h2>
+    <p> <a href="#overfit">第 3 章</a></p>
+    <div data-lab="overlab"></div>
+  </section>
+  <section class="tool">
+    <h2>看跟谁最像</h2>
+    <p> <a href="#classic">第 4 章</a></p>
+    <div data-lab="knn"></div>
+  </section>
+  <section class="tool">
+    <h2>该用哪一种方法</h2>
+    <p> <a href="#classic">第 4 章</a></p>
+    <div data-lab="walk" data-opt='{"k":"which"}'></div>
+  </section>
+  <section class="tool">
+    <h2>警报有几成是真的</h2>
+    <p> <a href="#metrics">第 6 章</a></p>
+    <div data-lab="confus"></div>
+  </section>
+
+  <h2>神经网络</h2>
+  <section class="tool">
+    <h2>一个神经元</h2>
+    <p> <a href="#neuron">第 7 章</a></p>
+    <div data-lab="neuronlab"></div>
+  </section>
+  <section class="tool">
+    <h2>训练一个神经网络</h2>
+    <p>真的在你的手机里跑。 <a href="#network">第 8 章</a></p>
+    <div data-lab="nnlab"></div>
+  </section>
+  <section class="tool">
+    <h2>反向传播算一次</h2>
+    <p> <a href="#backprop">第 9 章</a></p>
+    <div data-lab="bplab"></div>
+  </section>
+  <section class="tool">
+    <h2>学习率</h2>
+    <p> <a href="#trainart">第 10 章</a></p>
+    <div data-lab="lrlab"></div>
+  </section>
+  <section class="tool">
+    <h2>卷积</h2>
+    <p> <a href="#cnn">第 11 章</a></p>
+    <div data-lab="convlab"></div>
+  </section>
+
+  <h2>大模型里面</h2>
+  <section class="tool">
+    <h2>自己切词元</h2>
+    <p> <a href="#token">第 13 章</a></p>
+    <div data-lab="bpe"></div>
+  </section>
+  <section class="tool">
+    <h2>意思有多近</h2>
+    <p> <a href="#embed">第 14 章</a></p>
+    <div data-lab="embedlab"></div>
+  </section>
+  <section class="tool">
+    <h2>注意力看哪里</h2>
+    <p> <a href="#attention">第 15 章</a></p>
+    <div data-lab="attnlab"></div>
+  </section>
+  <section class="tool">
+    <h2>训练一个小语言模型</h2>
+    <p> <a href="#nextword">第 17 章</a></p>
+    <div data-lab="ngram"></div>
+  </section>
+  <section class="tool">
+    <h2>温度和 top-p</h2>
+    <p> <a href="#sampling">第 18 章</a></p>
+    <div data-lab="temp"></div>
+  </section>
+  <section class="tool">
+    <h2>缓存要多少显存</h2>
+    <p> <a href="#context">第 19 章</a></p>
+    <div data-lab="kvlab"></div>
+  </section>
+  <section class="tool">
+    <h2>放得进你的电脑吗</h2>
+    <p> <a href="#params">第 20 章</a></p>
+    <div data-lab="vram"></div>
+  </section>
+
+  <h2>怎样造</h2>
+  <section class="tool">
+    <h2>花多少钱，练多大</h2>
+    <p> <a href="#scaling">第 22 章</a></p>
+    <div data-lab="scalelab"></div>
+  </section>
+  <section class="tool">
+    <h2>混合专家</h2>
+    <p> <a href="#moe">第 23 章</a></p>
+    <div data-lab="moelab"></div>
+  </section>
+  <section class="tool">
+    <h2>你来当评分的人</h2>
+    <p> <a href="#align">第 24 章</a></p>
+    <div data-lab="pref"></div>
+  </section>
+  <section class="tool">
+    <h2>多试几次再投票</h2>
+    <p> <a href="#reason">第 25 章</a></p>
+    <div data-lab="vote"></div>
+  </section>
+  <section class="tool">
+    <h2>LoRA 省多少</h2>
+    <p> <a href="#tune">第 26 章</a></p>
+    <div data-lab="loralab"></div>
+  </section>
+  <section class="tool">
+    <h2>一天用多少电</h2>
+    <p> <a href="#chips">第 27 章</a></p>
+    <div data-lab="watt"></div>
+  </section>
+
+  <h2>用得好</h2>
+  <section class="tool">
+    <h2>提示检查表</h2>
+    <p> <a href="#prompt">第 28 章</a></p>
+    <div data-lab="list" data-opt='{"k":"prompt"}'></div>
+  </section>
+  <section class="tool">
+    <h2>要不要核对</h2>
+    <p> <a href="#halluc">第 29 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"halluc"}'></div>
+  </section>
+  <section class="tool">
+    <h2>小小的开卷考系统</h2>
+    <p> <a href="#rag">第 30 章</a></p>
+    <div data-lab="raglab"></div>
+  </section>
+  <section class="tool">
+    <h2>多步任务的成功率</h2>
+    <p> <a href="#steps">第 32 章</a></p>
+    <div data-lab="agentp"></div>
+  </section>
+  <section class="tool">
+    <h2>从杂讯到笑脸</h2>
+    <p> <a href="#diffuse">第 34 章</a></p>
+    <div data-lab="difflab"></div>
+  </section>
+  <section class="tool">
+    <h2>差几分算不算赢</h2>
+    <p> <a href="#evalm">第 35 章</a></p>
+    <div data-lab="evalnoise"></div>
+  </section>
+  <section class="tool">
+    <h2>一个月多少钱</h2>
+    <p> <a href="#cost">第 36 章</a></p>
+    <div data-lab="costlab"></div>
+  </section>
+
+  <h2>风险和社会</h2>
+  <section class="tool">
+    <h2>被纸条骗的助理</h2>
+    <p> <a href="#security">第 37 章</a></p>
+    <div data-lab="case" data-opt='{"k":"inject"}'></div>
+  </section>
+  <section class="tool">
+    <h2>公平的取舍</h2>
+    <p> <a href="#bias">第 38 章</a></p>
+    <div data-lab="fairlab"></div>
+  </section>
+  <section class="tool">
+    <h2>防假声音、假影片</h2>
+    <p> <a href="#privacy">第 39 章</a></p>
+    <div data-lab="list" data-opt='{"k":"scam"}'></div>
+  </section>
+  <section class="tool">
+    <h2>整份工作快几倍</h2>
+    <p> <a href="#jobs">第 42 章</a></p>
+    <div data-lab="amdahl"></div>
+  </section>
+  <section class="tool">
+    <h2>替公司设计方案</h2>
+    <p>把整门课用一次。 <a href="#capstone">第 44 章</a></p>
+    <div data-lab="case" data-opt='{"k":"plan"}'></div>
+  </section>
+  <section class="tool">
+    <h2>上线前清单</h2>
+    <p> <a href="#capstone">第 44 章</a></p>
+    <div data-lab="list" data-opt='{"k":"launch"}'></div>
+  </section>
+</section>
+<section class="view" id="view-quiz" hidden>
+  <div class="kicker">检查自己</div>
+  <h1>全部自测题</h1>
+  <p class="lead">每章三道，选完立刻显示解析。题目只考正文讲过的内容。</p>
+  <p class="score"><span id="score"></span>　<button class="btn ghost" type="button" id="resetq" style="padding:3px 12px;font-size:.84rem">清空答题记录</button></p>
+  <div id="quizall"></div>
+</section>
+<section class="view" id="view-glossary" hidden>
+  <div class="kicker">查一查</div>
+  <h1>术语表</h1>
+  <p class="lead">中文、英文对照，用一句大白话解释。</p>
+  <input id="gq" type="search" placeholder="输入中文或英文查找" aria-label="查找术语">
+  <div id="glist"></div>
+</section>
+</main>
+</div>
+<script src="../up.js" data-c="ai"></script>
+<script src="../mark.js" data-k="rengong"></script>
+<script src="tex.js"></script>
+<script src="core.js"></script>
+<script src="figs.js"></script>
+<script src="tools.js"></script>
+<script src="content.js"></script>
+<script src="site.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

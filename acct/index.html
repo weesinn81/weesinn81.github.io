@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会计学通识课</title>
+<meta name="description" content="跟着一家小咖啡店，从第一笔账读到上市公司年报。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="会计学通识课">
+<meta property="og:description" content="跟着一家小咖啡店，从第一笔账读到上市公司年报。">
+<meta property="og:url" content="https://weesinn81.github.io/acct/">
+<meta property="og:image" content="https://weesinn81.github.io/media/acct.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/acct-icon.png">
+<link rel="apple-touch-icon" href="../media/acct-icon.png">
+<meta name="apple-mobile-web-app-title" content="会计学">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">会计学<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="q" href="#ledger">模拟记账</a>
+  <a class="q" href="#tools">计算</a>
+</header>
+
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">练习与工具</div>
+  <a href="#ledger" data-v="ledger">交易模拟器</a>
+  <a href="#tools" data-v="tools">计算工具</a>
+  <a href="#quiz" data-v="quiz">自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+
+<main id="main">
+
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 十八章</div>
+  <h1>会计学通识课</h1>
+  <p class="lead">会计是生意的语言。这门课用一家小咖啡店“明记咖啡”做例子，从第一笔账讲到读懂上市公司年报。全程大白话，每个生词第一次出现就解释，较难的内容收在可以展开的“想再深一点”里，第一遍可以跳过。</p>
+  <div class="facts">
+    <div><b>18</b>章正文</div>
+    <div><b>12</b>笔交易的模拟器</div>
+    <div><b>5</b>个计算器</div>
+    <div><b id="nq">54</b>道自测题</div>
+  </div>
+  <div id="resume"></div>
+  <p class="hint" style="margin-bottom:0">学习进度：<span id="progtxt">读完一章后点“标记为已学”</span>。读到的位置和学完的勾会自动记住，下次在这台设备打开就接着读。</p>
+  <div id="bar"><i></i></div>
+  <h2>学习路线</h2>
+  <p>各章按依赖关系排列，建议顺序读。前四章是地基，读完去“交易模拟器”亲手走一遍十二笔账，后面的内容会轻松很多。</p>
+  <div class="route" id="route"></div>
+  <h2>这门课的边界</h2>
+  <p>正文讲的是各国通用的会计原理，主要参照国际财务报告准则（IFRS）的思路，科目名称用中文教材的常见叫法。具体的税率、申报期限和披露要求各国不同而且常改，课程里不列这些数字，实际做账报税请以当地最新规定和持牌会计师的意见为准。</p>
+</section>
+
+<section class="view" id="view-ch"></section>
+
+<section class="view" id="view-ledger">
+  <div class="kicker">练习</div>
+  <h1>交易模拟器</h1>
+  <p class="lead">明记咖啡开业第一个月的十二笔交易。每记一笔，看分录怎么写，再看下面的资产负债表怎么变。无论记到第几笔，左右两边永远相等。</p>
+  <div class="card">
+    <div class="hint" id="simstep"></div>
+    <h2 id="simtitle" style="font-size:1.15rem"></h2>
+    <div id="simje"></div>
+    <p id="simwhy"></p>
+    <div class="row-btns">
+      <button class="btn ghost" id="simprev" type="button">上一笔</button>
+      <button class="btn" id="simnext" type="button">记下一笔</button>
+      <button class="btn ghost" id="simreset" type="button">从头再来</button>
+    </div>
+  </div>
+  <div class="bsgrid" id="simbs"></div>
+  <p id="simsum" class="hint"></p>
+
+  <h2>借贷方向练习</h2>
+  <p>记账最容易卡在“这个科目增加，到底记借方还是贷方”。多点几次，形成条件反射。</p>
+  <div class="card">
+    <div class="drillq" id="drillq"></div>
+    <div class="row-btns">
+      <button class="btn" type="button" data-side="借">借方</button>
+      <button class="btn" type="button" data-side="贷">贷方</button>
+    </div>
+    <p id="drillfb" class="hint">口诀：资产、费用增加记借方；负债、权益、收入增加记贷方。减少就记在相反的一方。</p>
+    <p class="hint" id="drillscore"></p>
+  </div>
+</section>
+
+<section class="view" id="view-tools">
+  <div class="kicker">工具</div>
+  <h1>计算工具</h1>
+  <p class="lead">五个最常用的计算。改任何一个数字，结果立刻更新。默认数字来自正文里的例子。</p>
+
+  <div class="card">
+    <h2>折旧</h2>
+    <div class="fields">
+      <label>原值<input id="d-cost" type="number" value="60000"></label>
+      <label>预计残值<input id="d-salv" type="number" value="6000"></label>
+      <label>使用年限（年）<input id="d-life" type="number" value="5" min="1" max="50"></label>
+      <label>方法<select id="d-m"><option value="sl">直线法</option><option value="ddb">双倍余额递减法</option><option value="syd">年数总和法</option></select></label>
+    </div>
+    <div class="out tw" id="d-out"></div>
+    <p class="hint">双倍余额递减法按中文教材的做法，最后两年改为直线法摊完。</p>
+  </div>
+
+  <div class="card">
+    <h2>保本点</h2>
+    <div class="fields">
+      <label>每月固定成本<input id="b-f" type="number" value="28000"></label>
+      <label>单价<input id="b-p" type="number" value="20"></label>
+      <label>单位变动成本<input id="b-v" type="number" value="6"></label>
+      <label>目标利润<input id="b-t" type="number" value="14000"></label>
+    </div>
+    <div class="out" id="b-out"></div>
+  </div>
+
+  <div class="card">
+    <h2>财务比率</h2>
+    <div class="fields">
+      <label>流动资产<input id="r-ca" type="number" value="110500"></label>
+      <label>其中：存货<input id="r-inv" type="number" value="9000"></label>
+      <label>流动负债<input id="r-cl" type="number" value="10000"></label>
+      <label>总资产<input id="r-ta" type="number" value="169500"></label>
+      <label>总负债<input id="r-tl" type="number" value="60000"></label>
+      <label>营业收入<input id="r-rev" type="number" value="42000"></label>
+      <label>销售成本<input id="r-cogs" type="number" value="11000"></label>
+      <label>净利润<input id="r-ni" type="number" value="14500"></label>
+    </div>
+    <div class="out" id="r-out"></div>
+  </div>
+
+  <div class="card">
+    <h2>净现值与内部收益率</h2>
+    <div class="fields">
+      <label>初始投资<input id="n-i" type="number" value="100000"></label>
+      <label>折现率（%）<input id="n-r" type="number" value="10" step="0.1"></label>
+      <label style="grid-column:1/-1">以后每年的现金流入，用逗号隔开<input id="n-cf" type="text" value="30000,30000,30000,30000,30000"></label>
+    </div>
+    <div class="out" id="n-out"></div>
+  </div>
+
+  <div class="card">
+    <h2>等额本息贷款</h2>
+    <div class="fields">
+      <label>贷款本金<input id="l-p" type="number" value="100000"></label>
+      <label>年利率（%）<input id="l-r" type="number" value="6" step="0.1"></label>
+      <label>期限（年）<input id="l-n" type="number" value="5" min="1" max="40"></label>
+    </div>
+    <div class="out" id="l-out"></div>
+  </div>
+</section>
+
+<section class="view" id="view-quiz">
+  <div class="kicker">练习</div>
+  <h1>自测题</h1>
+  <p class="lead">每章三道，只考正文讲过的内容。选完立刻看到解析。<span id="qscore"></span></p>
+  <div id="quizbox"></div>
+</section>
+
+<section class="view" id="view-glossary">
+  <div class="kicker">工具</div>
+  <h1>术语表</h1>
+  <p class="lead">中英对照，用大白话解释。可以搜中文，也可以搜英文。</p>
+  <input id="gsearch" type="search" placeholder="搜索术语，例如 折旧 或 accrual" aria-label="搜索术语">
+  <dl class="gl" id="glist"></dl>
+</section>
+
+</main>
+</div>
+
+<script src="../up.js" data-c="acct"></script>
+<script src="../mark.js" data-k="acct"></script>
+<script src="content1.js"></script>
+<script src="content2.js"></script>
+<script src="content3.js"></script>
+<script src="content4.js"></script>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

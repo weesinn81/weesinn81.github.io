@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>货币银行学通识课</title>
+<meta name="description" content="钱是谁造出来的？央行动一下，房贷为什么会变？">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="货币银行学通识课">
+<meta property="og:description" content="钱是谁造出来的？央行动一下，房贷为什么会变？">
+<meta property="og:url" content="https://weesinn81.github.io/bank/">
+<meta property="og:image" content="https://weesinn81.github.io/media/bank.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/bank-icon.png">
+<link rel="apple-touch-icon" href="../media/bank-icon.png">
+<meta name="apple-mobile-web-app-title" content="货币银行学">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">货币银行学<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="tl" href="#tools">计算工具</a>
+  <a class="tl" href="#glossary">术语</a>
+</header>
+<div id="shade"></div>
+
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#tools" data-v="tools">计算工具</a>
+  <a href="#quiz" data-v="quiz">全部自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+
+<main id="main">
+
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 二十四章</div>
+  <h1>货币银行学通识课</h1>
+  <p class="lead">钱是谁造出来的？银行靠什么赚钱？央行动一下利率，为什么你的房贷会跟着变？从一张纸币讲到银行挤兑、汇率和稳定币，全程用大白话和带数字的例子，多取材自马来西亚和新加坡。较难的内容收在可以展开的“想再深一点”里。</p>
+  <div class="facts">
+    <div><b>24</b>章正文</div>
+    <div><b>8</b>个计算工具</div>
+    <div><b id="nq">72</b>道自测题</div>
+    <div><b id="ng">0</b>条术语</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin:10px 0 0" id="progtxt"></p>
+  <div id="bar"><i></i></div>
+  <div class="resume" id="resume" hidden></div>
+  <p class="cap">标有“截至 2026 年 12 月”的方框里是会变动的利率和规定，附有来源链接，用之前请再确认最新数字。本课只作学习用途，不构成投资或借贷建议。</p>
+
+  <h2>从哪里开始</h2>
+  <div class="paths" id="paths"></div>
+
+  <h2>全部章节</h2>
+  <div class="route" id="route"></div>
+  <p class="cap" style="margin-top:16px">学习进度、答题记录和读到的位置会自动记住，下次在这台设备打开就接着读。</p>
+</section>
+
+<section class="view" id="view-ch" hidden></section>
+
+<section class="view" id="view-tools" hidden>
+  <div class="kicker">动手算</div>
+  <h1>计算工具</h1>
+  <p class="lead">每个工具都已填好一组示例数字，改成你自己的数字，结果立即更新。结果是按公式估算的，实际合同以银行文件为准。</p>
+
+  <section class="tool">
+    <h2>1　贷款月供与提前还款</h2>
+    <p>房贷这类按余额计息、每月等额还款的贷款。对应第 3、24 章。</p>
+    <div class="flds">
+      <label>贷款额<input id="t1-p" type="number" value="500000" step="any"></label>
+      <label>年利率（%）<input id="t1-r" type="number" value="4" step="any"></label>
+      <label>年数<input id="t1-y" type="number" value="30" step="any"></label>
+      <label>每月额外多还<input id="t1-x" type="number" value="300" step="any"></label>
+    </div>
+    <div class="out" id="t1-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>2　平息利率换算成实际利率</h2>
+    <p>“平息 3%”到底有多贵，以及旧式 78 法则提前结清要多付多少。对应第 24 章。</p>
+    <div class="flds">
+      <label>贷款额<input id="t2-p" type="number" value="70000" step="any"></label>
+      <label>平息利率（%）<input id="t2-r" type="number" value="3" step="any"></label>
+      <label>年数<input id="t2-y" type="number" value="7" step="any"></label>
+      <label>还了几期后提前结清（0 表示不提前）<input id="t2-k" type="number" value="36" step="any"></label>
+    </div>
+    <div class="out" id="t2-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>3　债券价格与利率</h2>
+    <p>利率一变，债券值多少钱。对应第 3、9 章。</p>
+    <div class="flds">
+      <label>票面利率（%）<input id="t3-c" type="number" value="4" step="any"></label>
+      <label>市场利率（%）<input id="t3-y" type="number" value="4" step="any"></label>
+      <label>剩余年数<input id="t3-n" type="number" value="10" step="any"></label>
+      <label>利率变动（百分点）<input id="t3-d" type="number" value="1" step="any"></label>
+    </div>
+    <div class="out" id="t3-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>4　存款怎样被一轮轮创造</h2>
+    <p>教科书的货币乘数模型。对应第 7 章。</p>
+    <div class="flds">
+      <label>最初的存款<input id="t4-m" type="number" value="1000" step="any"></label>
+      <label>银行留存的比例（%）<input id="t4-r" type="number" value="10" step="any"></label>
+      <label>借款人取走现金的比例（%）<input id="t4-c" type="number" value="0" step="any"></label>
+    </div>
+    <div class="out" id="t4-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>5　给一家银行做压力测试</h2>
+    <p>贷款坏账、利率上升、存款被提走，看它撑不撑得住。对应第 6、9、10、19 章。</p>
+    <div class="flds">
+      <label>贷款<input id="t5-l" type="number" value="60" step="any"></label>
+      <label>债券<input id="t5-s" type="number" value="30" step="any"></label>
+      <label>现金与央行存款<input id="t5-c" type="number" value="10" step="any"></label>
+      <label>存款与借入资金<input id="t5-d" type="number" value="92" step="any"></label>
+      <label>贷款亏损比例（%）<input id="t5-lo" type="number" value="2" step="any"></label>
+      <label>利率上升（百分点）<input id="t5-dr" type="number" value="3" step="any"></label>
+      <label>债券久期（年）<input id="t5-du" type="number" value="5" step="any"></label>
+      <label>提走的存款（%）<input id="t5-w" type="number" value="25" step="any"></label>
+    </div>
+    <div class="out" id="t5-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>6　扣除通胀之后还剩多少</h2>
+    <p>名义利率、实际利率和购买力。对应第 3、15 章。</p>
+    <div class="flds">
+      <label>金额<input id="t6-p" type="number" value="100000" step="any"></label>
+      <label>年利率（%）<input id="t6-i" type="number" value="2.5" step="any"></label>
+      <label>年通胀率（%）<input id="t6-g" type="number" value="3" step="any"></label>
+      <label>年数<input id="t6-y" type="number" value="20" step="any"></label>
+    </div>
+    <div class="out" id="t6-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>7　泰勒规则</h2>
+    <p>一个经验公式：通胀和经济冷热，对应多高的政策利率。对应第 13 章。</p>
+    <div class="flds">
+      <label>目前通胀率（%）<input id="t7-p" type="number" value="3" step="any"></label>
+      <label>通胀目标（%）<input id="t7-t" type="number" value="2" step="any"></label>
+      <label>中性实际利率（%）<input id="t7-r" type="number" value="1" step="any"></label>
+      <label>产出缺口（%，偏热为正）<input id="t7-g" type="number" value="0.5" step="any"></label>
+    </div>
+    <div class="out" id="t7-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>8　远期汇率与换汇成本</h2>
+    <p>对应第 17 章。汇率写成“1 单位外币等于多少本币”。</p>
+    <div class="flds">
+      <label>即期汇率<input id="t8-s" type="number" value="4" step="any"></label>
+      <label>本币年利率（%）<input id="t8-d" type="number" value="2.75" step="any"></label>
+      <label>外币年利率（%）<input id="t8-f" type="number" value="4" step="any"></label>
+      <label>几个月后<input id="t8-m" type="number" value="12" step="any"></label>
+    </div>
+    <div class="out" id="t8-out"></div>
+    <h3>换汇的隐藏成本</h3>
+    <div class="flds">
+      <label>市场中间价<input id="t8-mid" type="number" value="4" step="any"></label>
+      <label>对方给你的价<input id="t8-q" type="number" value="3.92" step="any"></label>
+      <label>换多少外币<input id="t8-a" type="number" value="5000" step="any"></label>
+      <label>另收手续费（本币）<input id="t8-fee" type="number" value="20" step="any"></label>
+    </div>
+    <div class="out" id="t8-out2"></div>
+  </section>
+
+</section>
+
+<section class="view" id="view-quiz" hidden>
+  <div class="kicker">检查自己</div>
+  <h1>全部自测题</h1>
+  <p class="lead">每章三道，选完立刻显示解析。题目只考正文讲过的内容。</p>
+  <p class="score"><span id="score"></span>　<button class="btn ghost" type="button" id="resetq" style="padding:3px 12px;font-size:.84rem">清空答题记录</button></p>
+  <div id="quizall"></div>
+</section>
+
+<section class="view" id="view-glossary" hidden>
+  <div class="kicker">查一查</div>
+  <h1>术语表</h1>
+  <p class="lead">中英对照，用一句大白话解释。</p>
+  <input id="gq" type="search" placeholder="输入中文或英文查找" aria-label="查找术语">
+  <div id="glist"></div>
+</section>
+
+</main>
+</div>
+
+<script src="../up.js" data-c="bank"></script>
+<script src="../mark.js" data-k="bank"></script>
+<script src="banklib.js"></script>
+<script src="b1.js"></script>
+<script src="b2.js"></script>
+<script src="b3.js"></script>
+<script src="b4.js"></script>
+<script src="b5.js"></script>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

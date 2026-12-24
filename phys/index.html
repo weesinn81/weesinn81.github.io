@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>成人物理自学全书</title>
+<meta name="description" content="从牛顿到黑洞，保留公式，也说清楚它为什么重要。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="物理">
+<meta property="og:description" content="从牛顿到黑洞，保留公式，也说清楚它为什么重要。">
+<meta property="og:url" content="https://weesinn81.github.io/phys/">
+<meta property="og:image" content="https://weesinn81.github.io/media/phys.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/phys-icon.png">
+<link rel="apple-touch-icon" href="../media/phys-icon.png">
+<meta name="apple-mobile-web-app-title" content="物理">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* 布局：左侧章节目录（手机上是顶部横向滑动条），右侧单章阅读栏，行宽约 38 个汉字 */
+:root{--bg:#f2f5f8;--surface:#fff;--ink:#14202e;--muted:#566577;--line:#d5dde6;--accent:#0b5fa8;--accent-soft:#e3eef8;--warn:#b4470f;--warn-soft:#fbeee4;--ok:#1b7a4b;
+--display:"Noto Serif SC","Songti SC","SimSun",serif;--body:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e151e;--surface:#16202c;--ink:#e3eaf2;--muted:#93a3b5;--line:#2a3848;--accent:#6fb4f3;--accent-soft:#1a2c40;--warn:#f0a36b;--warn-soft:#33241a;--ok:#5fcf95}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e151e;--surface:#16202c;--ink:#e3eaf2;--muted:#93a3b5;--line:#2a3848;--accent:#6fb4f3;--accent-soft:#1a2c40;--warn:#f0a36b;--warn-soft:#33241a;--ok:#5fcf95}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--body)}
+a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.35}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:.3em 0;margin:.8em 0}
+.js .ch{display:none}.js .ch.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1120px;margin:0 auto}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:24px 16px;border-right:1px solid var(--line)}
+.brand{font:700 19px var(--display);margin:0 0 4px}.prog{font:12px var(--mono);color:var(--muted);margin:0 0 14px}
+.bar{height:4px;background:var(--line);border-radius:2px;margin:6px 0 0}.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:2px}
+nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;gap:8px;padding:6px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.5}
+nav a b{font:400 12px var(--mono);color:var(--muted);min-width:18px;padding-top:2px}
+nav a.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav a.done::after{content:"✓";margin-left:auto;color:var(--ok);font-weight:700}
+nav .grp{font:12px var(--mono);color:var(--muted);padding:12px 10px 2px;letter-spacing:.05em}
+main{padding:28px 28px 80px;min-width:0}
+@media (max-width:860px){.shell{display:block}nav{position:sticky;z-index:5;background:var(--bg);border-right:0;border-bottom:1px solid var(--line);padding:10px 16px;max-height:none}
+.brand{font-size:16px;display:inline}.prog{display:inline;margin-left:8px}.bar{margin:6px 0 8px}
+nav ol{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px}nav .grp{display:none}nav a{white-space:nowrap;border:1px solid var(--line);padding:3px 10px;font-size:13.5px}nav a.cur{border-color:var(--accent)}
+main{padding:20px 16px 64px}}
+</style>
+<div class="shell">
+<nav aria-label="章节目录">
+<p class="brand">成人物理自学全书</p>
+<p class="prog"><span id="progtxt">已学 0 / 14 章</span></p><div class="bar"><i id="progbar"></i></div>
+<ol id="toc">
+<li><a href="#start"><b>00</b>总览与学习路线</a></li>
+<li class="grp">阶段一 · 基础</li>
+<li><a href="#math"><b>01</b>数学工具</a></li>
+<li><a href="#mechanics"><b>02</b>经典力学</a></li>
+<li><a href="#waves"><b>03</b>振动与波</a></li>
+<li><a href="#thermo"><b>04</b>热力学</a></li>
+<li class="grp">阶段二 · 场与光</li>
+<li><a href="#em"><b>05</b>电磁学</a></li>
+<li><a href="#optics"><b>06</b>光学</a></li>
+<li><a href="#sr"><b>07</b>狭义相对论</a></li>
+<li class="grp">阶段三 · 理论核心</li>
+<li><a href="#analytical"><b>08</b>分析力学</a></li>
+<li><a href="#statmech"><b>09</b>统计物理</a></li>
+<li><a href="#quantum"><b>10</b>量子力学</a></li>
+<li class="grp">阶段四 · 前沿</li>
+<li><a href="#gr"><b>11</b>广义相对论</a></li>
+<li><a href="#particles"><b>12</b>原子、核与粒子</a></li>
+<li><a href="#condensed"><b>13</b>凝聚态物理</a></li>
+<li><a href="#cosmo"><b>14</b>宇宙学与未解问题</a></li>
+</ol>
+</nav>
+<main>
+<style>
+.ch{max-width:720px}
+.eyebrow{font:500 12.5px var(--mono);color:var(--accent);letter-spacing:.08em;margin:0}
+h1{font-size:30px;margin:.1em 0 .4em}h2{font-size:21px;margin:1.9em 0 .5em;padding-top:.9em;border-top:1px solid var(--line)}h3{font-size:17px;margin:1.4em 0 .3em}
+.lead{font-size:17px;color:var(--muted);margin:0 0 1em}
+p{margin:.6em 0}ul,ol{padding-left:1.3em}li{margin:.25em 0}
+.pre{font:13px var(--mono);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:0 0 8px}
+.plain{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;padding:6px 16px 10px;margin:1em 0}.plain h3{margin:.6em 0 .2em;color:var(--accent)}
+.story{border-left:3px solid var(--line);padding:2px 0 2px 16px;margin:1.1em 0}.story h3{margin:0 0 .2em;font-size:16.5px}.story p{margin:.3em 0;color:var(--ink)}
+.pit{background:var(--warn-soft);border-left:3px solid var(--warn);padding:10px 14px;border-radius:0 6px 6px 0;margin:1em 0}
+.pit strong{color:var(--warn)}
+.scale{background:var(--accent-soft);border-radius:6px;padding:10px 14px;margin:1em 0;font-size:15px}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{font-weight:600;background:var(--accent-soft)}td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+details.ex{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:8px 0;padding:0 14px}
+details.ex summary{cursor:pointer;padding:10px 0;font-weight:500}details.ex[open] summary{border-bottom:1px dashed var(--line)}
+details.ex p{color:var(--muted)}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;margin:1.2em 0}
+.lab h3{margin:0 0 6px;font-size:16px}.lab canvas{display:block;width:100%;height:220px;border-radius:4px;background:var(--bg)}
+.lab label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;margin-top:10px}.lab input[type=range]{flex:1;min-width:140px;accent-color:var(--accent)}
+.lab output,.lab .out{font:13.5px var(--mono);color:var(--muted);display:block;margin-top:8px;font-variant-numeric:tabular-nums}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:2.4em;padding-top:1em;border-top:1px solid var(--line)}
+.done-btn{font:inherit;font-size:14.5px;padding:8px 16px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--surface);cursor:pointer}
+.done-btn.is{background:transparent;color:var(--ok);border-color:var(--ok)}
+.pn{display:flex;gap:14px;font-size:14.5px}
+</style>
+
+<!-- ================= 00 ================= -->
+<section class="ch on" id="start">
+<p class="eyebrow">00 · START</p>
+<h1>总览与学习路线</h1>
+<p class="lead">给有工作、有阅历、时间有限的成年人：不为考试，只为真正弄懂世界怎样运转。本站按大学物理专业的主干编排，保留公式和推导，但每一步都说明它为什么重要。</p>
+
+<div class="plain"><h3>为什么值得学</h3><p>费曼在他的讲义开头问：假如一场灾难毁掉了全部科学知识，只能留一句话给后人，哪句话信息量最大？他的答案是：万物由原子构成，原子是不停运动的小粒子，稍稍离开时相互吸引，挤得太近时相互排斥。</p><p>物理学做的事情就是这样：用尽量少的几句话解释尽量多的现象。苹果落地和月亮绕地球是同一件事，闪电、磁铁和光是同一件事，热就是原子在动。每一章开头都有一段大白话和几个小故事，公式放在后面。读不懂公式时先跳过，把故事和例子读完，回头再看往往就通了。</p></div>
+<h2>物理学的版图</h2>
+<p>全部物理理论可以按两个问题归位：研究对象有多小，运动有多快。每种理论都有适用范围，新理论在旧理论的范围内必须退化回旧理论，这叫对应原理。</p>
+<div class="tw"><table>
+<tr><th>条件</th><th>适用理论</th><th>特征常数</th></tr>
+<tr><td>宏观、低速</td><td>经典力学、热力学、经典电磁学</td><td>无</td></tr>
+<tr><td>速度接近光速</td><td>狭义相对论</td><td class="n">c</td></tr>
+<tr><td>原子尺度</td><td>量子力学</td><td class="n">ħ</td></tr>
+<tr><td>又小又快</td><td>量子场论（粒子物理标准模型）</td><td class="n">ħ, c</td></tr>
+<tr><td>强引力、大尺度</td><td>广义相对论、宇宙学</td><td class="n">G, c</td></tr>
+<tr><td>粒子数巨大</td><td>统计物理、凝聚态物理</td><td class="n">k_B</td></tr>
+<tr><td>又小、引力又强</td><td>量子引力（尚无定论）</td><td class="n">ħ, G, c</td></tr>
+</table></div>
+<p>贯穿所有理论的三条主线：<strong>对称性决定守恒律</strong>（诺特定理）、<strong>极值原理</strong>（最小作用量）、<strong>场</strong>作为基本实体。学到后面你会发现，各章是同一套思想在不同尺度上的展开。</p>
+
+<h2>四阶段路线</h2>
+<p>按每周 6 到 8 小时估算。通识读者可以每章只读正文和误区；想系统掌握的读者要做完练习并读完配套教材。</p>
+<div class="tw"><table>
+<tr><th>阶段</th><th>章节</th><th>时间</th><th>完成标志</th></tr>
+<tr><td>一 基础</td><td>01 至 04</td><td>3 至 4 个月</td><td>能用微积分独立解力学题，能解释熵</td></tr>
+<tr><td>二 场与光</td><td>05 至 07</td><td>3 个月</td><td>能写出并解释麦克斯韦方程组，会用洛伦兹变换</td></tr>
+<tr><td>三 理论核心</td><td>08 至 10</td><td>6 至 9 个月</td><td>会用拉格朗日量、配分函数、薛定谔方程解标准问题</td></tr>
+<tr><td>四 前沿</td><td>11 至 14</td><td>按兴趣</td><td>能读懂科学新闻背后的原始论文摘要</td></tr>
+</table></div>
+<h3>三种读法</h3>
+<ul>
+<li><strong>通识路线</strong>（约 40 小时）：00 → 02 → 04 → 05 → 07 → 10 → 14，跳过推导，重点读误区和量级。</li>
+<li><strong>系统路线</strong>（1.5 至 2 年）：按编号顺序全部学完，每章配一本教材。</li>
+<li><strong>能源与工程路线</strong>：01 → 04 → 05 → 09 → 13。热力学管效率上限，电磁学管电力系统，凝聚态管半导体、光伏和电池材料。</li>
+</ul>
+
+<h2>成年人怎样学物理</h2>
+<ol>
+<li><strong>先图景，后推导。</strong>每章先读导语和误区，知道这门学问回答什么问题，再回头啃公式。</li>
+<li><strong>必须动笔。</strong>物理是做会的。每章练习先自己算，再展开解答。看懂解答和自己能做出来差一个数量级。</li>
+<li><strong>养成量级感。</strong>答案先估数量级：原子约 0.1 纳米，声速约 340 米每秒，室温热能约 1/40 电子伏。</li>
+<li><strong>查量纲。</strong>任何公式两边量纲必须一致，这是最便宜的查错工具。</li>
+<li><strong>间隔复习。</strong>学完一章后第 2 天、第 7 天、第 30 天各花 15 分钟默写核心公式。</li>
+</ol>
+
+<h2>基本常数</h2>
+<div class="tw"><table>
+<tr><th>常数</th><th>符号</th><th>数值（SI）</th></tr>
+<tr><td>真空光速</td><td>$c$</td><td class="n">2.998 × 10⁸ m/s</td></tr>
+<tr><td>普朗克常数</td><td>$h$</td><td class="n">6.626 × 10⁻³⁴ J·s</td></tr>
+<tr><td>约化普朗克常数</td><td>$\hbar$</td><td class="n">1.055 × 10⁻³⁴ J·s</td></tr>
+<tr><td>引力常数</td><td>$G$</td><td class="n">6.674 × 10⁻¹¹ N·m²/kg²</td></tr>
+<tr><td>玻尔兹曼常数</td><td>$k_B$</td><td class="n">1.381 × 10⁻²³ J/K</td></tr>
+<tr><td>元电荷</td><td>$e$</td><td class="n">1.602 × 10⁻¹⁹ C</td></tr>
+<tr><td>阿伏伽德罗常数</td><td>$N_A$</td><td class="n">6.022 × 10²³ /mol</td></tr>
+<tr><td>真空介电常数</td><td>$\varepsilon_0$</td><td class="n">8.854 × 10⁻¹² F/m</td></tr>
+<tr><td>电子质量</td><td>$m_e$</td><td class="n">9.109 × 10⁻³¹ kg</td></tr>
+<tr><td>质子质量</td><td>$m_p$</td><td class="n">1.673 × 10⁻²⁷ kg</td></tr>
+<tr><td>精细结构常数</td><td>$\alpha$</td><td class="n">≈ 1/137.036</td></tr>
+</table></div>
+
+<h2>总书单</h2>
+<ul>
+<li>入门全景：《费曼物理学讲义》三卷；Susskind《理论最小值》系列；赵凯华《新概念物理教程》。</li>
+<li>普通物理：Halliday《物理学基础》；Kleppner《力学引论》；Purcell《电磁学》。</li>
+<li>理论物理：朗道《理论物理学教程》；Griffiths 的电动力学、量子力学、粒子物理三本导论。</li>
+<li>公开课：MIT OpenCourseWare 8.01 至 8.06；Susskind 斯坦福讲座；Leonard 之外可看 3Blue1Brown 的数学可视化。</li>
+</ul>
+</section>
+
+<!-- ================= 01 ================= -->
+<section class="ch" id="math">
+<p class="eyebrow">01 · MATHEMATICAL TOOLS</p>
+<h1>数学工具</h1>
+<p class="lead">数学是物理的语言。不必先学完数学再学物理，够用就上路，用到再补。这一章列出全部需要的工具和它们在物理中的角色。</p>
+<p class="pre">前置：高中数学 · 配套：Boas《自然科学中的数学方法》</p>
+<div class="plain"><h3>先用大白话说</h3><p>数学在物理里的角色像记账。车速表显示的是导数（此刻跑多快），里程表显示的是积分（一共跑了多远）。会看这两块表，你就已经懂了微积分的核心。</p><p>后面每一样工具都是为了回答一个具体问题才发明的：矢量用来记方向，微分方程用来从现在推未来，傅里叶分析用来把复杂的声音拆成一个个单音。遇到看不懂的符号，先问它在替谁记账。</p></div>
+<h2>背景与故事</h2><div class="story"><h3>瘟疫年里的微积分</h3><p>1665 年伦敦大瘟疫，剑桥停课，23 岁的牛顿回到乡下老家伍尔索普住了近两年。就在这段时间，他发明了微积分（他叫流数术），做了棱镜分光实验，并开始思考引力。莱布尼茨稍后在德国独立发明了同一套方法。两人晚年为谁先发明争得很难看，但今天我们写的 $dy/dx$ 和积分号 $\int$ 都是莱布尼茨的记法，因为它更好用。</p></div><div class="story"><h3>被退稿的傅里叶</h3><p>1807 年，傅里叶研究热在金属里怎样传导，提出任何函数都能拆成正弦波之和。审稿人里有拉格朗日，他认为这不可能成立，论文被搁置多年。今天你手机里的每一张 JPEG 图片、每一首压缩音乐、每一次 Wi-Fi 通信都在做傅里叶变换。</p></div><div class="story"><h3>费米撒纸片</h3><p>1945 年第一颗原子弹试爆时，费米在冲击波到来的瞬间松手撒下一把碎纸片，看它们被吹出多远，当场心算出爆炸当量约一万吨 TNT，与仪器测得的结果在同一个量级。这种不靠精确数据、只靠量级推理的本事后来被称为费米估算，是物理学家最看重的基本功之一。</p></div>
+
+<h2>微积分：变化的语言</h2>
+<p>导数是瞬时变化率，积分是累积。速度 $v=\dot x$，加速度 $a=\ddot x$，功 $W=\int \mathbf F\cdot d\mathbf r$。物理中最常用的技巧是<strong>泰勒展开</strong>，把复杂函数在某点附近近似为多项式：</p>
+$$f(x)\approx f(x_0)+f'(x_0)(x-x_0)+\tfrac12 f''(x_0)(x-x_0)^2+\cdots$$
+<p>必须记熟的小量近似（$|x|\ll1$）：$\sin x\approx x$，$\cos x\approx 1-x^2/2$，$e^x\approx 1+x$，$(1+x)^n\approx 1+nx$。几乎所有平衡点附近的系统都是谐振子，原因就是势能在极小值处展开到二阶。</p>
+
+<h2>矢量与矢量微积分</h2>
+<p>点乘 $\mathbf A\cdot\mathbf B=AB\cos\theta$ 给出投影，叉乘 $\mathbf A\times\mathbf B$ 给出垂直于两者的矢量，大小为 $AB\sin\theta$。场论的三个微分算符：</p>
+<ul>
+<li>梯度 $\nabla f$：标量场上升最快的方向和速率。力是势能的负梯度，$\mathbf F=-\nabla V$。</li>
+<li>散度 $\nabla\cdot\mathbf A$：单位体积流出的通量，衡量源的强度。</li>
+<li>旋度 $\nabla\times\mathbf A$：单位面积的环流，衡量旋转。</li>
+</ul>
+<p>两个积分定理把局部与整体联系起来，是麦克斯韦方程组微分形式与积分形式互换的桥梁：</p>
+$$\oint_S \mathbf A\cdot d\mathbf S=\int_V \nabla\cdot\mathbf A\,dV\ \ (\text{高斯}),\qquad \oint_C \mathbf A\cdot d\mathbf l=\int_S(\nabla\times\mathbf A)\cdot d\mathbf S\ \ (\text{斯托克斯})$$
+
+<h2>微分方程</h2>
+<p>物理定律几乎都是微分方程：给出此刻的变化率，解出全部历史。三个原型要会解：</p>
+<ul>
+<li>指数衰减 $\dot N=-\lambda N$，解为 $N_0e^{-\lambda t}$。放射衰变、电容放电、冷却都属于它。</li>
+<li>简谐振动 $\ddot x=-\omega^2x$，解为 $A\cos(\omega t+\varphi)$。</li>
+<li>波动方程 $\partial_t^2u=v^2\partial_x^2u$，解为 $f(x-vt)+g(x+vt)$。</li>
+</ul>
+
+<h2>复数与欧拉公式</h2>
+$$e^{i\theta}=\cos\theta+i\sin\theta$$
+<p>它把振动和旋转统一成指数函数，求导只是乘以 $i\omega$。交流电路、波动光学和整个量子力学都建立在复指数上。</p>
+
+<h2>线性代数</h2>
+<p>矢量空间、矩阵、本征值问题 $A\mathbf v=\lambda\mathbf v$。在量子力学里，态是矢量，可观测量是厄米矩阵，测量结果是本征值。耦合振子的简正模、转动惯量主轴、应力张量也是本征值问题。</p>
+
+<h2>傅里叶分析</h2>
+<p>任何合理的函数都能分解为正弦波的叠加：</p>
+$$f(x)=\frac{1}{2\pi}\int_{-\infty}^{\infty}\tilde f(k)\,e^{ikx}\,dk$$
+<p>空间上越窄的波包需要越宽的波数范围，$\Delta x\,\Delta k\ge\tfrac12$。这是纯数学事实，乘上 $\hbar$ 就成了海森堡不确定关系。</p>
+
+<h2>概率与统计</h2>
+<p>期望、方差、高斯分布、二项分布和斯特林公式 $\ln N!\approx N\ln N-N$。统计物理的核心论断是：粒子数 $N$ 很大时，相对涨落按 $1/\sqrt N$ 缩小，因此宏观量几乎确定。</p>
+
+<h2>量纲分析与估算</h2>
+<p>不解方程也能得到答案的形式。单摆周期只可能依赖摆长 $l$、重力加速度 $g$ 和质量 $m$；能凑出时间量纲的唯一组合是 $\sqrt{l/g}$，所以 $T\propto\sqrt{l/g}$，且与质量无关。完整计算只是补上系数 $2\pi$。</p>
+<div class="pit"><strong>常见误区</strong>：认为必须把数学学得严格才能开始。物理学家用的数学以算得对为准，严格性可以后补。卡在 ε-δ 语言上而迟迟不碰物理，是成人自学最常见的放弃原因。</div>
+
+<h2>生活里的例子</h2><ul><li><strong>复利</strong>：年利率 100% 的存款，利息结算得越频繁，一年后的本息越接近 2.718 倍，这就是 $e$ 的来历。</li><li><strong>天气图上的等压线</strong>：线越密，气压梯度越大，风越强。梯度就是这个意思。</li><li><strong>降噪和修图</strong>：把信号做傅里叶变换，删掉不想要的频率，再变回来。</li><li><strong>估算练手</strong>：一座城市有多少位钢琴调音师？全国一年卖出多少条轮胎？拆成几个能猜的数相乘即可。</li></ul><h2>它改变了什么</h2><p>没有微积分就没有工程学。桥梁受力、电路响应、火箭轨道、流行病传播、期权定价，用的是同一套微分方程。学会这一章的工具，相当于拿到了读懂几乎所有定量学科的入场券。</p>
+<h2>练习</h2>
+<details class="ex"><summary>1. 把 $\gamma=(1-v^2/c^2)^{-1/2}$ 展开到 $v^2/c^2$ 的一阶，并说明动能公式从哪里来。</summary><p>用 $(1+x)^n\approx1+nx$，取 $x=-v^2/c^2$，$n=-\tfrac12$，得 $\gamma\approx1+\frac{v^2}{2c^2}$。相对论能量 $E=\gamma mc^2\approx mc^2+\tfrac12mv^2$，第二项正是牛顿动能。</p></details>
+<details class="ex"><summary>2. 用量纲分析估计核爆火球半径 $R$ 与能量 $E$、空气密度 $\rho$、时间 $t$ 的关系。</summary><p>$[E]=\mathrm{kg\,m^2s^{-2}}$，$[\rho]=\mathrm{kg\,m^{-3}}$。唯一有长度量纲的组合是 $R\sim(Et^2/\rho)^{1/5}$。G. I. Taylor 用公开的火球照片据此估出了当时保密的三位一体试验当量。</p></details>
+<details class="ex"><summary>3. 计算 $\nabla\cdot\mathbf r$ 与 $\nabla\times\mathbf r$，其中 $\mathbf r=(x,y,z)$。</summary><p>$\nabla\cdot\mathbf r=1+1+1=3$；$\nabla\times\mathbf r=0$。径向场有源无旋。</p></details>
+<div class="foot" data-ch="math"></div>
+</section>
+
+<!-- ================= 02 ================= -->
+<section class="ch" id="mechanics">
+<p class="eyebrow">02 · CLASSICAL MECHANICS</p>
+<h1>经典力学</h1>
+<p class="lead">力学是全部物理的语法。动量、能量、角动量这些概念在这里诞生，之后在每一门学科里以新的面貌出现。</p>
+<p class="pre">前置：01 · 配套：Kleppner《力学引论》；Taylor《经典力学》</p>
+<div class="plain"><h3>先用大白话说</h3><p>力学只回答一个问题：东西为什么这样动。牛顿的答案很短：没人管它，它就保持原样；有力作用，它就改变速度，改变的快慢与力成正比、与质量成反比。</p><p>最违反直觉的一点是「保持运动不需要力」。地面上的东西会停下来，是因为有摩擦在推它。在冰面上推一下冰壶，它会滑很远；到了太空，它会一直滑下去。</p><p>守恒量可以理解成自然界的记账规则：能量像钱，可以在动能、势能、热之间换币种，总额不变。很多题目不用追踪过程，只要对一下账就能得到答案。</p></div>
+<h2>背景与故事</h2><div class="story"><h3>伽利略的思想实验</h3><p>亚里士多德说重的东西落得快，这个说法被相信了近两千年。伽利略用一个推理驳倒了它：把一块重石头和一块轻石头绑在一起，按旧说法，轻的会拖慢重的，所以整体更慢；但绑起来整体更重，又应该更快。结论自相矛盾，所以旧说法必错。比萨斜塔扔球的故事多半是后人的演绎，他真正做的是让小球滚下斜面，用水钟计时。1971 年，阿波罗 15 号宇航员在月球上同时松开锤子和羽毛，两者同时落地。</p></div><div class="story"><h3>哈雷的一次拜访</h3><p>1684 年，哈雷去剑桥问牛顿：如果引力与距离平方成反比，行星轨道是什么形状？牛顿立刻回答是椭圆，说自己早就算过，只是稿纸找不到了。在哈雷的催促和出资下，牛顿用了不到三年写出《自然哲学的数学原理》。当时皇家学会刚把经费花在一本卖不动的《鱼类志》上，是哈雷自掏腰包付了印刷费。</p></div><div class="story"><h3>笔尖上发现的行星</h3><p>天王星的轨道总是与计算有微小偏差。法国人勒威耶假设外面还有一颗未知行星在拉它，反推出这颗行星的位置，写信告诉柏林天文台。1846 年 9 月 23 日，伽勒收到信的当晚把望远镜指向那片天区，在偏差不到 1 度的地方找到了海王星。牛顿力学的威望由此达到顶峰。</p></div>
+
+<h2>牛顿三定律</h2>
+<p>第一定律定义惯性系；第二定律是动力学方程；第三定律保证孤立系统总动量守恒。</p>
+$$\mathbf F=\frac{d\mathbf p}{dt},\qquad \mathbf p=m\mathbf v$$
+<p>解题的标准流程：选对象、画受力图、选坐标、列方程、解微分方程、检查极限情形。给定力和初始位置速度，未来完全确定，这就是经典决定论。</p>
+
+<h2>三大守恒量</h2>
+<p><strong>动量</strong>：合外力为零则 $\mathbf p$ 守恒。<strong>能量</strong>：对保守力可定义势能 $V$，使 $\mathbf F=-\nabla V$，则</p>
+$$E=\tfrac12mv^2+V(\mathbf r)=\text{常数}$$
+<p><strong>角动量</strong> $\mathbf L=\mathbf r\times\mathbf p$：合外力矩 $\boldsymbol\tau=\mathbf r\times\mathbf F$ 为零则守恒。花样滑冰选手收臂加速、行星近日点运动更快，都是它的表现。守恒量的价值在于不解运动方程就能回答问题。</p>
+
+<h2>有心力与开普勒问题</h2>
+<p>引力 $F=-GMm/r^2$ 指向中心，角动量守恒，运动限于平面。把角向运动的动能并入势能，得到一维有效势：</p>
+$$V_{\text{eff}}(r)=-\frac{GMm}{r}+\frac{L^2}{2mr^2}$$
+<p>第二项叫离心势垒，阻止行星落入太阳。$E\lt0$ 时轨道为椭圆，$E=0$ 为抛物线，$E\gt0$ 为双曲线。开普勒第三定律由此得出：</p>
+$$T^2=\frac{4\pi^2}{GM}a^3$$
+<p>只有平方反比力和线性回复力能让所有束缚轨道闭合（伯特兰定理）。水星轨道不完全闭合，正是广义相对论的第一个证据。</p>
+
+<h2>刚体转动</h2>
+<p>平动与转动逐项对应：质量对应转动惯量 $I=\int r^2dm$，力对应力矩，$\tau=I\alpha$，转动动能 $\tfrac12I\omega^2$。陀螺在重力矩作用下不倒而进动，进动角速度为</p>
+$$\Omega=\frac{mgr}{I\omega}$$
+<p>力矩改变的是角动量的方向。自转越快，进动越慢。</p>
+
+<h2>非惯性系</h2>
+<p>在以角速度 $\boldsymbol\Omega$ 转动的参考系里，需加入惯性力：离心力 $-m\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r)$ 与科里奥利力 $-2m\boldsymbol\Omega\times\mathbf v$。后者使北半球运动物体向右偏，决定了台风的旋转方向，也让傅科摆的摆动平面缓慢转动。</p>
+
+<div class="lab">
+<h3>演示：大角度单摆</h3>
+<canvas id="cvPend" aria-label="单摆动画"></canvas>
+<label for="pendA">初始摆角 <input type="range" id="pendA" min="5" max="175" value="60"><span id="pendAv">60°</span></label>
+<div class="out" id="pendOut"></div>
+<p style="font-size:14px;color:var(--muted);margin:.5em 0 0">小角度公式 $T_0=2\pi\sqrt{l/g}$ 来自 $\sin\theta\approx\theta$。拉大摆角，周期变长，摆不再等时。精确周期由椭圆积分给出。</p>
+</div>
+
+<div class="pit"><strong>常见误区</strong>：①「力维持运动」。力改变运动，匀速直线运动不需要力。②「离心力把物体甩出去」。在惯性系里不存在离心力，物体只是沿切线保持原有运动。③「重的物体下落更快」。真空中加速度相同，因为引力质量与惯性质量相等，这个巧合后来成为广义相对论的出发点。</div>
+<div class="scale"><strong>量级感</strong>：步行 1.4 m/s；声速 340 m/s；地球表面逃逸速度 11.2 km/s；地球公转 30 km/s；太阳绕银心 220 km/s。</div>
+
+<h2>生活里的例子</h2><ul><li><strong>刹车距离</strong>：动能与速度平方成正比，车速加倍，刹车距离变成四倍。</li><li><strong>宇航员为什么失重</strong>：空间站处的重力仍有地面的约九成。宇航员和飞船一起在不停地下落，只是横向速度够快，一直落不到地面。</li><li><strong>电梯里的体重秤</strong>：加速上升时读数变大，秤量的是支持力。</li><li><strong>洗衣机脱水</strong>：没有力把水甩出去，是筒壁上的孔不再提供向心力，水沿直线飞走了。</li><li><strong>花样滑冰</strong>：收紧手臂，转动惯量变小，角动量守恒让转速变快。</li></ul><h2>它改变了什么</h2><p>牛顿之后，人们第一次相信天上和地上服从同一套规律，而且可以算出来。拉普拉斯甚至设想：一个知道所有粒子位置和速度的智者，可以算出全部的过去和未来。</p><p>工业革命的机械、今天的建筑、汽车、飞机和航天轨道设计，用的仍是这一章的物理。把探测器送到冥王星只需要牛顿力学。</p>
+<h2>练习</h2>
+<details class="ex"><summary>1. 推导地球表面的逃逸速度。</summary><p>能量守恒：$\tfrac12mv^2-GMm/R=0$，得 $v=\sqrt{2GM/R}=\sqrt{2gR}=\sqrt{2\times9.8\times6.37\times10^6}\approx11.2$ km/s。</p></details>
+<details class="ex"><summary>2. 求地球同步轨道的半径。</summary><p>由 $T^2=4\pi^2r^3/GM$，$T=86164$ s（恒星日），$GM=3.986\times10^{14}$，得 $r\approx4.22\times10^7$ m，即离地面约 35800 km。</p></details>
+<details class="ex"><summary>3. 实心圆柱沿倾角 $\theta$ 的斜面纯滚动，求加速度。</summary><p>能量法：$mgh=\tfrac12mv^2+\tfrac12I\omega^2$，$I=\tfrac12mR^2$，$\omega=v/R$，故 $v^2=\tfrac43gh$，$a=\tfrac23g\sin\theta$。有三分之一的能量进入转动。</p></details>
+<details class="ex"><summary>4. 为什么潮汐一天涨落两次？</summary><p>潮汐来自月球引力在地球各处的差值。近月侧引力大于地心处，远月侧小于地心处，相对地心看，两侧的水都被拉离，形成两个隆起。地球自转一周经过两次隆起。</p></details>
+<div class="foot" data-ch="mechanics"></div>
+</section>
+
+<!-- ================= 03 ================= -->
+<section class="ch" id="waves">
+<p class="eyebrow">03 · OSCILLATIONS AND WAVES</p>
+<h1>振动与波</h1>
+<p class="lead">谐振子是物理学中出现次数最多的模型。从钟摆、电路、分子键到量子场，本质上都是它。</p>
+<p class="pre">前置：01、02 · 配套：French《振动与波》；Crawford《波动学》</p>
+<div class="plain"><h3>先用大白话说</h3><p>把任何东西从它舒服的位置拉开再松手，它多半会来回晃。秋千、琴弦、桥、原子里的电子、电路里的电流都是这样，所以物理学家几乎把所有问题都先当成弹簧来处理。</p><p>共振就是推秋千的经验：按它自己的节奏推，每次都帮上忙，越荡越高；乱推一气则没什么效果。</p><p>波是晃动在传递。体育场的人浪里，每个人只是原地起立坐下，传出去的是这个动作。</p></div>
+<h2>背景与故事</h2><div class="story"><h3>惠更斯病床上的发现</h3><p>1665 年，摆钟的发明者惠更斯卧病在床，盯着墙上并排挂着的两座摆钟发呆。他发现不管怎样打乱，半小时后两个摆总会变成一左一右的反相摆动。他称之为「奇妙的共感」，并找到了原因：两座钟通过共同的木梁传递极微弱的振动。这是耦合振子同步现象的第一次记录，萤火虫同步闪光和心脏起搏细胞同步跳动都属于同一类现象。</p></div><div class="story"><h3>会跳舞的大桥</h3><p>1940 年，美国塔科马海峡大桥通车仅四个月，就在一场时速约 64 公里的风中剧烈扭动并坍塌，过程被完整拍了下来。很多教科书把它当作共振的例子。后来的研究表明真正的原因是气动颤振：桥面的扭动改变了气流，气流又反过来加剧扭动。此后所有大桥都要先做风洞试验。</p></div><div class="story"><h3>齐步走的士兵</h3><p>1831 年，英国一队士兵齐步走过布劳顿吊桥，脚步的节奏恰好接近桥的固有频率，桥断了。从那以后，军队过桥要便步走。</p></div>
+
+<h2>简谐振动</h2>
+$$m\ddot x=-kx\ \Rightarrow\ x(t)=A\cos(\omega_0t+\varphi),\quad \omega_0=\sqrt{k/m}$$
+<p>频率与振幅无关。动能和势能周期性互换，平均各占一半。任何稳定平衡点附近的小振动都具有这个形式，$k=V''(x_0)$。</p>
+
+<h2>阻尼、受迫与共振</h2>
+$$\ddot x+\gamma\dot x+\omega_0^2x=\frac{F_0}{m}\cos\omega t$$
+<p>稳态振幅为</p>
+$$A(\omega)=\frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}}$$
+<p>驱动频率接近 $\omega_0$ 时振幅出现尖峰，即共振。品质因数 $Q=\omega_0/\gamma$ 表示能量衰减到 $1/e$ 所需的弧度数，也是共振峰的锐度。石英晶振 $Q$ 约 $10^5$，激光干涉引力波探测器的悬挂系统更高。</p>
+
+<h2>耦合振子与简正模</h2>
+<p>两个用弹簧相连的摆有两种独立的集体运动：同相摆动和反相摆动，各有自己的频率。任意运动都是这两种简正模的叠加，能量在两摆之间来回拍动。$N$ 个耦合振子有 $N$ 个模；$N$ 趋于无穷时就过渡到连续介质中的波，晶格中的这类模式量子化后叫声子。</p>
+
+<h2>波动方程</h2>
+$$\frac{\partial^2u}{\partial t^2}=v^2\frac{\partial^2u}{\partial x^2}$$
+<p>弦上 $v=\sqrt{T/\mu}$（张力除以线密度）。单色波 $u=A\cos(kx-\omega t)$，波数 $k=2\pi/\lambda$。波传递能量和动量而不传递物质。方程是线性的，所以解可以叠加，干涉和驻波都由此而来。</p>
+
+<h2>色散、相速度与群速度</h2>
+<p>$\omega$ 与 $k$ 的关系叫色散关系，它包含一种波的全部传播信息。</p>
+$$v_p=\frac{\omega}{k},\qquad v_g=\frac{d\omega}{dk}$$
+<p>波包和信号以群速度传播。深水重力波 $\omega=\sqrt{gk}$，群速度是相速度的一半，因此能看到波纹从波群后端出现、向前穿过再从前端消失。</p>
+
+<h2>驻波与边界条件</h2>
+<p>两端固定、长 $L$ 的弦只允许 $\lambda_n=2L/n$，频率 $f_n=nv/2L$。<strong>边界条件导致离散频谱</strong>，这正是量子力学中能级量子化的数学根源。</p>
+<div class="pit"><strong>常见误区</strong>：相速度超过光速并不违反相对论。等离子体和波导中 $v_p\gt c$ 很常见，但携带信息的群速度（更准确地说是信号前沿速度）不超过 $c$。</div>
+
+<h2>生活里的例子</h2><ul><li><strong>收音机调台</strong>：转旋钮是在改变电路的固有频率，让它只对某一个电台的频率共振。</li><li><strong>降噪耳机</strong>：麦克风收到噪声，喇叭发出一个刚好反相的波，两者叠加相消。</li><li><strong>吉他和钢琴</strong>：同一个音高听起来不同，是因为各次泛音的比例不同。</li><li><strong>地震预警</strong>：纵波跑得比破坏力强的横波快，仪器抓到纵波后可以抢出几秒到几十秒。</li><li><strong>酒杯被唱碎</strong>：声音频率对准杯子的固有频率，且杯子的品质因数足够高。</li></ul><h2>它改变了什么</h2><p>波的语言统一了声、光、无线电和水面涟漪。通信技术的全部内容都是产生、调制和接收波。</p><p>更深远的影响在后面：量子力学发现物质本身就是波，原子的能级就是电子波在原子里的驻波。这一章学的驻波和边界条件，到第 10 章会原样再用一次。</p>
+<h2>练习</h2>
+<details class="ex"><summary>1. 证明深水波的群速度是相速度的一半。</summary><p>$\omega=\sqrt{gk}$，$v_p=\sqrt{g/k}$，$v_g=\tfrac12\sqrt{g/k}=v_p/2$。</p></details>
+<details class="ex"><summary>2. 吉他弦长 0.65 m，线密度 $1.0\times10^{-3}$ kg/m，要调到 330 Hz，需要多大张力？</summary><p>$f_1=v/2L$，$v=2\times0.65\times330=429$ m/s，$T=\mu v^2\approx184$ N。</p></details>
+<details class="ex"><summary>3. 一个摆振幅每摆动 100 次衰减到 $1/e$，求 $Q$。</summary><p>振幅按 $e^{-\gamma t/2}$ 衰减，$\gamma t/2=1$ 时 $t=100T$，故 $\gamma=2/(100T)$，$Q=\omega_0/\gamma=2\pi\times100/2\approx314$。</p></details>
+<div class="foot" data-ch="waves"></div>
+</section>
+
+<!-- ================= 04 ================= -->
+<section class="ch" id="thermo">
+<p class="eyebrow">04 · THERMODYNAMICS</p>
+<h1>热力学</h1>
+<p class="lead">热力学不关心物质由什么构成，只凭几条定律就限定了一切热机、制冷机、电池和化学反应能做到的极限。爱因斯坦认为它是唯一不会被推翻的物理理论。</p>
+<p class="pre">前置：01、02 · 配套：Schroeder《热物理导论》；汪志诚《热力学·统计物理》</p>
+<div class="plain"><h3>先用大白话说</h3><p>热力学最初是一门工程学问：烧一吨煤，最多能换来多少功？答案出人意料地普遍，与机器用什么材料、什么构造无关，只取决于高温和低温两个数。</p><p>第一定律说能量不会凭空产生，所以没有免费的午餐。第二定律更狠：能量虽然不灭，品质却在下降。一杯热水的热量散到房间里，能量一点没少，但你再也没法用它泡茶了。熵就是衡量这种品质贬值的量。</p><p>可以把熵想成一副牌的乱度。新牌只有一种排法，洗乱的排法多得数不清。随手洗牌，牌只会越来越乱，原因只是乱的排法占了绝大多数。</p></div>
+<h2>背景与故事</h2><div class="story"><h3>炮膛里的线索</h3><p>18 世纪的人认为热是一种叫热质的流体。1798 年，伦福德伯爵在慕尼黑监督钻炮膛，注意到只要钻头不停，热就源源不断地冒出来，足够把水烧开，而且永远用不完。一种物质不可能无限供应，所以热只能是运动。</p></div><div class="story"><h3>28 岁的卡诺</h3><p>1824 年，法国工程师卡诺出版了一本小册子《论火的动力》，证明了热机效率的上限。书几乎没人读。八年后他死于霍乱，年仅 36 岁，按当时的防疫规定，他的大部分遗物和手稿被烧掉了。又过了十几年，开尔文和克劳修斯才从这本小册子里提炼出第二定律。</p></div><div class="story"><h3>麦克斯韦的小妖</h3><p>麦克斯韦设想过一个把守小门的精灵：它只放快分子去左边，慢分子去右边，不做功就能让一边变热一边变冷，似乎违反了第二定律。这个难题困扰了物理学家一百年。最后的答案来自信息论：小妖必须记住每个分子的信息，而擦除记忆要付出能量代价，每擦除 1 比特至少产生 $k_BT\ln2$ 的热。信息是物理的。</p></div>
+
+<h2>四条定律</h2>
+<ul>
+<li><strong>第零定律</strong>：热平衡具有传递性，由此可以定义温度。</li>
+<li><strong>第一定律</strong>：能量守恒，$dU=\delta Q-\delta W$。热和功是传递能量的两种方式，不是系统拥有的量。</li>
+<li><strong>第二定律</strong>：孤立系统的熵不减少。等价表述：热量不能自发从低温流向高温；不可能从单一热源取热全部变成功。</li>
+<li><strong>第三定律</strong>：温度趋于绝对零度时熵趋于常数，绝对零度不能通过有限步骤到达。</li>
+</ul>
+
+<h2>熵与基本方程</h2>
+<p>可逆过程中 $dS=\delta Q_{\text{rev}}/T$。把它代入第一定律，得到热力学基本方程：</p>
+$$dU=T\,dS-p\,dV+\mu\,dN$$
+<p>熵是状态函数。不可逆过程（摩擦、自由膨胀、有限温差传热）产生熵，这部分功的损失无法挽回。熵给出了时间的方向。</p>
+
+<h2>卡诺定理与效率上限</h2>
+<p>工作在高温 $T_h$ 和低温 $T_c$ 之间的任何热机，效率不超过</p>
+$$\eta_{\max}=1-\frac{T_c}{T_h}$$
+<p>推导只需两行：循环一周，热机从高温吸热 $Q_h$，向低温放热 $Q_c$，总熵变 $-Q_h/T_h+Q_c/T_c\ge0$，故 $Q_c/Q_h\ge T_c/T_h$。反向运行即热泵，理想制热性能系数为 $T_h/(T_h-T_c)$，可以远大于 1。</p>
+
+<h2>热力学势</h2>
+<p>不同约束条件下，趋于极小的量不同：</p>
+<div class="tw"><table>
+<tr><th>势</th><th>定义</th><th>自然变量</th><th>使用场合</th></tr>
+<tr><td>内能 $U$</td><td></td><td>$S,V$</td><td>孤立系统</td></tr>
+<tr><td>焓 $H$</td><td>$U+pV$</td><td>$S,p$</td><td>等压过程的吸放热</td></tr>
+<tr><td>亥姆霍兹自由能 $F$</td><td>$U-TS$</td><td>$T,V$</td><td>等温等容，统计物理</td></tr>
+<tr><td>吉布斯自由能 $G$</td><td>$U-TS+pV$</td><td>$T,p$</td><td>化学反应、相变、电池</td></tr>
+</table></div>
+<p>等温等压下自发过程的判据是 $\Delta G\lt0$。电池能输出的最大电功等于 $-\Delta G$，所以电动势 $\mathcal E=-\Delta G/nF$。由全微分的对称性可得麦克斯韦关系，例如 $(\partial S/\partial V)_T=(\partial p/\partial T)_V$，把难测的量换成易测的量。</p>
+
+<h2>相变</h2>
+<p>两相共存时化学势相等。共存曲线的斜率由克拉珀龙方程给出：</p>
+$$\frac{dp}{dT}=\frac{L}{T\,\Delta v}$$
+<p>$L$ 是潜热，$\Delta v$ 是比体积之差。冰的体积大于水，所以斜率为负，加压使熔点降低。临界点以上气液不再有区别。</p>
+<div class="pit"><strong>常见误区</strong>：①「熵就是混乱」。更准确的说法是熵衡量与宏观状态相容的微观状态数目。②「生命违反第二定律」。生命是开放系统，靠向环境排出更多的熵来维持自身的低熵。③「热量是物体含有的东西」。物体含有内能，热量只在传递过程中才有意义。</div>
+<div class="scale"><strong>量级感</strong>：水的比热 4186 J/(kg·K)；汽化潜热 2.26 MJ/kg；燃煤电厂蒸汽约 850 K，卡诺上限约 65%，实际 40% 左右；家用空调的性能系数为 3 至 5。</div>
+
+<h2>生活里的例子</h2><ul><li><strong>开着冰箱门能给厨房降温吗</strong>：不能。冰箱只是把热从里面搬到背后，压缩机耗的电最终也变成热，厨房只会更热。</li><li><strong>空调为什么省电</strong>：它搬运热量，制造热量的事不归它管。花 1 度电可以搬 3 到 5 度电的热。</li><li><strong>高压锅</strong>：压强升高，水的沸点升到约 120°C，食物熟得更快。高山上相反，水 80 多度就开了，煮不熟饭。</li><li><strong>出汗降温</strong>：每蒸发 1 克汗带走约 2400 焦热量。湿度高时汗蒸发不掉，所以闷热比干热难受。</li><li><strong>发电厂的冷却塔</strong>：那不是浪费，热机必须向低温处排热才能运转，这是第二定律的要求。</li></ul><h2>它改变了什么</h2><p>蒸汽机、内燃机、燃气轮机、冰箱、空调和整个化学工业都建立在热力学之上。任何一项能源技术，无论是电厂、电池、光伏还是储能，第一件事都是算它的热力学效率上限。</p><p>熵的概念后来走出了物理。香农在 1948 年用同一个公式定义了信息熵，开创了信息论；生命为何能维持有序、时间为何只向前流，也都要用熵来回答。</p>
+<h2>练习</h2>
+<details class="ex"><summary>1. 1 kg 0°C 的水与 1 kg 100°C 的水混合，求总熵变。</summary><p>终温 50°C（323.15 K）。$\Delta S=mc\left[\ln\frac{323.15}{273.15}+\ln\frac{323.15}{373.15}\right]=4186\times(0.1681-0.1439)\approx101$ J/K，大于零，过程不可逆。</p></details>
+<details class="ex"><summary>2. 室外 0°C，室内 20°C，理想热泵每消耗 1 J 电能可向室内送多少热？</summary><p>$T_h/(T_h-T_c)=293.15/20\approx14.7$ J。实际机器因温差和摩擦损失远低于此，但仍明显优于电阻加热的 1 J。</p></details>
+<details class="ex"><summary>3. 理想气体自由膨胀到两倍体积，温度不变，熵变是多少？</summary><p>熵是状态函数，用等温可逆过程计算：$\Delta S=nR\ln2$。虽然没有热量交换，熵依然增加。</p></details>
+<div class="foot" data-ch="thermo"></div>
+</section>
+
+<!-- ================= 05 ================= -->
+<section class="ch" id="em">
+<p class="eyebrow">05 · ELECTROMAGNETISM</p>
+<h1>电磁学</h1>
+<p class="lead">四个方程统一了电、磁和光，预言了无线电波，并暗含相对论。现代技术文明几乎全部建立在这一章之上。</p>
+<p class="pre">前置：01、02、03 · 配套：Purcell《电磁学》；Griffiths《电动力学导论》</p>
+<div class="plain"><h3>先用大白话说</h3><p>电和磁是同一件事的两面：电荷产生电场，运动的电荷（电流）产生磁场，变化的磁场又能产生电场。发电机和电动机就是最后这句话的两种用法。</p><p>场可以想成充满空间的一张看不见的网。摇动一个电荷，网上的抖动以光速向外传开，这就是电磁波。无线电、微波、红外线、可见光、X 射线只是抖动快慢不同。</p><p>麦克斯韦方程组看起来吓人，其实只说了四句话：电荷发出电场；磁场没有源头，磁感线总是闭合的；变化的磁场生出电场；电流和变化的电场生出磁场。</p></div>
+<h2>背景与故事</h2><div class="story"><h3>课堂上的意外</h3><p>1820 年，丹麦教授奥斯特在讲课时接通电路，无意中看到旁边的指南针抖了一下。此前人们一直以为电和磁毫不相干。消息传到巴黎，安培在几周内就建立了电流之间相互作用的数学理论。</p></div><div class="story"><h3>订书学徒法拉第</h3><p>法拉第出身铁匠家庭，13 岁辍学去书店当装订学徒，靠读手里装订的书自学。他把听戴维讲座的笔记工整地装订成册寄给戴维，由此得到了皇家研究所的助手工作。他几乎不会高等数学，却靠画图想出了「力线」和场的概念，并在 1831 年发现电磁感应。传说有官员问他这个发现有什么用，他回答：「阁下，也许有一天您可以对它征税。」这句话的出处已无可考，但它说对了。</p></div><div class="story"><h3>从方程到越洋电报</h3><p>1865 年，麦克斯韦把前人的实验定律写成方程，补上一项后算出存在一种以光速传播的波，于是断言光就是电磁波。他 48 岁去世，没能看到验证。1887 年赫兹在实验室里产生并接收了无线电波，有学生问这有什么用，赫兹说大概没什么用。14 年后，马可尼把无线电信号送过了大西洋。</p></div>
+
+<h2>场的观念</h2>
+<p>电荷并不直接作用于远处电荷。电荷在周围建立电场 $\mathbf E$ 和磁场 $\mathbf B$，场再作用于别的电荷。场携带能量和动量，是与粒子同等真实的物理实体。带电粒子受力为洛伦兹力：</p>
+$$\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B)$$
+
+<h2>麦克斯韦方程组</h2>
+$$\nabla\cdot\mathbf E=\frac{\rho}{\varepsilon_0}\qquad\text{电荷是电场的源（高斯定律）}$$
+$$\nabla\cdot\mathbf B=0\qquad\text{不存在磁单极}$$
+$$\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t}\qquad\text{变化的磁场产生电场（法拉第）}$$
+$$\nabla\times\mathbf B=\mu_0\mathbf J+\mu_0\varepsilon_0\frac{\partial\mathbf E}{\partial t}\qquad\text{电流和变化的电场产生磁场（安培–麦克斯韦）}$$
+<p>最后一项位移电流是麦克斯韦的补充。没有它，电荷守恒 $\partial_t\rho+\nabla\cdot\mathbf J=0$ 就不成立，也不会有电磁波。</p>
+
+<h2>电磁波</h2>
+<p>在真空中对法拉第定律取旋度，代入第四式，得到</p>
+$$\nabla^2\mathbf E=\mu_0\varepsilon_0\frac{\partial^2\mathbf E}{\partial t^2},\qquad c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}$$
+<p>由两个静电学、静磁学实验常数算出的波速恰好等于光速。光是电磁波。$\mathbf E$、$\mathbf B$ 和传播方向两两垂直，$E=cB$。</p>
+
+<h2>能量与动量</h2>
+$$u=\tfrac12\varepsilon_0E^2+\frac{B^2}{2\mu_0},\qquad \mathbf S=\frac{1}{\mu_0}\mathbf E\times\mathbf B$$
+<p>坡印廷矢量 $\mathbf S$ 是能流密度。电路里的能量经导线周围空间中的场流入负载，导线只是引导场的边界。光也有动量，辐射压 $p=I/c$，这是光帆的原理。</p>
+
+<h2>势与规范不变性</h2>
+<p>引入标势 $\phi$ 和矢势 $\mathbf A$：$\mathbf B=\nabla\times\mathbf A$，$\mathbf E=-\nabla\phi-\partial_t\mathbf A$。作变换 $\mathbf A\to\mathbf A+\nabla\chi$，$\phi\to\phi-\partial_t\chi$，场不变。这种规范对称性起初只像数学冗余，后来成为构造一切基本相互作用理论的原则。</p>
+
+<h2>介质与电路</h2>
+<p>介质中引入 $\mathbf D=\varepsilon\mathbf E$ 和 $\mathbf H=\mathbf B/\mu$ 以吸收束缚电荷和磁化电流的效应。电阻、电容、电感分别对应耗散、电场储能 $\tfrac12CV^2$ 和磁场储能 $\tfrac12LI^2$。$LC$ 回路就是电学谐振子，$\omega_0=1/\sqrt{LC}$。</p>
+
+<h2>辐射</h2>
+<p>加速的电荷发出辐射，功率由拉莫尔公式给出：</p>
+$$P=\frac{q^2a^2}{6\pi\varepsilon_0c^3}$$
+<p>按经典理论，绕核运动的电子会在约 $10^{-11}$ 秒内辐射完能量坠入原子核。原子的稳定性是经典物理的重大失败，引出了量子力学。</p>
+
+<h2>与相对论的统一</h2>
+<p>磁力可以理解为电力的相对论效应：换到随电荷运动的参考系，导线因长度收缩而带净电荷，原来的磁力变成电力。$\mathbf E$ 和 $\mathbf B$ 是同一个反对称张量 $F_{\mu\nu}$ 的分量。</p>
+<div class="pit"><strong>常见误区</strong>：①「电子在导线里以光速跑」。电子漂移速度不到 0.1 mm/s，以接近光速传播的是场的变化。②「电池提供电子」。电池只提供电动势，导线里的电子原本就在。③「磁力做功」。磁力始终垂直于速度，不做功。电动机里做功的最终是电场。</div>
+<div class="scale"><strong>量级感</strong>：地磁场约 50 μT；核磁共振 1.5 至 3 T；空气击穿场强约 3 MV/m；地球轨道处太阳辐照度 1361 W/m²。</div>
+
+<h2>生活里的例子</h2><ul><li><strong>电磁炉和无线充电</strong>：线圈里的交变电流产生变化的磁场，在锅底或手机线圈里感应出电流。</li><li><strong>为什么小鸟站在高压线上没事</strong>：它两只脚之间几乎没有电压差，没有电流流过身体。</li><li><strong>微波炉的门</strong>：金属网的孔远小于 12 厘米的微波波长，微波出不来；可见光波长小得多，所以你能看见里面。</li><li><strong>刷卡和门禁</strong>：卡里没有电池，读卡器的交变磁场在卡的线圈里感应出电流，给芯片供电。</li><li><strong>交流电为什么能远距离输送</strong>：变压器靠电磁感应升压，电压越高电流越小，线路损耗按电流平方下降。</li></ul><h2>它改变了什么</h2><p>发电机、电动机、变压器、电网、电报、电话、无线电、电视、雷达、互联网，第二次工业革命以来的技术大半出自这四个方程。费曼说过，从人类历史的长远眼光看，19 世纪最重大的事件无疑是麦克斯韦发现了电动力学定律。</p><p>它还埋下了下一场革命的种子：方程里的光速是一个固定的数，没说相对于谁。认真对待这一点的人是爱因斯坦，结果就是相对论。</p>
+<h2>练习</h2>
+<details class="ex"><summary>1. 截面 1 mm² 的铜线通过 1 A 电流，求电子漂移速度（$n=8.5\times10^{28}$ m⁻³）。</summary><p>$v=I/(nAe)=1/(8.5\times10^{28}\times10^{-6}\times1.6\times10^{-19})\approx7.4\times10^{-5}$ m/s，每小时约 27 cm。</p></details>
+<details class="ex"><summary>2. 求太阳光（1361 W/m²）的电场振幅。</summary><p>$I=\tfrac12\varepsilon_0cE_0^2$，$E_0=\sqrt{2I/\varepsilon_0c}\approx1.0\times10^3$ V/m。</p></details>
+<details class="ex"><summary>3. 用高斯定律求无限长均匀带电直线（线密度 $\lambda$）的电场。</summary><p>取同轴圆柱面，$E\cdot2\pi rL=\lambda L/\varepsilon_0$，故 $E=\lambda/(2\pi\varepsilon_0r)$，沿径向。</p></details>
+<details class="ex"><summary>4. 平行板电容器充电时，板间没有电荷流过，磁场从哪里来？</summary><p>板间电场在变化，位移电流 $\varepsilon_0\,\partial_tE\cdot A$ 恰好等于导线中的传导电流，它产生与导线周围相同的环形磁场。</p></details>
+<div class="foot" data-ch="em"></div>
+</section>
+
+<!-- ================= 06 ================= -->
+<section class="ch" id="optics">
+<p class="eyebrow">06 · OPTICS</p>
+<h1>光学</h1>
+<p class="lead">光学是电磁学的应用，也是通往量子力学的门。干涉和衍射给出了最直接的波动性证据。</p>
+<p class="pre">前置：03、05 · 配套：Hecht《光学》；赵凯华《光学》</p>
+<div class="plain"><h3>先用大白话说</h3><p>光到底是什么，争了两百年。牛顿认为是一颗颗小微粒，惠更斯认为是波。这一章的大部分内容是波动说获胜的证据：光会拐弯（衍射），两束光叠在一起可以变暗（干涉）。</p><p>干涉可以这样理解：两列水波相遇，峰对峰的地方更高，峰对谷的地方抹平。光也一样，所以「光加光等于暗」是可能的。</p><p>日常生活里光看起来走直线，是因为它的波长只有头发丝直径的百分之一左右，拐弯的幅度小到看不出来。</p></div>
+<h2>背景与故事</h2><div class="story"><h3>泊松亮斑</h3><p>1818 年，法国科学院悬赏征集关于光的衍射的论文。年轻工程师菲涅耳提交了一套波动理论。评委泊松是微粒说的支持者，他用菲涅耳的公式推出一个荒唐的结论：圆盘影子的正中心应该有一个亮点。他认为这足以驳倒波动说。评委会主席阿拉果决定做实验看看，结果亮点真的在那里。这个原本用来反驳的推论成了波动说最有力的证据，而亮点却以反对者泊松的名字流传下来。</p></div><div class="story"><h3>托马斯·杨的双缝</h3><p>杨是医生，也是破译罗塞塔石碑的先驱之一。1801 年前后，他让一束光通过两条靠得很近的缝，在屏上看到了明暗相间的条纹，并第一次量出了光的波长。由于牛顿的权威，他的结果在英国被冷落了十几年。</p></div><div class="story"><h3>一根玻璃丝</h3><p>1966 年，在英国工作的华人工程师高锟发表论文指出：玻璃纤维传光损耗大的原因在于杂质，玻璃本身没有问题，只要提纯到足够程度，就能用来远距离通信。当时很少有人相信。今天全球互联网的流量几乎都跑在光纤里，高锟因此获得 2009 年诺贝尔物理学奖。</p></div>
+
+<h2>几何光学</h2>
+<p>波长远小于障碍物时，光可看作射线。费马原理：光沿所需时间取极值的路径传播。由它可推出反射定律和折射定律</p>
+$$n_1\sin\theta_1=n_2\sin\theta_2$$
+<p>薄透镜成像 $\frac1s+\frac1{s'}=\frac1f$。从光密到光疏介质，入射角超过 $\arcsin(n_2/n_1)$ 时发生全反射，这是光纤的原理。</p>
+
+<h2>干涉</h2>
+<p>两束相干光叠加，光强取决于相位差 $\delta$：$I=4I_0\cos^2(\delta/2)$。双缝间距 $d$ 时，亮纹满足</p>
+$$d\sin\theta=m\lambda$$
+<p>薄膜干涉解释了肥皂泡的颜色和镜头增透膜。迈克尔逊干涉仪能测出远小于波长的光程差，LIGO 用它测到了 $10^{-19}$ 米量级的臂长变化。</p>
+
+<div class="lab">
+<h3>演示：双缝干涉与单缝衍射包络</h3>
+<canvas id="cvSlit" aria-label="双缝干涉光强分布"></canvas>
+<label for="slL">波长 <input type="range" id="slL" min="400" max="700" value="550"><span id="slLv">550 nm</span></label>
+<label for="slD">缝间距 <input type="range" id="slD" min="20" max="200" value="80"><span id="slDv">80 μm</span></label>
+<label for="slA">缝宽 <input type="range" id="slA" min="5" max="60" value="20"><span id="slAv">20 μm</span></label>
+<div class="out" id="slOut"></div>
+</div>
+
+<h2>衍射与分辨极限</h2>
+<p>宽 $a$ 的单缝第一暗纹在 $\sin\theta=\lambda/a$。孔越小，光散得越开。口径 $D$ 的圆孔能分辨的最小角距离是</p>
+$$\theta_{\min}=1.22\frac{\lambda}{D}$$
+<p>这个瑞利判据决定了望远镜、显微镜和光刻机的极限。芯片制造转向 13.5 nm 极紫外光就是为了减小 $\lambda$。</p>
+
+<h2>偏振</h2>
+<p>光是横波，电场方向即偏振方向。线偏振光通过偏振片后光强 $I=I_0\cos^2\theta$（马吕斯定律）。以布儒斯特角 $\tan\theta_B=n_2/n_1$ 入射时，反射光完全偏振，偏光太阳镜据此消除水面眩光。</p>
+
+<h2>相干性与激光</h2>
+<p>普通光源的各个原子独立发光，相位随机。激光利用受激辐射使光子处于同一模式，要求粒子数反转和谐振腔。相干长度 $l_c\approx c/\Delta\nu$，稳频激光可达千米以上。</p>
+<div class="pit"><strong>常见误区</strong>：「光在介质中变慢是因为光子被原子反复吸收再发射」。正确图像是入射波驱动介质中的电子振动，电子发出的次级波与原波叠加，合成波的相速度变为 $c/n$。</div>
+
+<h2>生活里的例子</h2><ul><li><strong>天为什么蓝，夕阳为什么红</strong>：空气分子散射蓝光的能力比红光强好几倍。白天我们看到的是被散射到四面八方的蓝光；傍晚阳光要穿过更厚的大气，蓝光被散射掉，剩下红光。</li><li><strong>彩虹</strong>：阳光在水滴里折射、反射再折射，不同颜色偏折角度略有差别。彩虹总在背对太阳的方向，仰角约 42 度。</li><li><strong>肥皂泡和油膜的彩色</strong>：膜的上下两个表面反射的光发生干涉，膜厚不同处加强的颜色不同。</li><li><strong>3D 电影眼镜</strong>：左右镜片只让不同偏振的光通过，两只眼睛看到不同的画面。</li><li><strong>手机相机为什么拼不过大镜头</strong>：分辨极限与口径成反比，镜头小是物理上的硬伤，只能靠算法弥补。</li></ul><h2>它改变了什么</h2><p>望远镜让伽利略看到木星的卫星，显微镜让人看到细胞和细菌，这两样光学仪器分别打开了宇宙和生命两个世界。</p><p>今天的光学支撑着互联网（光纤）、芯片制造（光刻）、医疗（内窥镜、激光手术）和测量（激光干涉仪测到了引力波）。</p>
+<h2>练习</h2>
+<details class="ex"><summary>1. 瞳孔直径 3 mm，波长 550 nm，人眼的理论分辨角是多少？</summary><p>$\theta=1.22\times550\times10^{-9}/3\times10^{-3}\approx2.2\times10^{-4}$ rad，约 0.77 角分，与视力 1.0 对应的 1 角分相符。</p></details>
+<details class="ex"><summary>2. 镜头镀氟化镁（$n=1.38$）增透膜，针对 550 nm，最小厚度多少？</summary><p>两个界面反射光程差为半波长时相消：$2nt=\lambda/2$，$t=\lambda/4n\approx99.6$ nm。</p></details>
+<details class="ex"><summary>3. 求玻璃（$n=1.5$）的布儒斯特角。</summary><p>$\theta_B=\arctan1.5\approx56.3°$。</p></details>
+<div class="foot" data-ch="optics"></div>
+</section>
+
+<!-- ================= 07 ================= -->
+<section class="ch" id="sr">
+<p class="eyebrow">07 · SPECIAL RELATIVITY</p>
+<h1>狭义相对论</h1>
+<p class="lead">两条假设加上中学代数，就能推翻绝对时间。相对论修正的是我们对时空的直觉，其结论在粒子加速器里每天被验证。</p>
+<p class="pre">前置：02、05 · 配套：Taylor &amp; Wheeler《时空物理》；Morin《狭义相对论》</p>
+<div class="plain"><h3>先用大白话说</h3><p>相对论的出发点是一个实验事实：不管你怎样追光，测到的光速都一样。在高速公路上，你以 100 公里时速追一辆 120 的车，看它只有 20；但你以 0.9 倍光速追一束光，它仍以完整的光速离你而去。</p><p>速度是距离除以时间。如果速度对所有人都固定，那么让步的只能是距离和时间本身。于是运动的钟变慢，运动的尺变短，两个人对「同时」的判断也不一样。</p><p>这些效应在日常速度下小到测不出，所以我们的直觉里没有它。相对论只是把常识扩展到了我们没有经验的高速世界，在低速下它与常识完全一致。</p></div>
+<h2>背景与故事</h2><div class="story"><h3>追光的少年</h3><p>爱因斯坦 16 岁时问自己：如果我以光速跟着一束光跑，会看到什么？按当时的物理，应该看到一列静止不动的电磁波，可麦克斯韦方程不允许这种东西存在。这个矛盾他想了十年。</p></div><div class="story"><h3>专利局的奇迹年</h3><p>1905 年，26 岁的爱因斯坦是伯尔尼专利局的三级技术员，没有博士学位，没有大学职位。他利用业余时间在这一年里发表了四篇论文：光量子（后来为他赢得诺贝尔奖）、布朗运动（证实了原子存在）、狭义相对论，以及只有三页、推出 $E=mc^2$ 的补充。物理学史上只有牛顿的 1666 年可以与之相比。</p></div><div class="story"><h3>带着原子钟坐飞机</h3><p>1971 年，两位美国物理学家哈菲尔和基廷买了经济舱机票，带着四台铯原子钟搭民航班机绕地球飞了两圈，一圈向东，一圈向西，原子钟也占了座位。回来与留在地面的钟对比，差了几十到几百纳秒，方向和大小都与相对论的预言相符。</p></div>
+
+<h2>两条假设</h2>
+<ol><li>相对性原理：物理定律在所有惯性系中形式相同。</li><li>光速不变：真空光速对任何惯性观察者都是 $c$，与光源运动无关。</li></ol>
+
+<h2>洛伦兹变换</h2>
+<p>设 $S'$ 系相对 $S$ 系沿 $x$ 方向以速度 $v$ 运动，$\beta=v/c$：</p>
+$$x'=\gamma(x-vt),\qquad t'=\gamma\!\left(t-\frac{vx}{c^2}\right),\qquad \gamma=\frac{1}{\sqrt{1-\beta^2}}$$
+<p>三个直接推论：</p>
+<ul>
+<li><strong>同时的相对性</strong>：在一个参考系中同时而不同地的两个事件，在另一个参考系中不同时。这是其他所有佯谬的根源。</li>
+<li><strong>时间膨胀</strong>：运动的钟变慢，$\Delta t=\gamma\,\Delta\tau$。</li>
+<li><strong>长度收缩</strong>：运动的尺沿运动方向缩短，$L=L_0/\gamma$。</li>
+</ul>
+
+<h2>时空间隔</h2>
+<p>不同观察者对时间差和空间距离各执一词，但都同意</p>
+$$s^2=c^2\Delta t^2-\Delta x^2-\Delta y^2-\Delta z^2$$
+<p>$s^2\gt0$ 为类时间隔，两事件可以有因果联系；$s^2\lt0$ 为类空间隔，不可能有因果联系；$s^2=0$ 在光锥上。沿世界线积分的固有时 $\tau$ 是钟实际走过的时间。闵可夫斯基由此指出：时间和空间是同一个四维几何的不同方向。</p>
+
+<div class="lab">
+<h3>演示：时空图与洛伦兹因子</h3>
+<canvas id="cvSR" aria-label="闵可夫斯基时空图"></canvas>
+<label for="srB">速度 β = v/c <input type="range" id="srB" min="0" max="99" value="60"><span id="srBv">0.60</span></label>
+<div class="out" id="srOut"></div>
+<p style="font-size:14px;color:var(--muted);margin:.5em 0 0">运动观察者的时间轴和空间轴向光线对称地合拢。与 $x'$ 轴平行的线是他认定的同时。</p>
+</div>
+
+<h2>速度叠加</h2>
+$$u=\frac{u'+v}{1+u'v/c^2}$$
+<p>任何小于 $c$ 的速度叠加后仍小于 $c$；$u'=c$ 时得 $u=c$。</p>
+
+<h2>动力学</h2>
+<p>把时间和空间、能量和动量各组成四维矢量 $x^\mu=(ct,\mathbf x)$，$p^\mu=(E/c,\mathbf p)$，其中 $E=\gamma mc^2$，$\mathbf p=\gamma m\mathbf v$。四维动量的不变长度给出</p>
+$$E^2=(pc)^2+(mc^2)^2$$
+<p>静止时 $E=mc^2$，质量是能量的一种形式。无质量粒子 $E=pc$，必须以光速运动。有质量的物体加速到 $c$ 需要无穷大的能量。</p>
+
+<h2>多普勒效应</h2>
+<p>光源以 $\beta$ 远离时，$f_{\text{obs}}=f\sqrt{(1-\beta)/(1+\beta)}$。与声波不同，垂直方向也有频移，来自时间膨胀。</p>
+<div class="pit"><strong>常见误区</strong>：①「质量随速度增大」。现代用法中质量指不变的静质量，增大的是能量和动量。②「双生子佯谬说明理论自相矛盾」。两人并不对称：旅行者掉头时换了惯性系，他的世界线固有时更短。③「量子纠缠能超光速通信」。纠缠关联无法用来传递信息。</div>
+<div class="scale"><strong>量级感</strong>：民航客机 $\gamma-1\approx3\times10^{-13}$；GPS 卫星 $8\times10^{-11}$；宇宙线缪子 $\gamma\sim10$ 至 $100$；LHC 质子 $\gamma\approx7000$。</div>
+
+<h2>生活里的例子</h2><ul><li><strong>手机导航</strong>：卫星上的钟因为运动每天慢约 7 微秒，又因为引力弱每天快约 45 微秒。不修正这两项，定位每天会漂移十公里左右。</li><li><strong>黄金为什么是黄色的</strong>：金原子内层电子的速度超过光速的一半，相对论效应改变了能级，让它吸收蓝光。不考虑相对论，金应该和银一样是白色的。</li><li><strong>核电站</strong>：1 千克铀裂变后，产物总质量少了不到 1 克，这点质量按 $E=mc^2$ 变成的能量相当于烧掉近三千吨煤。</li><li><strong>医院的 PET 扫描</strong>：正电子与电子湮灭，质量全部变成两个 511 千电子伏的光子，机器靠探测它们成像。</li><li><strong>宇宙线缪子</strong>：每秒都有几个缪子穿过你的手掌。按它们的寿命本不该飞到地面，是时间膨胀让它们活得够久。</li></ul><h2>它改变了什么</h2><p>时间和空间不再是各自独立的舞台，而是合成一体的时空。质量和能量可以互相转化，这解释了太阳为什么能烧一百亿年，也带来了核能和核武器。</p><p>此后所有的基础理论都必须与相对论相容。把它与量子力学结合，预言了反物质；把它推广到引力，就是广义相对论。</p>
+<h2>练习</h2>
+<details class="ex"><summary>1. 缪子静止寿命 2.2 μs，以 0.998c 飞行，平均能走多远？</summary><p>$\gamma=1/\sqrt{1-0.998^2}\approx15.8$，距离 $=0.998c\times15.8\times2.2\ \mu\text{s}\approx10.4$ km。不考虑相对论只有 0.66 km，无法从高空到达地面。</p></details>
+<details class="ex"><summary>2. 飞船以 0.8c 飞行，向前发射相对自身 0.8c 的探测器，地面测得探测器速度多少？</summary><p>$u=(0.8+0.8)c/(1+0.64)=0.976c$。</p></details>
+<details class="ex"><summary>3. 太阳光度 $3.83\times10^{26}$ W，每秒损失多少质量？</summary><p>$\dot m=L/c^2\approx4.3\times10^9$ kg/s，约 430 万吨。一百亿年累计也只占太阳质量的约 0.07%。</p></details>
+<details class="ex"><summary>4. 15 m 长的梯子以 0.8c 冲进 10 m 长的车库，能否在某一瞬间完全装进去？</summary><p>车库系中梯子长 $15\times0.6=9$ m，可以同时关上两扇门。梯子系中车库只有 6 m，但两扇门关闭不同时：前门先关后开，后门稍后才关。两种描述对所有事件的发生没有分歧。</p></details>
+<div class="foot" data-ch="sr"></div>
+</section>
+
+<!-- ================= 08 ================= -->
+<section class="ch" id="analytical">
+<p class="eyebrow">08 · ANALYTICAL MECHANICS</p>
+<h1>分析力学</h1>
+<p class="lead">同样的牛顿力学，换一种更深刻的写法。拉格朗日和哈密顿形式是通往量子力学、场论和统计物理的桥。</p>
+<p class="pre">前置：01、02 · 配套：朗道《力学》；Goldstein《经典力学》；Susskind《理论最小值：经典力学》</p>
+<div class="plain"><h3>先用大白话说</h3><p>牛顿的方法是一步一步推：现在受什么力，下一刻往哪走。这一章换了个问法：在所有可能的路线里，物体实际走的那条有什么特别之处？答案是它让一个叫作用量的总账取到极值。</p><p>费曼用过一个比方：救生员看见海里有人溺水，他在沙滩上跑得快，在水里游得慢。最快的路线既不是直线，也不是先跑到正对面再下水，而是在两者之间的一条折线。光从空气进入水里走的正是这样的路线，这就是折射。</p><p>这种写法的好处是只需要写能量，不用分析每一个力。更重要的是，它暴露了对称性与守恒律之间的联系，这成了现代物理最核心的思想。</p></div>
+<h2>背景与故事</h2><div class="story"><h3>一本没有图的力学书</h3><p>1788 年，拉格朗日出版《分析力学》，在序言里自豪地宣布：本书没有一张图，只有代数运算。他把牛顿力学从几何作图变成了一套按步骤操作的程序，任何复杂的机械系统都可以照章办理。</p></div><div class="story"><h3>艾米·诺特</h3><p>1915 年，希尔伯特请诺特到哥廷根帮忙解决广义相对论里能量守恒的难题。校方以她是女性为由拒绝给她教职，希尔伯特在会上发火：「我不明白候选人的性别跟这有什么关系，这里是大学，又不是澡堂。」抗议无效，诺特只能以希尔伯特的名义开课，多年没有薪水。1918 年她发表了今天称为诺特定理的结果：每一种连续对称性对应一个守恒量。爱因斯坦称她是自女性接受高等教育以来最重要的数学天才。</p></div><div class="story"><h3>蝴蝶效应的来历</h3><p>1961 年，气象学家洛伦兹用一台早期计算机模拟天气。为了重看一段结果，他把打印纸上的中间数据 0.506 重新输入，然后去喝咖啡。回来后发现，新结果很快就与原来的毫无相似之处。原因是机器内部保存的是 0.506127，他省略了后三位。千分之一以下的差别被放大成了完全不同的天气，混沌理论由此诞生。</p></div>
+
+<h2>最小作用量原理</h2>
+<p>定义拉格朗日量 $L=T-V$（动能减势能）和作用量</p>
+$$S[q]=\int_{t_1}^{t_2}L(q,\dot q,t)\,dt$$
+<p>在两端固定的所有可能路径中，真实路径使 $S$ 取极值，$\delta S=0$。对路径作微小变分并分部积分，得到欧拉–拉格朗日方程：</p>
+$$\frac{d}{dt}\frac{\partial L}{\partial\dot q_i}-\frac{\partial L}{\partial q_i}=0$$
+<p>优点：使用任意广义坐标，约束力自动消失，只需写出标量能量。例如单摆取 $\theta$ 为坐标，$L=\tfrac12ml^2\dot\theta^2+mgl\cos\theta$，代入立即得到 $\ddot\theta=-(g/l)\sin\theta$，不需要分析绳的张力。</p>
+
+<h2>诺特定理</h2>
+<p>每一个连续对称性对应一个守恒量：</p>
+<div class="tw"><table>
+<tr><th>对称性</th><th>守恒量</th></tr>
+<tr><td>时间平移</td><td>能量</td></tr>
+<tr><td>空间平移</td><td>动量</td></tr>
+<tr><td>空间转动</td><td>角动量</td></tr>
+<tr><td>规范变换（电磁相位）</td><td>电荷</td></tr>
+</table></div>
+<p>最简单的情形：若 $L$ 不含某坐标 $q$（循环坐标），则共轭动量 $p=\partial L/\partial\dot q$ 守恒。守恒律不是偶然的经验规律，而是时空对称性的必然结果。</p>
+
+<h2>哈密顿力学</h2>
+<p>作勒让德变换 $H(q,p)=\sum p_i\dot q_i-L$，通常 $H=T+V$ 即总能量。运动方程成为一阶对称形式：</p>
+$$\dot q_i=\frac{\partial H}{\partial p_i},\qquad \dot p_i=-\frac{\partial H}{\partial q_i}$$
+<p>系统状态是相空间 $(q,p)$ 中的一点，演化是相空间里的流。刘维尔定理：这种流保持相空间体积不变，它是统计物理的基础。</p>
+
+<h2>泊松括号与通向量子的桥</h2>
+$$\{A,B\}=\sum_i\left(\frac{\partial A}{\partial q_i}\frac{\partial B}{\partial p_i}-\frac{\partial A}{\partial p_i}\frac{\partial B}{\partial q_i}\right),\qquad \frac{dA}{dt}=\{A,H\}$$
+<p>基本括号 $\{q,p\}=1$。狄拉克的正则量子化方案是把泊松括号换成对易子：$\{A,B\}\to\frac{1}{i\hbar}[\hat A,\hat B]$，于是 $[\hat x,\hat p]=i\hbar$。费曼的路径积分则回到作用量：粒子走遍所有路径，每条路径贡献相位 $e^{iS/\hbar}$；经典极限下只有 $\delta S=0$ 附近的路径相长干涉，这解释了最小作用量原理为何成立。</p>
+
+<h2>混沌</h2>
+<p>确定性不等于可预测。双摆、三体问题等非线性系统对初值极端敏感，邻近轨道按 $e^{\lambda t}$ 指数分离（$\lambda$ 为李雅普诺夫指数）。天气预报的时限约两周，太阳系内行星轨道的可预测时间约数千万年。</p>
+<div class="pit"><strong>常见误区</strong>：「粒子事先知道终点才能选最省作用量的路」。最小作用量原理与牛顿的局域微分方程在数学上等价，不含目的论。量子力学给出了更深的解释：所有路径都被探索了。</div>
+
+<h2>生活里的例子</h2><ul><li><strong>肥皂膜</strong>：铁丝框蘸肥皂水，膜会自动形成面积最小的曲面，这是能量取极小的直观例子。</li><li><strong>悬链线</strong>：两端固定的项链或电线自然下垂的形状，使重力势能最低。</li><li><strong>航天器省燃料的轨道</strong>：借助行星引力的弹弓轨道，是用极值原理算出来的。</li><li><strong>为什么长期天气预报不准</strong>：大气是混沌系统，初始测量的微小误差大约每隔几天翻一倍，所以可靠预报的上限约两周，与计算机够不够快关系不大。</li></ul><h2>它改变了什么</h2><p>今天物理学家写下一个新理论，第一步就是写它的拉格朗日量。粒子物理标准模型的全部内容可以写成一行拉格朗日量，印在欧洲核子研究中心卖的马克杯上。</p><p>诺特定理改变了物理学家找规律的方式：先问世界有什么对称性，再推出规律。20 世纪下半叶的基本粒子理论基本都是这样找到的。</p>
+<h2>练习</h2>
+<details class="ex"><summary>1. 用拉格朗日方法求阿特伍德机（质量 $m_1,m_2$，轻滑轮）的加速度。</summary><p>取 $m_1$ 下降距离 $x$：$L=\tfrac12(m_1+m_2)\dot x^2+(m_1-m_2)gx$。方程给出 $\ddot x=\frac{m_1-m_2}{m_1+m_2}g$。</p></details>
+<details class="ex"><summary>2. 小珠穿在半径 $R$、绕竖直直径以 $\omega$ 匀速转动的圆环上，求平衡位置。</summary><p>$L=\tfrac12mR^2(\dot\theta^2+\omega^2\sin^2\theta)+mgR\cos\theta$。令 $\ddot\theta=0$：$\sin\theta(\omega^2R\cos\theta-g)=0$。当 $\omega^2\gt g/R$ 时底部失稳，出现新平衡点 $\cos\theta=g/(\omega^2R)$。这是对称性自发破缺的力学模型。</p></details>
+<details class="ex"><summary>3. 写出一维谐振子的哈密顿方程并验证能量守恒。</summary><p>$H=p^2/2m+\tfrac12kx^2$，$\dot x=p/m$，$\dot p=-kx$。$dH/dt=(p/m)\dot p+kx\dot x=0$。相空间轨迹是椭圆。</p></details>
+<div class="foot" data-ch="analytical"></div>
+</section>
+
+<!-- ================= 09 ================= -->
+<section class="ch" id="statmech">
+<p class="eyebrow">09 · STATISTICAL MECHANICS</p>
+<h1>统计物理</h1>
+<p class="lead">从 $10^{23}$ 个粒子的微观规律推出宏观的热力学。它解释了熵是什么，也是理解材料、恒星和黑洞的基础。</p>
+<p class="pre">前置：04、08，建议同时学 10 · 配套：Schroeder；Kardar《粒子的统计物理》；Pathria</p>
+<div class="plain"><h3>先用大白话说</h3><p>一杯水里有大约 $10^{25}$ 个分子，没人能追踪每一个。统计物理的思路是放弃追踪，改问平均：就像保险公司不知道谁会出事故，却能很准地算出今年总共赔多少。</p><p>人数越多，平均值越稳。抛 10 次硬币，出现 7 次正面不稀奇；抛一亿亿次，正面比例偏离一半哪怕百万分之一都几乎不可能。宏观世界的确定性就是这样从微观的随机里长出来的。</p><p>所以空气不会突然全挤到房间一角。物理定律并不禁止这种事，只是「均匀分布」对应的排法比「挤在一角」多出的倍数，大到写不下来。</p></div>
+<h2>背景与故事</h2><div class="story"><h3>为原子而战的玻尔兹曼</h3><p>19 世纪末，原子还只是假说。马赫、奥斯特瓦尔德等有影响的学者认为谈论看不见的原子不是科学。玻尔兹曼几乎以一人之力坚持：热和熵必须用原子的统计行为来解释。长年的论战加上抑郁，1906 年他在意大利杜伊诺度假时自杀。他不知道，转机已经出现：前一年，爱因斯坦解释了花粉在水中乱动（布朗运动）是被水分子撞的；两年后，佩兰用显微镜做了精确测量，数出了分子的数目。奥斯特瓦尔德随即承认原子存在。玻尔兹曼在维也纳的墓碑上只刻了一个公式：$S=k\log W$。</p></div><div class="story"><h3>普朗克的无奈之举</h3><p>1900 年，普朗克想解释炉子发出的光的颜色分布。经典理论算出来的结果是任何热的东西都会辐射无穷多的紫外线，显然荒谬。他试遍了办法，最后假设能量只能一份一份地交换，公式立刻与实验完全吻合。他自己并不相信这个假设有物理意义，后来称之为「孤注一掷的行动」，并花了好多年想把它消除。量子论就这样开始了。</p></div><div class="story"><h3>从磁铁到人工智能</h3><p>描述磁铁的伊辛模型，在 1980 年代被霍普菲尔德借来描述神经网络的记忆，辛顿等人又在此基础上发明了玻尔兹曼机，名字就来自玻尔兹曼分布。两人因此获得 2024 年诺贝尔物理学奖。</p></div>
+
+<h2>基本假设与玻尔兹曼熵</h2>
+<p>孤立系统处于平衡时，所有可到达的微观状态等概率。宏观态对应的微观状态数为 $\Omega$，则</p>
+$$S=k_B\ln\Omega$$
+<p>系统总是趋向微观状态数最多的宏观态，仅仅因为它数量上占压倒优势。第二定律是统计规律：熵减少并非不可能，只是对宏观系统概率小到 $e^{-10^{23}}$ 量级。温度的定义是 $1/T=\partial S/\partial E$。</p>
+
+<h2>正则系综与配分函数</h2>
+<p>与温度 $T$ 的热库接触的系统，处于能量 $E_i$ 状态的概率正比于玻尔兹曼因子：</p>
+$$P_i=\frac{e^{-E_i/k_BT}}{Z},\qquad Z=\sum_i e^{-E_i/k_BT}$$
+<p>配分函数 $Z$ 包含全部热力学信息：$F=-k_BT\ln Z$，$\langle E\rangle=-\partial\ln Z/\partial\beta$（$\beta=1/k_BT$）。统计物理的标准流程是：写出能级，算 $Z$，求导。</p>
+
+<h2>经典结果</h2>
+<p><strong>能均分定理</strong>：每个二次型自由度平均能量 $\tfrac12k_BT$。单原子气体 $U=\tfrac32Nk_BT$。<strong>麦克斯韦速率分布</strong>：$f(v)\propto v^2e^{-mv^2/2k_BT}$，方均根速率 $\sqrt{3k_BT/m}$。能均分定理在低温下失效（自由度被冻结），在黑体辐射上导致紫外灾难，这两处失败催生了量子论。</p>
+
+<h2>量子统计</h2>
+<p>全同粒子不可分辨。能量为 $\epsilon$ 的单粒子态平均占据数：</p>
+$$\bar n=\frac{1}{e^{(\epsilon-\mu)/k_BT}\mp1}\qquad(-:\text{玻色子},\ +:\text{费米子})$$
+<p>费米子服从泡利不相容原理，每态至多一个。金属电子、白矮星和中子星靠简并压支撑。玻色子倾向于聚集到同一状态，产生激光、超流和玻色–爱因斯坦凝聚。</p>
+
+<h2>黑体辐射</h2>
+<p>把光子气体当作玻色子处理，得到普朗克谱：</p>
+$$u(\nu,T)=\frac{8\pi h\nu^3}{c^3}\frac{1}{e^{h\nu/k_BT}-1}$$
+<p>由此得维恩位移律 $\lambda_{\max}T=2.898\times10^{-3}$ m·K 和斯特藩–玻尔兹曼定律 $j=\sigma T^4$，$\sigma=5.67\times10^{-8}$ W/(m²·K⁴)。</p>
+
+<div class="lab">
+<h3>演示：普朗克谱与经典理论的失败</h3>
+<canvas id="cvBB" aria-label="黑体辐射谱"></canvas>
+<label for="bbT">温度 <input type="range" id="bbT" min="2000" max="10000" step="100" value="5800"><span id="bbTv">5800 K</span></label>
+<div class="out" id="bbOut"></div>
+<p style="font-size:14px;color:var(--muted);margin:.5em 0 0">实线为普朗克谱，虚线为经典的瑞利–金斯公式，它在短波端发散。阴影是可见光波段。</p>
+</div>
+
+<h2>相变与临界现象</h2>
+<p>伊辛模型：格点上的自旋 $s_i=\pm1$，能量 $E=-J\sum_{\langle ij\rangle}s_is_j$。低温下自旋自发排齐，系统选定一个方向，破坏了哈密顿量原有的对称性。临界点附近关联长度发散，物理量按幂律变化，临界指数只依赖维度和对称性，与微观细节无关，这叫普适性。重整化群解释了这一点，这套思想也被粒子物理采用。</p>
+<div class="pit"><strong>常见误区</strong>：「温度就是分子平均动能」。这只对经典理想气体成立。温度的普遍定义是熵对能量的变化率。能级有上限的系统（如核自旋）可以出现负温度，它比任何正温度都更热。</div>
+
+<h2>生活里的例子</h2><ul><li><strong>香水和墨水的扩散</strong>：分子各自乱走，总体上只会越来越均匀。</li><li><strong>高原缺氧</strong>：气体分子的密度随高度按玻尔兹曼因子指数下降，海拔 5500 米处气压约为海平面的一半。</li><li><strong>额温枪</strong>：任何有温度的物体都在辐射，人体的辐射峰值在波长约 9.5 微米的红外线，测它的强度就知道温度。</li><li><strong>星星的颜色</strong>：偏红的恒星表面约 3000 开，太阳约 5800 开，蓝白色的超过一万开。烧红的铁块先暗红，再橙黄，最后发白，是同一个道理。</li><li><strong>橡皮筋</strong>：拉长时分子链被拉直，可取的形状变少，熵降低。它想缩回去主要是为了增加熵。迅速拉伸后贴在嘴唇上能感到它变热。</li></ul><h2>它改变了什么</h2><p>统计物理证明了原子的真实性，解释了热力学定律从何而来，并在黑体辐射问题上逼出了量子论。</p><p>它的方法适用于任何由大量个体组成的系统，如今被用于研究蛋白质折叠、交通拥堵、金融市场和神经网络。</p>
+<h2>练习</h2>
+<details class="ex"><summary>1. 求 300 K 时氮气分子的方均根速率。</summary><p>$m=28\times1.66\times10^{-27}$ kg，$v=\sqrt{3k_BT/m}\approx517$ m/s，略高于声速。</p></details>
+<details class="ex"><summary>2. 二能级系统（能量 0 和 $\epsilon$）的平均能量是多少？高温和低温极限如何？</summary><p>$Z=1+e^{-\beta\epsilon}$，$\langle E\rangle=\epsilon/(e^{\beta\epsilon}+1)$。低温趋于 0，高温趋于 $\epsilon/2$。热容在 $k_BT\approx0.42\,\epsilon$ 处有一个峰（肖特基反常）。</p></details>
+<details class="ex"><summary>3. 太阳表面 5772 K，辐射峰值波长多少？</summary><p>$\lambda=2.898\times10^{-3}/5772\approx502$ nm，绿光附近。人眼的敏感波段与此相符。</p></details>
+<div class="foot" data-ch="statmech"></div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section class="ch" id="quantum">
+<p class="eyebrow">10 · QUANTUM MECHANICS</p>
+<h1>量子力学</h1>
+<p class="lead">最成功也最反直觉的理论。它的数学结构其实很整洁：线性代数加上一条概率规则。难的是放弃粒子有确定轨迹的想法。</p>
+<p class="pre">前置：01（线性代数、傅里叶）、03、08 · 配套：Griffiths《量子力学概论》；Sakurai《现代量子力学》；曾谨言</p>
+<div class="plain"><h3>先用大白话说</h3><p>到了原子的尺度，世界的规则变了。三句话可以概括：第一，能量是一份一份的，像楼梯，不像斜坡。第二，电子、光子这些东西既不是小球也不是水波，传播时像波一样铺开，被探测到时却总是完整的一颗。第三，理论只能给出各种结果出现的概率，这种随机性是根本的，换更好的仪器也消除不了。</p><p>为什么原子里的能量是分立的？想想吉他弦：两端固定，只能发出特定的几个音。电子被关在原子里，它的波也只能取特定的几种驻波，每一种对应一个能级。</p><p>没有人觉得量子力学符合直觉，费曼说过他可以放心地讲没有人真正懂量子力学。但它的计算规则清楚明确，预言极其精确。先学会算，直觉会慢慢跟上。</p></div>
+<h2>背景与故事</h2><div class="story"><h3>海岛上的突破</h3><p>1925 年初夏，23 岁的海森堡花粉过敏严重，躲到北海上寸草不生的黑尔戈兰岛休养。他决定只用能观测到的量（光谱线的频率和强度）来建立理论，放弃电子轨道的图像。一天凌晨三点，计算终于自洽，他兴奋得睡不着，爬上岛南端的一块岩石等日出。他用的那套奇怪的乘法表，玻恩后来认出就是矩阵。</p></div><div class="story"><h3>爱因斯坦与玻尔的争论</h3><p>1927 年的索尔维会议上，爱因斯坦每天早餐时抛出一个思想实验，试图证明量子力学不自洽；玻尔琢磨一整天，晚餐时给出反驳。爱因斯坦说：「上帝不掷骰子。」据说玻尔回答：「别去指挥上帝该怎么做。」这场争论持续了三十年。1964 年，贝尔找到了用实验裁决的办法；从 1970 年代起的一系列实验都站在量子力学一边，相关工作获得 2022 年诺贝尔奖。</p></div><div class="story"><h3>薛定谔的猫本是一句嘲讽</h3><p>1935 年，薛定谔设想把猫和一个由放射性原子触发的毒气装置关在盒子里。按量子力学的字面说法，开盒之前原子处于衰变和未衰变的叠加，那么猫也处于死和活的叠加。他的本意是说明这种说法推到宏观世界有多荒谬。如今这只猫成了量子力学最出名的代言。</p></div><div class="story"><h3>因为别的事拿了诺贝尔奖</h3><p>爱因斯坦 1921 年的诺贝尔奖表彰的是他对光电效应的解释。评奖委员会认为相对论争议太大，光量子反而稳妥一些。</p></div>
+
+<h2>经典物理的危机</h2>
+<ul>
+<li>黑体辐射：普朗克假设能量以 $h\nu$ 为单位交换（1900）。</li>
+<li>光电效应：爱因斯坦提出光量子，$E=h\nu$（1905）。</li>
+<li>原子光谱与稳定性：玻尔模型（1913）。</li>
+<li>电子衍射：德布罗意物质波，$\lambda=h/p$（1924）。</li>
+</ul>
+<p>电子逐个通过双缝，每个都在屏上留下一个点，大量累积后却呈现干涉条纹。一旦探测电子走了哪条缝，条纹消失。量子力学的全部奇特之处都已包含在这个实验里。</p>
+
+<h2>基本假设</h2>
+<ol>
+<li><strong>状态</strong>：系统状态由希尔伯特空间中的矢量 $|\psi\rangle$ 描述。态可以叠加。</li>
+<li><strong>可观测量</strong>：每个物理量对应一个厄米算符。位置表象下 $\hat p=-i\hbar\,\partial_x$。</li>
+<li><strong>测量</strong>：测量结果只能是算符的本征值 $a_n$，概率为 $|\langle a_n|\psi\rangle|^2$（玻恩规则）。测量后态变为相应本征态。</li>
+<li><strong>演化</strong>：不测量时，态按薛定谔方程确定性地演化：</li>
+</ol>
+$$i\hbar\frac{\partial}{\partial t}|\psi\rangle=\hat H|\psi\rangle$$
+<p>位置表象下，波函数 $\psi(x,t)$ 满足 $i\hbar\,\partial_t\psi=-\frac{\hbar^2}{2m}\partial_x^2\psi+V\psi$，$|\psi|^2$ 是概率密度。定态问题归结为本征值方程 $\hat H\psi=E\psi$。</p>
+
+<h2>不确定关系</h2>
+<p>$[\hat x,\hat p]=i\hbar$。两个不对易的量没有共同本征态，不能同时有确定值：</p>
+$$\Delta x\,\Delta p\ge\frac{\hbar}{2}$$
+<p>这不是仪器扰动造成的，是态本身的性质。它解释了原子的稳定：把电子限制得越近，动量越不确定，动能越高。在势能与动能之间取得平衡的尺度就是玻尔半径 $a_0=0.529$ Å。</p>
+
+<h2>三个必须会解的模型</h2>
+<p><strong>无限深势阱</strong>（宽 $L$）：边界条件迫使波函数为驻波，</p>
+$$\psi_n=\sqrt{\tfrac2L}\sin\frac{n\pi x}{L},\qquad E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}$$
+<p><strong>谐振子</strong>：$E_n=\hbar\omega\left(n+\tfrac12\right)$。能级等间距，基态能量不为零。用升降算符 $\hat a^\dagger,\hat a$ 求解的代数方法是量子场论的原型：场的每个模式是一个谐振子，$n$ 是粒子数。</p>
+<p><strong>氢原子</strong>：$E_n=-\dfrac{13.6\ \text{eV}}{n^2}$，由量子数 $n,l,m$ 和自旋标记状态。加上泡利不相容原理，就得到元素周期表的结构。</p>
+
+<div class="lab">
+<h3>演示：势阱中的叠加态</h3>
+<canvas id="cvQW" aria-label="势阱叠加态概率密度"></canvas>
+<label for="qwM">第一激发态的比例 <input type="range" id="qwM" min="0" max="100" value="50"><span id="qwMv">50%</span></label>
+<div class="out" id="qwOut"></div>
+<p style="font-size:14px;color:var(--muted);margin:.5em 0 0">纯本征态的概率密度不随时间变化，所以叫定态。两个能量不同的态叠加后，概率密度以频率 $(E_2-E_1)/h$ 来回晃动。原子发光的频率正是这样决定的。</p>
+</div>
+
+<h2>隧穿</h2>
+<p>粒子能穿过经典上不可逾越的势垒，透射概率约为 $T\sim e^{-2\kappa d}$，$\kappa=\sqrt{2m(V_0-E)}/\hbar$。α 衰变、太阳内部的核聚变、扫描隧道显微镜和闪存都依靠它。</p>
+
+<h2>自旋</h2>
+<p>电子带有内禀角动量 $\hbar/2$，沿任意方向测量只有上、下两种结果。自旋态是二维复矢量，算符为 $\hat{\mathbf S}=\frac\hbar2\boldsymbol\sigma$：</p>
+$$\sigma_x=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\quad \sigma_y=\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix},\quad \sigma_z=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}$$
+<p>自旋 1/2 系统是最简单的量子系统，也是量子比特的原型。建议用它来学量子力学的全部概念。</p>
+
+<h2>纠缠与贝尔不等式</h2>
+<p>两粒子的单态 $\frac{1}{\sqrt2}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle)$ 不能写成各自状态的乘积。无论相距多远，沿同一方向测量结果总相反。贝尔证明任何定域隐变量理论必须满足 CHSH 不等式 $|S|\le2$，量子力学预言最大可达 $2\sqrt2$。实验证实了量子力学的预言，相关工作获 2022 年诺贝尔物理学奖。</p>
+
+<h2>近似方法</h2>
+<p>可精确求解的问题极少。微扰论把 $\hat H=\hat H_0+\lambda\hat V$ 按 $\lambda$ 展开，一阶能量修正为 $E_n^{(1)}=\langle n|\hat V|n\rangle$。变分法、WKB 近似和含时微扰论（给出跃迁速率的费米黄金规则）是另外三种主要工具。</p>
+
+<h2>测量问题与诠释</h2>
+<p>假设 3 和假设 4 是两种不同的演化规则，何时用哪一条并无严格界定。哥本哈根诠释、多世界诠释、导航波理论等对此有不同回答，但在目前可做的实验上预言相同。退相干理论解释了宏观叠加为何观察不到，但没有完全消除这个问题。这是开放问题，初学时先学会计算。</p>
+<div class="pit"><strong>常见误区</strong>：①「观察者的意识导致坍缩」。任何能记录信息的相互作用都算测量，与意识无关。②「粒子同时处在两个地方」。叠加态是一种没有经典对应的新状态，不等于同时在两处。③「不确定关系来自测量扰动」。它是波的数学性质。</div>
+<div class="scale"><strong>量级感</strong>：氢原子电离能 13.6 eV；可见光光子 1.6 至 3.3 eV；室温 $k_BT\approx0.025$ eV；化学键 1 至 10 eV；核能级 MeV 量级。常用换算 $hc\approx1240$ eV·nm。</div>
+
+<h2>生活里的例子</h2><ul><li><strong>手机芯片</strong>：晶体管的工作原理完全建立在量子力学对半导体的理解上。一部手机里有上百亿个。</li><li><strong>LED 灯和激光笔</strong>：电子从高能级跳到低能级，放出一个能量等于能级差的光子，材料决定了颜色。</li><li><strong>霓虹灯和烟花的颜色</strong>：每种元素有自己的一套能级，发出的光像指纹一样独特。钠是黄色，铜是蓝绿色，锶是红色。天文学家靠这个知道遥远恒星的成分。</li><li><strong>U 盘和固态硬盘</strong>：写入数据时，电子靠隧穿效应穿过一层绝缘层，被困在里面。</li><li><strong>太阳为什么能发光</strong>：太阳核心的温度按经典物理还不足以让质子克服电排斥而聚变，是隧穿效应让聚变得以发生。</li><li><strong>医院的核磁共振</strong>：探测的是人体内氢原子核自旋在磁场中的翻转。</li></ul><h2>它改变了什么</h2><p>半导体、激光、核磁共振、原子钟、LED、太阳能电池都是量子力学的产物，化学键和元素周期表也由它解释。信息时代的硬件基础全部来自这门理论。</p><p>现在正在发生的是第二轮应用：直接操控单个量子态，做量子计算、量子通信和超高精度的量子传感。</p>
+<h2>练习</h2>
+<details class="ex"><summary>1. 电子被限制在 1 nm 宽的势阱中，基态能量多少？</summary><p>$E_1=\pi^2\hbar^2/2mL^2=6.0\times10^{-20}$ J $\approx0.38$ eV，高于室温热能约 15 倍，量子效应显著。量子点的颜色随尺寸变化就源于 $E\propto1/L^2$。</p></details>
+<details class="ex"><summary>2. 动能 100 eV 的电子，德布罗意波长多少？</summary><p>$\lambda=h/\sqrt{2mE}=6.626\times10^{-34}/\sqrt{2\times9.11\times10^{-31}\times1.6\times10^{-17}}\approx0.123$ nm，与晶格常数同量级，所以电子在晶体上发生衍射。</p></details>
+<details class="ex"><summary>3. 证明 $[\hat x,\hat p]=i\hbar$。</summary><p>作用于任意 $f(x)$：$\hat x\hat pf-\hat p\hat xf=-i\hbar xf'+i\hbar(xf)'=i\hbar f$。</p></details>
+<details class="ex"><summary>4. 自旋沿 $+z$ 的电子，测量 $S_x$ 得到 $+\hbar/2$ 的概率是多少？</summary><p>$|{+x}\rangle=\frac{1}{\sqrt2}(|\uparrow\rangle+|\downarrow\rangle)$，概率 $|\langle{+x}|\uparrow\rangle|^2=\tfrac12$。再测 $S_z$，结果又变回各一半，先前的确定性被抹去。</p></details>
+<div class="foot" data-ch="quantum"></div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section class="ch" id="gr">
+<p class="eyebrow">11 · GENERAL RELATIVITY</p>
+<h1>广义相对论</h1>
+<p class="lead">引力不是力，是时空的弯曲。物质告诉时空如何弯曲，时空告诉物质如何运动。</p>
+<p class="pre">前置：07、08，张量初步 · 配套：Hartle《引力》；Carroll《时空与几何》；梁灿彬《微分几何入门与广义相对论》</p>
+<div class="plain"><h3>先用大白话说</h3><p>牛顿说引力是物体之间的拉力。爱因斯坦换了个说法：质量让周围的时空弯曲，别的物体只是在弯曲的时空里尽量走直线。</p><p>可以想象两个人从赤道上相隔一段距离的两点同时向正北走。两人都走得笔直，谁也没拐弯，却越走越近，最后在北极相遇。如果他们不知道地球是圆的，就会以为有一股力把彼此拉到一起。引力就是这样一种由弯曲造成的错觉。</p><p>弯曲的不只是空间，还有时间：离大质量物体越近，时间走得越慢。你的脚比你的头老得慢一点点。</p></div>
+<h2>背景与故事</h2><div class="story"><h3>一生中最快乐的想法</h3><p>1907 年，还在专利局上班的爱因斯坦坐在椅子上突然想到：一个从屋顶自由下落的人感觉不到自己的重量。他后来说这是他一生中最快乐的想法。既然下落能消除引力，引力就不是普通的力。从这个念头到最终的方程，他用了八年，其间不得不请老同学格罗斯曼教他黎曼几何。</p></div><div class="story"><h3>1915 年 11 月</h3><p>那个月爱因斯坦每周向普鲁士科学院交一篇论文，不断修正方程，同时数学家希尔伯特也在逼近同一个答案。当他用新方程算出水星轨道每世纪多转的 43 角秒，与困扰天文学家半个世纪的观测值分毫不差时，他说自己激动得心悸，好几天无法工作。</p></div><div class="story"><h3>战壕里的解</h3><p>方程发表后不到两个月，正在俄国前线服役、负责计算炮弹弹道的天文学家史瓦西就寄来了第一个精确解，其中已经包含了黑洞。爱因斯坦很惊讶，他本以为这组方程不可能有精确解。几个月后史瓦西因在前线染病去世。</p></div><div class="story"><h3>一次日食造就的名人</h3><p>1919 年，一战刚结束，英国人爱丁顿带队去西非普林西比岛拍摄日全食，检验一位德国科学家的理论：星光经过太阳边缘时会偏折 1.75 角秒。结果相符。伦敦《泰晤士报》的标题是「科学革命：宇宙新理论，牛顿观念被推翻」，爱因斯坦一夜之间成为世界名人。</p></div><div class="story"><h3>迟到一百年的信号</h3><p>13 亿年前，两个黑洞并合，时空的涟漪以光速向外传播。2015 年 9 月 14 日，它扫过地球，让美国两台激光干涉仪 4 公里长的臂伸缩了不到质子直径的千分之一。此时距爱因斯坦预言引力波已近一百年，而他本人曾认为这种波永远探测不到。</p></div>
+
+<h2>等效原理</h2>
+<p>所有物体在引力场中以相同加速度下落。因此在自由下落的小实验室里，引力效应完全消失；反过来，加速的飞船内部与引力场不可区分。由此立刻得到两个预言：光线在引力场中弯曲；引力势低处的钟走得慢。</p>
+
+<h2>弯曲时空</h2>
+<p>时空几何由度规 $g_{\mu\nu}$ 描述，它给出相邻事件的间隔：</p>
+$$ds^2=g_{\mu\nu}\,dx^\mu dx^\nu$$
+<p>自由粒子沿测地线运动，即固有时取极值的世界线：</p>
+$$\frac{d^2x^\mu}{d\tau^2}+\Gamma^\mu_{\alpha\beta}\frac{dx^\alpha}{d\tau}\frac{dx^\beta}{d\tau}=0$$
+<p>联络 $\Gamma$ 由度规的一阶导数构成，扮演引力场强的角色，可通过选自由下落系使之在一点消失。真正无法消除的是潮汐效应，由黎曼曲率张量 $R^\rho{}_{\sigma\mu\nu}$ 描述。</p>
+
+<h2>爱因斯坦场方程</h2>
+$$R_{\mu\nu}-\tfrac12Rg_{\mu\nu}+\Lambda g_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}$$
+<p>左边是时空几何，右边是物质的能量动量张量，$\Lambda$ 是宇宙学常数。这是十个耦合的非线性偏微分方程。弱场低速极限下，它退化为牛顿引力 $\nabla^2\Phi=4\pi G\rho$。系数 $c^4/8\pi G\approx5\times10^{42}$ N 极大，说明时空非常刚硬，很难弯曲。</p>
+
+<h2>史瓦西解与黑洞</h2>
+<p>球对称质量 $M$ 外部的时空：</p>
+$$ds^2=\left(1-\frac{r_s}{r}\right)c^2dt^2-\left(1-\frac{r_s}{r}\right)^{-1}dr^2-r^2d\Omega^2,\qquad r_s=\frac{2GM}{c^2}$$
+<p>若物体被压缩到史瓦西半径 $r_s$ 以内，就形成事件视界，其内的任何信号都无法到达外部。$r=r_s$ 处的发散只是坐标奇性，自由下落者穿过视界时并无异常感觉；$r=0$ 才是真正的奇点，理论在那里失效。霍金证明黑洞有温度 $T_H=\hbar c^3/(8\pi GMk_B)$ 并缓慢蒸发，由此引出的信息佯谬至今未完全解决。</p>
+
+<h2>实验检验</h2>
+<div class="tw"><table>
+<tr><th>检验</th><th>预言</th><th>观测</th></tr>
+<tr><td>水星近日点进动</td><td class="n">43″ / 世纪</td><td>相符（1915）</td></tr>
+<tr><td>太阳边缘光线偏折</td><td class="n">1.75″</td><td>1919 年日食首次测到</td></tr>
+<tr><td>引力红移</td><td class="n">Δν/ν = gh/c²</td><td>庞德–雷布卡实验（1959）</td></tr>
+<tr><td>GPS 卫星钟</td><td class="n">净快约 38 μs / 天</td><td>每天都在修正</td></tr>
+<tr><td>引力波</td><td class="n">应变 ~10⁻²¹</td><td>LIGO GW150914（2015）</td></tr>
+<tr><td>黑洞阴影</td><td class="n">约 5.2 GM/c²</td><td>事件视界望远镜 M87*（2019）</td></tr>
+</table></div>
+<div class="pit"><strong>常见误区</strong>：①「橡皮膜上的球」只画出了空间弯曲。对日常引力起主要作用的是时间的弯曲，即不同高度的钟快慢不同。②「黑洞像吸尘器」。远处的引力与同质量恒星无异；太阳若换成等质量黑洞，地球轨道不变。③「引力波是引力场中的波动而已」。它是时空几何本身的涟漪，以光速传播。</div>
+
+<h2>生活里的例子</h2><ul><li><strong>手机导航</strong>：卫星所在高度引力较弱，钟每天比地面快约 45 微秒，系统必须扣除。这是广义相对论最日常的应用。</li><li><strong>楼上比楼下老得快</strong>：2010 年，美国的实验室用两台光学原子钟，测出了高度相差 33 厘米造成的时间流速差别。</li><li><strong>电影《星际穿越》</strong>：黑洞旁的星球上 1 小时等于地球 7 年，科学顾问是后来因引力波获诺贝尔奖的基普·索恩，片中黑洞的图像是按方程算出来的。</li><li><strong>引力透镜</strong>：大质量星系团像放大镜一样弯折背后更远星系的光，天文学家用它来称暗物质的重量。</li></ul><h2>它改变了什么</h2><p>广义相对论让宇宙本身成为可以计算的对象：宇宙膨胀、大爆炸、黑洞都是它的推论，现代宇宙学由此诞生。</p><p>2015 年之后，人类多了一种观察宇宙的方式。以前只能看（电磁波），现在还能听（引力波）。2017 年，引力波与望远镜同时捕捉到两颗中子星并合，证实了金、铂等重元素的主要来源。</p>
+<h2>练习</h2>
+<details class="ex"><summary>1. 计算太阳和地球的史瓦西半径。</summary><p>太阳：$2\times6.674\times10^{-11}\times1.989\times10^{30}/(3\times10^8)^2\approx2.95$ km。地球：约 8.9 mm。</p></details>
+<details class="ex"><summary>2. 估算 GPS 卫星钟每天的相对论偏差（轨道半径 26600 km，速度 3.87 km/s）。</summary><p>速度效应：$-v^2/2c^2=-8.3\times10^{-11}$，每天慢约 7 μs。引力效应：$\frac{GM}{c^2}\left(\frac1{R_\oplus}-\frac1r\right)=5.3\times10^{-10}$，每天快约 46 μs。净快约 38 μs，不修正则每天累积约 11 km 定位误差。</p></details>
+<details class="ex"><summary>3. 为什么自由下落的宇航员感觉不到重力，却仍能测出潮汐力？</summary><p>等效原理只在一点附近成立。头和脚到地心的距离不同，测地线彼此偏离，这种相对加速度就是曲率，无法通过选择参考系消除。</p></details>
+<div class="foot" data-ch="gr"></div>
+</section>
+
+<!-- ================= 12 ================= -->
+<section class="ch" id="particles">
+<p class="eyebrow">12 · ATOMS, NUCLEI AND PARTICLES</p>
+<h1>原子、核与粒子</h1>
+<p class="lead">一路向下：原子、原子核、夸克和轻子。标准模型用十七种基本粒子和三种相互作用解释了几乎所有实验。</p>
+<p class="pre">前置：07、10 · 配套：Griffiths《粒子物理导论》；Krane《核物理导论》</p>
+<div class="plain"><h3>先用大白话说</h3><p>把东西一直切下去会剩下什么？分子，原子，原子核和电子，质子和中子，最后是夸克。到夸克和电子这一层，目前没有发现更小的结构。</p><p>原子几乎是空的。如果把原子放大到一座足球场那么大，原子核只是中圈里的一粒豌豆，却占了全部质量的 99.9% 以上。</p><p>自然界只有四种基本的力：引力、电磁力、让原子核抱成团的强力、让粒子变身的弱力。标准模型描述了后三种。它像一张零件清单加一本装配规则，极其精确，但物理学家知道它还不完整。</p></div>
+<h2>背景与故事</h2><div class="story"><h3>炮弹被一张纸弹回来</h3><p>1909 年，卢瑟福让助手盖革和本科生马斯登用 α 粒子轰击金箔，本以为粒子会几乎笔直穿过。结果大约每八千个里有一个被大角度弹回。卢瑟福说：「这是我一生中最不可思议的事，就像你朝一张薄纸发射一枚 15 英寸的炮弹，它却弹回来打中了你。」唯一的解释是原子的正电荷和质量集中在一个极小的核里。</p></div><div class="story"><h3>泡利的绝望之举</h3><p>1930 年，β 衰变里的能量似乎对不上账，玻尔甚至准备放弃能量守恒。泡利给一个学术会议写了封信，开头是「亲爱的放射性女士们、先生们」，提出有一种不带电、几乎没有质量的粒子带走了缺失的能量，并为自己不能到会道歉，因为要去参加一场舞会。他后来懊恼地说，自己预言了一种永远探测不到的粒子。26 年后，科温和莱因斯在核反应堆旁抓到了中微子，发电报告诉了泡利。</p></div><div class="story"><h3>方程多出来的解</h3><p>1928 年，狄拉克把量子力学与相对论结合，写出电子的方程。方程多出一组能量为负的解，他没有丢掉它们，而是大胆解释为一种与电子质量相同、电荷相反的新粒子。1932 年，安德森在宇宙线的照片里找到了正电子。</p></div><div class="story"><h3>等了 48 年</h3><p>1964 年，希格斯等人提出一种机制解释基本粒子为什么有质量，它预言了一种新粒子。寻找它用了近半个世纪，建造了周长 27 公里的大型强子对撞机。2012 年 7 月 4 日发现宣布时，83 岁的希格斯坐在台下擦眼泪。</p></div>
+
+<h2>原子结构</h2>
+<p>薛定谔方程给出氢原子能级；相对论修正和自旋–轨道耦合带来精细结构，相对大小为 $\alpha^2\approx5\times10^{-5}$，其中精细结构常数</p>
+$$\alpha=\frac{e^2}{4\pi\varepsilon_0\hbar c}\approx\frac{1}{137}$$
+<p>是电磁相互作用的无量纲强度。多电子原子按泡利原理逐层填充轨道，最外层电子决定化学性质。化学是量子力学在电子伏能标下的应用。</p>
+
+<h2>原子核</h2>
+<p>原子核由质子和中子组成，尺度约 $10^{-15}$ m，靠强力束缚。结合能来自质量亏损 $\Delta m\,c^2$。每核子结合能约 8 MeV，在铁、镍附近最大：轻核聚变和重核裂变都释放能量。</p>
+<ul>
+<li>α 衰变：隧穿发射氦核。β 衰变：弱相互作用，$n\to p+e^-+\bar\nu_e$。γ 衰变：核能级跃迁发射光子。</li>
+<li>衰变规律 $N=N_0e^{-t/\tau}$，半衰期 $t_{1/2}=\tau\ln2$。</li>
+<li>聚变：$\mathrm{D+T\to{}^4He+n+17.6\ MeV}$。太阳核心的质子–质子链依靠隧穿和弱作用，所以烧得很慢。</li>
+</ul>
+
+<h2>标准模型的粒子</h2>
+<div class="tw"><table>
+<tr><th>类别</th><th>成员</th><th>说明</th></tr>
+<tr><td>夸克（自旋 1/2）</td><td>上、下；粲、奇；顶、底</td><td>带色荷，被禁闭在强子内。质子为 uud，中子为 udd</td></tr>
+<tr><td>轻子（自旋 1/2）</td><td>电子、缪子、陶子及三种中微子</td><td>不参与强相互作用</td></tr>
+<tr><td>规范玻色子（自旋 1）</td><td>光子；W⁺、W⁻、Z；8 种胶子</td><td>分别传递电磁力、弱力、强力</td></tr>
+<tr><td>希格斯玻色子（自旋 0）</td><td>H，质量约 125 GeV</td><td>2012 年在 LHC 发现</td></tr>
+</table></div>
+
+<h2>量子场论的核心思想</h2>
+<ul>
+<li><strong>粒子是场的激发</strong>。每种粒子对应一种充满时空的场。全同粒子完全相同，因为它们是同一个场的量子。</li>
+<li><strong>相互作用由规范对称性决定</strong>。要求理论在局域 $U(1)$ 相位变换下不变，就必须引入光子场，得到量子电动力学。推广到 $SU(3)\times SU(2)\times U(1)$ 得到整个标准模型。</li>
+<li><strong>费曼图</strong>是微扰展开各项的图形记法。量子电动力学对电子反常磁矩的计算与实验符合到十位以上有效数字。</li>
+<li><strong>重整化与跑动耦合</strong>：相互作用强度随能标变化。强作用在高能下变弱（渐近自由），低能下变强导致夸克禁闭。质子质量的绝大部分来自胶子场和夸克动能，夸克自身的质量只占约 1%。</li>
+<li><strong>希格斯机制</strong>：电弱对称性自发破缺，W、Z 玻色子和费米子通过与希格斯场耦合获得质量。</li>
+<li><strong>反粒子</strong>：相对论与量子力学结合的必然结果。</li>
+</ul>
+
+<h2>标准模型没有回答的问题</h2>
+<p>中微子振荡表明中微子有质量，标准模型原始版本中没有。它也不包含引力和暗物质，无法解释宇宙中物质多于反物质，对三代费米子和约二十个自由参数的来源没有说明。</p>
+<div class="pit"><strong>常见误区</strong>：①「希格斯场给了万物质量」。它只给基本粒子质量，日常物质的质量主要来自强相互作用的束缚能。②「虚粒子是真实出没的小粒子」。它们是微扰计算中的内线，是数学项。③「核辐射会让物体带上放射性」。只有中子辐照会明显活化材料，γ 射线照射食品不会使其具有放射性。</div>
+<div class="scale"><strong>量级感</strong>：化学反应约 1 eV 每原子；核反应约 1 至 200 MeV 每核，相差百万倍。电子质量 0.511 MeV，质子 938 MeV，顶夸克 173 GeV，LHC 对撞能量 13.6 TeV。</div>
+
+<h2>生活里的例子</h2><ul><li><strong>烟雾报警器</strong>：不少型号里有一小片放射性镅-241，烟雾进入会打断它产生的微弱电流。</li><li><strong>香蕉</strong>：含有天然放射性的钾-40，吃一根受到的剂量约 0.1 微希沃特，拍一张胸片约相当于一千根。人体自身也因此带有放射性。</li><li><strong>考古测年</strong>：活的生物不断吸收碳-14，死后停止，数一数还剩多少就知道年代。</li><li><strong>放疗和 PET</strong>：前者用高能射线或质子束杀死肿瘤，后者用反物质（正电子）成像。</li><li><strong>万维网</strong>：1989 年，蒂姆·伯纳斯-李在欧洲核子研究中心为了方便物理学家共享数据而发明。</li></ul><h2>它改变了什么</h2><p>核物理带来了核电、核医学和核武器，深刻改变了 20 世纪的政治格局。</p><p>粒子物理的直接应用不多，但它的副产品到处都是：加速器用于癌症治疗和材料研究，探测器技术进入医学成像，处理海量数据的需求催生了万维网和网格计算。它回答的问题则很根本：世界由什么构成。</p>
+<h2>练习</h2>
+<details class="ex"><summary>1. 古木样品的碳-14 含量是活体的 25%，年代多久（半衰期 5730 年）？</summary><p>25% 是两个半衰期，约 11460 年。</p></details>
+<details class="ex"><summary>2. 1 kg 铀-235 完全裂变释放多少能量（每次约 200 MeV）？</summary><p>核数 $=1000/235\times6.022\times10^{23}=2.56\times10^{24}$，能量 $=2.56\times10^{24}\times200\times1.602\times10^{-13}\approx8.2\times10^{13}$ J，相当于约 2 万吨 TNT，或约 2800 吨标准煤。</p></details>
+<details class="ex"><summary>3. 为什么自由中子会衰变而自由质子稳定？</summary><p>中子质量（939.57 MeV）大于质子加电子（938.27 + 0.51 MeV），差值 0.78 MeV 可作为衰变产物的动能。质子是最轻的重子，重子数守恒下无处可衰变。</p></details>
+<div class="foot" data-ch="particles"></div>
+</section>
+
+<!-- ================= 13 ================= -->
+<section class="ch" id="condensed">
+<p class="eyebrow">13 · CONDENSED MATTER</p>
+<h1>凝聚态物理</h1>
+<p class="lead">物理学中从业者最多的分支。大量粒子聚在一起会出现单个粒子没有的新行为：导电、磁性、超导。半导体、光伏和电池都属于这里。</p>
+<p class="pre">前置：09、10 · 配套：Kittel《固体物理导论》；黄昆《固体物理学》；Ashcroft &amp; Mermin</p>
+<div class="plain"><h3>先用大白话说</h3><p>这一章研究的是「人多了会怎样」。一个水分子谈不上是冰还是水，一个铜原子谈不上导不导电，这些性质只有在大量粒子聚在一起时才出现。物理学家安德森用一句话概括：多者异也。</p><p>为什么铜导电而玻璃不导电？可以把固体里电子能待的能量想成电影院的座位区。金属相当于一个区只坐了半满，电子可以随便挪位置，于是能导电。绝缘体的下层区坐满了，上层空区又隔着一道很高的台阶，谁也动不了。半导体的台阶比较矮，加点热、照点光或掺点杂质，就能把电子送上去，而且送多少可以精确控制。芯片和太阳能电池都建立在这个可控性上。</p></div>
+<h2>背景与故事</h2><div class="story"><h3>圣诞节前的晶体管</h3><p>1947 年 12 月，贝尔实验室的巴丁和布拉顿用一块锗、一片金箔和一个回形针弯成的弹簧，做出了第一个晶体管。他们的上司肖克利因为没有直接参与而恼火，独自闭关几周，想出了更实用的结型晶体管。三人分享了 1956 年诺贝尔奖。肖克利后来去加州创业，手下八位年轻人因受不了他的管理集体出走，创办了仙童半导体，其中的诺伊斯和摩尔后来又创办了英特尔。硅谷就是这样来的。巴丁后来又因超导理论再获诺贝尔奖，是唯一两次获物理学奖的人。</p></div><div class="story"><h3>电阻消失了</h3><p>1911 年，荷兰人昂内斯把水银冷却到零下 269 度，发现它的电阻突然降为零，测不出来的那种零。超导体里的电流可以流动几年不衰减。这个现象等了 46 年才有理论解释。</p></div><div class="story"><h3>1987 年的不眠夜</h3><p>1986 年，瑞士的两位研究者在一种本该是绝缘体的陶瓷里发现了超导。几个月内，休斯敦的朱经武、北京的赵忠贤等团队把转变温度提高到液氮温度以上，冷却成本骤降。1987 年 3 月美国物理学会在纽约的专场会议挤进了几千人，从晚上开到凌晨三点，被称为「物理学界的伍德斯托克」。它的机理至今没有公认答案。</p></div><div class="story"><h3>胶带撕出来的诺贝尔奖</h3><p>2004 年，曼彻斯特大学的海姆和诺沃肖洛夫用透明胶带反复粘撕石墨，得到了只有一个原子厚的石墨烯。此前理论认为这样的二维晶体不可能稳定存在。六年后他们获得诺贝尔奖。</p></div>
+
+<h2>晶体与倒格子</h2>
+<p>晶体是原子的周期排列。周期结构的傅里叶变换给出倒格子，X 射线衍射的布拉格条件 $2d\sin\theta=n\lambda$ 等价于散射波矢改变量等于倒格矢。</p>
+
+<h2>能带理论</h2>
+<p>电子在周期势中的本征态是布洛赫波 $\psi_{n\mathbf k}(\mathbf r)=e^{i\mathbf k\cdot\mathbf r}u_{n\mathbf k}(\mathbf r)$。$N$ 个原子的能级相互耦合，展宽成能带，带与带之间是禁带。电子按泡利原理从低到高填充：</p>
+<ul>
+<li><strong>金属</strong>：最高的带未填满，电子可自由响应电场。</li>
+<li><strong>绝缘体</strong>：价带全满，导带全空，带隙大（数 eV 以上）。</li>
+<li><strong>半导体</strong>：带隙较小，硅为 1.12 eV，砷化镓 1.42 eV。热激发或掺杂可提供载流子。</li>
+</ul>
+<p>掺磷得 n 型（多电子），掺硼得 p 型（多空穴）。电子在晶体中的行为像带有效质量 $m^*=\hbar^2/(\partial^2E/\partial k^2)$ 的自由粒子。</p>
+
+<h2>pn 结与光伏</h2>
+<p>p 型与 n 型接触，载流子扩散后留下耗尽层和内建电场，形成单向导电的二极管。光子能量超过带隙时激发电子–空穴对，内建电场把它们分开，就是太阳能电池。单结电池存在效率上限（肖克利–奎伊瑟极限，约 33%，最佳带隙约 1.34 eV）：能量低于带隙的光子不被吸收，高于带隙的部分又以热的形式损失。多结叠层可以突破这一上限。</p>
+
+<h2>晶格振动与热性质</h2>
+<p>晶格振动的量子叫声子。德拜模型给出低温比热 $C\propto T^3$，高温趋于 $3Nk_B$。金属中电子比热 $\propto T$，只有费米面附近约 $k_BT/E_F$ 比例的电子能被热激发，这解决了经典理论中电子比热过大的难题。</p>
+
+<h2>磁性</h2>
+<p>铁磁性源于交换相互作用：泡利原理加库仑排斥使相邻自旋平行排列时能量更低。它是纯量子效应，经典物理中平衡态没有磁性（玻尔–范吕文定理）。居里温度以上铁磁序消失。</p>
+
+<h2>超导</h2>
+<p>临界温度以下电阻严格为零，并排出磁场（迈斯纳效应）。BCS 理论：电子通过交换声子产生有效吸引，配成库珀对，凝聚到同一个宏观量子态，出现能隙。铜氧化物等高温超导体的机制尚未有公认理论。应用包括核磁共振磁体、粒子加速器和约瑟夫森结量子比特。</p>
+
+<h2>电池中的物理</h2>
+<p>电池电压由电极材料中离子的化学势差决定，$\mathcal E=-\Delta G/nF$。充放电速率受离子在固体中的扩散和界面电荷转移限制。锂离子与钠离子电池工作原理相同，差别在离子半径、嵌入电位和宿主材料的晶体结构。</p>
+
+<h2>拓扑物态</h2>
+<p>量子霍尔效应中霍尔电导严格量子化为 $e^2/h$ 的整数倍，精度优于十亿分之一，不受杂质影响。这个整数是能带的拓扑不变量。拓扑绝缘体内部绝缘、表面导电，表面态受对称性保护。</p>
+<div class="pit"><strong>常见误区</strong>：①「电阻来自电子撞原子」。完美周期晶格不散射布洛赫电子，电阻来自晶格振动和缺陷。②「空穴是虚构的」。它是近满能带的集体行为，可以像带正电的粒子一样被测量，霍尔效应能定出它的符号。</div>
+<div class="scale"><strong>量级感</strong>：晶格常数约 0.3 至 0.6 nm；铜的费米能约 7 eV，对应费米温度 8 万 K；费米速度约 $10^6$ m/s；德拜温度几百 K。</div>
+
+<h2>生活里的例子</h2><ul><li><strong>太阳能板</strong>：光子把硅里的电子打过带隙，pn 结的内建电场把它推向一边，形成电流。1954 年贝尔实验室做出第一块实用硅电池时效率约 6%，今天量产组件超过 20%。</li><li><strong>LED 照明</strong>：红光和绿光 LED 早就有了，蓝光难了三十年，直到 1990 年代日本的三位科学家做出氮化镓蓝光 LED，白光照明才成为可能，他们获得 2014 年诺贝尔奖。</li><li><strong>锂电池</strong>：充放电时锂离子在正负极的晶格间来回嵌入脱出，电极材料的晶体结构决定了容量和寿命。相关发明获 2019 年诺贝尔化学奖。</li><li><strong>硬盘</strong>：读取磁头利用巨磁阻效应，两位发现者获 2007 年诺贝尔奖。</li><li><strong>磁悬浮和核磁共振</strong>：都依靠超导线圈产生强磁场。</li></ul><h2>它改变了什么</h2><p>晶体管被广泛认为是 20 世纪最重要的发明。从大型机到手机，再到今天训练人工智能的芯片，硬件的全部进步都来自对固体中电子行为的理解和控制。</p><p>能源转型同样依赖这门学科：光伏电池、储能电池、功率半导体、发光二极管，每一项效率的提升都来自材料物理的进展。</p>
+<h2>练习</h2>
+<details class="ex"><summary>1. 硅太阳能电池能吸收的最长波长是多少？</summary><p>$\lambda=hc/E_g=1240/1.12\approx1107$ nm，位于近红外。更长的波直接透过。</p></details>
+<details class="ex"><summary>2. 为什么半导体电阻随温度升高而下降，金属相反？</summary><p>半导体载流子数按 $e^{-E_g/2k_BT}$ 指数增加，压过散射增强的影响。金属载流子数不变，升温只增加声子散射。</p></details>
+<details class="ex"><summary>3. 估算铜的费米能（电子密度 $8.5\times10^{28}$ m⁻³）。</summary><p>$E_F=\frac{\hbar^2}{2m}(3\pi^2n)^{2/3}$。$(3\pi^2n)^{1/3}=1.36\times10^{10}$ m⁻¹，$E_F\approx1.13\times10^{-18}$ J $\approx7.0$ eV。</p></details>
+<div class="foot" data-ch="condensed"></div>
+</section>
+
+<!-- ================= 14 ================= -->
+<section class="ch" id="cosmo">
+<p class="eyebrow">14 · COSMOLOGY AND OPEN QUESTIONS</p>
+<h1>宇宙学与未解问题</h1>
+<p class="lead">把前面所有的物理用到最大的对象上。过去三十年，宇宙学成为精确科学，同时发现宇宙的 95% 是我们不了解的东西。</p>
+<p class="pre">前置：04、07、09，了解 11 · 配套：Ryden《宇宙学导论》；Weinberg《最初三分钟》</p>
+<div class="plain"><h3>先用大白话说</h3><p>宇宙学问的是最大的问题：宇宙有多大，多老，从哪里来，往哪里去。一百年前这些还属于哲学，今天已经可以测量，宇宙的年龄能定到 138 亿年，误差不到 1%。</p><p>宇宙膨胀可以想成正在烤的葡萄干面包：面团发起来，每颗葡萄干都看到别的葡萄干在远离自己，离得越远的跑得越快。没有哪颗葡萄干是中心。</p><p>因为光速有限，看得远就是看得早。阳光是 8 分钟前的，仙女座星系的光是 250 万年前出发的。望远镜是一台时间机器，最远能看到宇宙 38 万岁时留下的余晖。</p></div>
+<h2>背景与故事</h2><div class="story"><h3>夜空为什么是黑的</h3><p>这个小孩子都会问的问题叫奥伯斯佯谬。如果宇宙无限大、无限老，并且到处都有恒星，那么朝任何方向看去，视线最终都会落在某颗恒星的表面，整个夜空应该像太阳一样亮。夜空是黑的，这个事实本身就说明宇宙有一个开端：更远处恒星的光还没来得及到达我们。</p></div><div class="story"><h3>量天尺</h3><p>20 世纪初，哈佛天文台雇了一批女性做「计算员」，时薪 25 到 30 美分，负责在照相底片上测量恒星。其中听力受损的亨丽爱塔·勒维特发现：有一类会脉动的恒星，光变周期越长，真实亮度越高。这样只要测出周期，就能知道它实际有多亮，再与看上去的亮度比较，就得到距离。哈勃正是用这把尺子在 1920 年代证明了银河系之外还有别的星系，并发现星系都在远离我们。比利时神父勒梅特比哈勃早两年从理论上得到了同样的结论。</p></div><div class="story"><h3>鸽子粪与诺贝尔奖</h3><p>1964 年，贝尔实验室的彭齐亚斯和威尔逊调试一台喇叭形天线，发现无论指向哪里都有一个去不掉的微弱噪声。他们检查了所有线路，甚至赶走了在天线里筑巢的鸽子，清理了鸽粪，噪声还在。六十公里外，普林斯顿的迪克小组正准备建造设备，专门寻找大爆炸留下的余晖。接到电话后，迪克对同事说：「伙计们，我们被人抢先了。」那个噪声就是宇宙微波背景。</p></div><div class="story"><h3>一个带嘲讽的名字</h3><p>「大爆炸」这个词是英国天文学家霍伊尔 1949 年在广播节目里起的，他本人反对这个理论，终生坚持宇宙没有开端。结果名字流传了下来。</p></div><div class="story"><h3>看不见的大多数</h3><p>1970 年代，薇拉·鲁宾测量星系外围恒星的旋转速度，发现它们快得不合理：按可见物质的引力，这些恒星早该被甩出去。星系里必须有大量看不见的物质。1998 年，两个团队测量遥远的超新星，本想测出宇宙膨胀减速了多少，却发现膨胀在加速。至今我们不知道暗物质和暗能量是什么。</p></div>
+
+<h2>膨胀的宇宙</h2>
+<p>星系的退行速度与距离成正比，$v=H_0d$。这是空间本身在膨胀，没有中心。用尺度因子 $a(t)$ 描述，红移 $1+z=a_0/a$。当前 $H_0$ 的测量值在 67 到 73 km/s/Mpc 之间，早期宇宙和近邻宇宙两类方法的结果不一致，称为哈勃常数疑难。</p>
+
+<h2>弗里德曼方程</h2>
+<p>把均匀各向同性的度规代入爱因斯坦方程：</p>
+$$H^2=\left(\frac{\dot a}{a}\right)^2=\frac{8\pi G}{3}\rho-\frac{kc^2}{a^2}+\frac{\Lambda c^2}{3}$$
+<p>各成分随膨胀的稀释方式不同：物质 $\rho\propto a^{-3}$，辐射 $\propto a^{-4}$，宇宙学常数不变。所以宇宙依次经历辐射主导、物质主导和暗能量主导三个时期。观测表明空间在大尺度上接近平直（$k\approx0$），总密度接近临界密度 $\rho_c=3H_0^2/8\pi G$。</p>
+
+<h2>宇宙的组成</h2>
+<div class="tw"><table>
+<tr><th>成分</th><th>占比</th><th>证据</th></tr>
+<tr><td>普通物质</td><td class="n">约 5%</td><td>原初核合成、微波背景</td></tr>
+<tr><td>暗物质</td><td class="n">约 27%</td><td>星系旋转曲线、引力透镜、结构形成</td></tr>
+<tr><td>暗能量</td><td class="n">约 68%</td><td>Ia 型超新星显示膨胀在加速（1998）</td></tr>
+</table></div>
+
+<h2>热大爆炸的时间线</h2>
+<ul>
+<li>$10^{-36}$ 秒量级：暴胀（假说），空间指数膨胀，解释平直性和视界问题，量子涨落成为结构的种子。</li>
+<li>约 $10^{-6}$ 秒：夸克结合成质子和中子。</li>
+<li>1 秒到 3 分钟：原初核合成，生成约 75% 的氢和 25% 的氦（按质量），与观测相符。</li>
+<li>38 万年（$z\approx1100$，$T\approx3000$ K）：电子与核结合成中性原子，光子自由传播，成为今天 2.725 K 的宇宙微波背景，各向异性仅十万分之一。</li>
+<li>几亿年：第一代恒星和星系形成。</li>
+<li>138 亿年：现在。</li>
+</ul>
+
+<h2>恒星</h2>
+<p>恒星是引力与压强的平衡。主序星靠氢聚变，质量越大寿命越短（约 $\propto M^{-2.5}$）。结局取决于质量：类太阳恒星成为白矮星，由电子简并压支撑，上限为钱德拉塞卡质量约 1.4 倍太阳质量；更重的恒星塌缩为中子星或黑洞。比铁重的元素来自超新星和中子星并合。</p>
+
+<h2>未解问题</h2>
+<ol>
+<li><strong>暗物质是什么？</strong>候选者包括弱相互作用大质量粒子、轴子、原初黑洞。直接探测至今未见确定信号。</li>
+<li><strong>暗能量是什么？</strong>若是真空能，量子场论的朴素估计比观测值大约 120 个数量级。</li>
+<li><strong>量子引力。</strong>广义相对论与量子力学在普朗克尺度（$10^{-35}$ m）下不相容。弦论和圈量子引力是主要方向，均缺乏实验验证。</li>
+<li><strong>物质为何多于反物质？</strong></li>
+<li><strong>量子测量问题。</strong></li>
+<li><strong>黑洞信息佯谬。</strong></li>
+<li><strong>高温超导机制</strong>和强关联电子体系。</li>
+<li><strong>时间箭头。</strong>为什么宇宙初始熵那么低？</li>
+</ol>
+<div class="pit"><strong>常见误区</strong>：①「大爆炸是空间中某一点的爆炸」。它是整个空间同时处于高温高密状态，处处都是中心。②「星系在空间中飞离」。是空间膨胀带着星系彼此远离，足够远的星系退行速度可超过 $c$，不违反相对论。③「宇宙膨胀到什么里面去？」理论不需要外部空间。</div>
+
+<h2>生活里的例子</h2><ul><li><strong>你身体里的原子</strong>：氢来自大爆炸最初的几分钟。碳、氧、钙、铁是在恒星内部合成、再由恒星死亡时抛撒出来的。金首饰里的金多半来自中子星的碰撞。</li><li><strong>老式电视的雪花点</strong>：没有信号时屏幕上的噪点，约有百分之一来自宇宙微波背景。</li><li><strong>太阳还能烧多久</strong>：已经烧了约 46 亿年，还能稳定燃烧约 50 亿年。</li><li><strong>为什么感觉不到宇宙在膨胀</strong>：膨胀只在星系之间的尺度上显现。星系、太阳系和你的身体都被引力或电磁力牢牢束缚着，不会跟着变大。</li></ul><h2>它改变了什么</h2><p>宇宙学把人类的位置一再挪动：地球不是太阳系的中心，太阳不是银河系的中心，银河系只是上千亿个星系中的一个，连构成我们的普通物质也只占宇宙的 5%。</p><p>它也是基础物理的试验场。暗物质、暗能量、暴胀这些谜题，需要粒子物理和引力理论一起回答。下一次物理学的重大突破，很可能就出在这一章列出的未解问题里。</p>
+<h2>练习</h2>
+<details class="ex"><summary>1. 取 $H_0=70$ km/s/Mpc，估算哈勃时间。</summary><p>$H_0=2.27\times10^{-18}$ s⁻¹，$1/H_0=4.4\times10^{17}$ s $\approx140$ 亿年，与宇宙年龄 138 亿年接近。</p></details>
+<details class="ex"><summary>2. 同一 $H_0$ 下的临界密度是多少？</summary><p>$\rho_c=3H_0^2/8\pi G\approx9.2\times10^{-27}$ kg/m³，相当于每立方米约 5.5 个质子。</p></details>
+<details class="ex"><summary>3. 微波背景发出时（$z=1100$）温度多少？</summary><p>$T\propto1+z$，$2.725\times1101\approx3000$ K。此温度下氢才能保持中性，尽管电离能 13.6 eV 对应 16 万 K：因为光子数是重子数的十亿倍，谱的高能尾部足以电离。</p></details>
+<div class="foot" data-ch="cosmo"></div>
+</section>
+</main>
+</div>
+
+<script src="../up.js" data-c="phys"></script>
+<script src="../mark.js" data-k="phys"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+document.documentElement.classList.add('js');
+try{renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}catch(e){}
+
+/* ---------- 路由与进度 ---------- */
+const links=[...document.querySelectorAll('#toc a')], ids=links.map(a=>a.hash.slice(1));
+let done={};try{done=JSON.parse(localStorage.getItem('phys-done')||'{}')}catch(e){}
+function paintProg(){
+  const n=ids.filter(i=>done[i]).length;
+  $('progtxt').textContent='已学 '+n+' / 14 章';$('progbar').style.width=(n/14*100)+'%';
+  links.forEach(a=>a.classList.toggle('done',!!done[a.hash.slice(1)]));
+  document.querySelectorAll('.done-btn').forEach(b=>{const d=!!done[b.dataset.ch];b.classList.toggle('is',d);b.textContent=d?'✓ 已学完，点击取消':'标记本章已学完';});
+}
+document.querySelectorAll('.foot').forEach(f=>{
+  const id=f.dataset.ch,i=ids.indexOf(id),b=document.createElement('button');
+  b.className='done-btn';b.type='button';b.dataset.ch=id;
+  b.onclick=()=>{done[id]=!done[id];try{localStorage.setItem('phys-done',JSON.stringify(done))}catch(e){}paintProg();};
+  const pn=document.createElement('div');pn.className='pn';
+  if(i>0)pn.innerHTML+='<a href="#'+ids[i-1]+'">← 上一章</a>';
+  if(i<ids.length-1)pn.innerHTML+='<a href="#'+ids[i+1]+'">下一章 →</a>';
+  f.append(b,pn);
+});
+let cur='start';
+function route(){
+  const h=location.hash.slice(1);cur=ids.includes(h)?h:'start';
+  document.querySelectorAll('.ch').forEach(s=>s.classList.toggle('on',s.id===cur));
+  links.forEach(a=>{const c=a.hash.slice(1)===cur;a.classList.toggle('cur',c);if(c&&a.scrollIntoView&&innerWidth<=860)a.scrollIntoView({inline:'center',block:'nearest'});});
+  scrollTo(0,0);drawStatic();
+}
+addEventListener('hashchange',route);
+
+/* ---------- 画布工具 ---------- */
+function cv(id){const c=$(id),r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(!w)return null;
+  if(c.width!==Math.round(w*r)){c.width=Math.round(w*r);c.height=Math.round(h*r);}
+  const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return[x,w,h];}
+function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- 单摆 ---------- */
+let pth=1,pom=0,pA=60;
+function agm(a,b){for(let i=0;i<30;i++){const t=(a+b)/2;b=Math.sqrt(a*b);a=t;}return a;}
+function pendReset(){pA=+$('pendA').value;pth=pA*Math.PI/180;pom=0;$('pendAv').textContent=pA+'°';
+  const r=1/agm(1,Math.cos(pth/2));$('pendOut').textContent='精确周期 T = '+r.toFixed(4)+' × T₀（比小角度公式长 '+((r-1)*100).toFixed(1)+'%）';}
+function pendDraw(dt){const g=cv('cvPend');if(!g)return;const[x,w,h]=g;
+  for(let i=0;i<8;i++){const s=dt*3/8;pom-=Math.sin(pth)*s/2;pth+=pom*s;pom-=Math.sin(pth)*s/2;}
+  const L=Math.min(h*0.42,w*0.3),ox=w/2,oy=h*0.48,bx=ox+L*Math.sin(pth),by=oy+L*Math.cos(pth);
+  x.strokeStyle=col('--line');x.lineWidth=1;x.setLineDash([4,4]);x.beginPath();x.arc(ox,oy,L,0,7);x.stroke();x.setLineDash([]);
+  x.strokeStyle=col('--muted');x.lineWidth=2;x.beginPath();x.moveTo(ox,oy);x.lineTo(bx,by);x.stroke();
+  x.fillStyle=col('--accent');x.beginPath();x.arc(bx,by,11,0,7);x.fill();
+  x.fillStyle=col('--ink');x.beginPath();x.arc(ox,oy,3,0,7);x.fill();}
+$('pendA').oninput=pendReset;
+
+/* ---------- 双缝 ---------- */
+function wl2rgb(l){let r=0,g=0,b=0;
+  if(l<440){r=(440-l)/60;b=1}else if(l<490){g=(l-440)/50;b=1}else if(l<510){g=1;b=(510-l)/20}
+  else if(l<580){r=(l-510)/70;g=1}else if(l<645){r=1;g=(645-l)/65}else r=1;
+  const f=l<420?0.4+0.6*(l-400)/20:l>680?0.4+0.6*(700-l)/20:1;
+  return[r*f*255|0,g*f*255|0,b*f*255|0];}
+function slitDraw(){const g=cv('cvSlit');if(!g)return;const[x,w,h]=g;
+  const l=+$('slL').value,d=+$('slD').value,a=+$('slA').value;
+  $('slLv').textContent=l+' nm';$('slDv').textContent=d+' μm';$('slAv').textContent=a+' μm';
+  const lam=l*1e-9,D=d*1e-6,A=a*1e-6,half=0.04,[r,gg,b]=wl2rgb(l),ph=h-46;
+  const I=y=>{const s=y/Math.hypot(y,1),be=Math.PI*A*s/lam,al=Math.PI*D*s/lam,sc=be?Math.sin(be)/be:1;return sc*sc*Math.cos(al)**2;};
+  for(let px=0;px<w;px++){const y=(px/w-0.5)*2*half;let v=0;for(let k=0;k<4;k++)v+=I(y+(k/4)*2*half/w);v/=4;
+    x.fillStyle='rgba('+r+','+gg+','+b+','+Math.min(1,v*1.3)+')';x.fillRect(px,ph+10,1,36);}
+  x.strokeStyle=col('--accent');x.lineWidth=1.5;x.beginPath();
+  for(let px=0;px<=w;px+=0.5){const v=I((px/w-0.5)*2*half),yy=ph-v*(ph-10);px?x.lineTo(px,yy):x.moveTo(px,yy);}x.stroke();
+  x.strokeStyle=col('--muted');x.setLineDash([3,3]);x.lineWidth=1;x.beginPath();
+  for(let px=0;px<=w;px++){const y=(px/w-0.5)*2*half,s=y/Math.hypot(y,1),be=Math.PI*A*s/lam,sc=be?Math.sin(be)/be:1,yy=ph-sc*sc*(ph-10);px?x.lineTo(px,yy):x.moveTo(px,yy);}x.stroke();x.setLineDash([]);
+  $('slOut').textContent='屏距 1 m，显示宽度 ±4 cm｜条纹间距 λL/d = '+(lam/D*1000).toFixed(2)+' mm｜衍射包络半宽 λL/a = '+(lam/A*1000).toFixed(1)+' mm';}
+['slL','slD','slA'].forEach(i=>$(i).oninput=slitDraw);
+
+/* ---------- 时空图 ---------- */
+function srDraw(){const g=cv('cvSR');if(!g)return;const[x,w,h]=g,b=+$('srB').value/100;$('srBv').textContent=b.toFixed(2);
+  const ga=1/Math.sqrt(1-b*b),ox=w/2,oy=h-24,R=h-44;
+  const ln=(dx,dy,c,dash,lw)=>{x.strokeStyle=c;x.lineWidth=lw||1.5;x.setLineDash(dash||[]);x.beginPath();x.moveTo(ox-dx*(dy<0?0:0),oy);x.lineTo(ox+dx,oy-dy);x.stroke();x.setLineDash([]);};
+  x.font='12px '+col('--mono');
+  ln(0,R,col('--muted'));ln(R*1.2,0,col('--muted'));ln(-R*1.2,0,col('--muted'));
+  ln(R,R,col('--warn'),[5,4]);ln(-R,R,col('--warn'),[5,4]);
+  const n=Math.hypot(1,b);ln(R*b/n*1.1,R/n*1.1,col('--accent'),null,2.2);ln(R/n*1.1,R*b/n*1.1,col('--accent'),null,2.2);
+  x.fillStyle=col('--muted');x.fillText('ct',ox+5,oy-R+10);x.fillText('x',ox+R*1.2-12,oy-5);
+  x.fillStyle=col('--warn');x.fillText('光线',ox+R-34,oy-R+12);
+  x.fillStyle=col('--accent');x.fillText("ct'",ox+R*b/n*1.1+5,oy-R/n*1.1+10);x.fillText("x'",ox+R/n*1.1+4,oy-R*b/n*1.1);
+  $('srOut').textContent='γ = '+ga.toFixed(3)+'｜运动的钟走 1 小时，地面过去 '+ga.toFixed(2)+' 小时｜1 m 的尺缩为 '+(1/ga).toFixed(3)+' m｜迎面光的频率 × '+Math.sqrt((1+b)/(1-b)).toFixed(2);}
+$('srB').oninput=srDraw;
+
+/* ---------- 黑体 ---------- */
+function bbDraw(){const g=cv('cvBB');if(!g)return;const[x,w,h]=g,T=+$('bbT').value;$('bbTv').textContent=T+' K';
+  const l0=100,l1=3000,pl=24,pb=22,pw=w-pl-8,ph=h-pb-10,X=l=>pl+(l-l0)/(l1-l0)*pw;
+  const P=l=>{const m=l*1e-9;return 1/(m**5*(Math.exp(0.014388/(m*T))-1));},RJ=l=>{const m=l*1e-9;return T/(0.014388*m**4);};
+  const pk=P(2.898e6/T);
+  x.fillStyle=col('--accent-soft');x.fillRect(X(380),10,X(750)-X(380),ph);
+  x.strokeStyle=col('--line');x.lineWidth=1;x.beginPath();x.moveTo(pl,10);x.lineTo(pl,10+ph);x.lineTo(pl+pw,10+ph);x.stroke();
+  x.font='11px '+col('--mono');x.fillStyle=col('--muted');[500,1000,1500,2000,2500].forEach(l=>x.fillText(l,X(l)-12,h-6));x.fillText('nm',w-22,h-6);
+  x.save();x.beginPath();x.rect(pl,10,pw,ph);x.clip();
+  x.strokeStyle=col('--warn');x.setLineDash([5,4]);x.lineWidth=1.5;x.beginPath();
+  for(let l=l0;l<=l1;l+=5){const yy=10+ph-RJ(l)/pk*ph*0.92;l===l0?x.moveTo(X(l),yy):x.lineTo(X(l),yy);}x.stroke();x.setLineDash([]);
+  x.strokeStyle=col('--accent');x.lineWidth=2.2;x.beginPath();
+  for(let l=l0;l<=l1;l+=5){const yy=10+ph-P(l)/pk*ph*0.92;l===l0?x.moveTo(X(l),yy):x.lineTo(X(l),yy);}x.stroke();x.restore();
+  $('bbOut').textContent='峰值波长 '+(2.898e6/T).toFixed(0)+' nm｜辐射功率 σT⁴ = '+(5.67e-8*T**4/1e6).toFixed(1)+' MW/m²';}
+$('bbT').oninput=bbDraw;
+
+/* ---------- 量子势阱 ---------- */
+let qt=0;
+function qwDraw(dt){const g=cv('cvQW');if(!g)return;const[x,w,h]=g,m=+$('qwM').value/100;$('qwMv').textContent=Math.round(m*100)+'%';
+  qt+=dt;const c=Math.sqrt(1-m),s=Math.sqrt(m),x0=24,x1=w-24,base=h-20,cs=Math.cos(3*qt*1.2);
+  x.strokeStyle=col('--ink');x.lineWidth=3;x.beginPath();x.moveTo(x0,8);x.lineTo(x0,base);x.lineTo(x1,base);x.lineTo(x1,8);x.stroke();
+  x.beginPath();x.moveTo(x0,base);
+  for(let i=0;i<=200;i++){const u=i/200,a=Math.sin(Math.PI*u),b=Math.sin(2*Math.PI*u),p=c*c*a*a+s*s*b*b+2*c*s*a*b*cs;x.lineTo(x0+u*(x1-x0),base-p*(h-40)/1.9);}
+  x.lineTo(x1,base);x.closePath();x.fillStyle=col('--accent-soft');x.fill();x.strokeStyle=col('--accent');x.lineWidth=2;x.stroke();
+  const ex=0.5-(16/(9*Math.PI*Math.PI))*c*s*cs;
+  x.strokeStyle=col('--warn');x.lineWidth=1.5;x.setLineDash([4,3]);x.beginPath();x.moveTo(x0+ex*(x1-x0),base);x.lineTo(x0+ex*(x1-x0),14);x.stroke();x.setLineDash([]);
+  $('qwOut').textContent='ψ = '+c.toFixed(2)+' ψ₁ + '+s.toFixed(2)+' ψ₂｜平均能量 ⟨E⟩ = '+(1+3*m).toFixed(2)+' E₁｜虚线为位置期望值 ⟨x⟩';}
+$('qwM').oninput=()=>{if(still)qwDraw(0)};
+
+/* ---------- 绘制调度 ---------- */
+function drawStatic(){if(cur==='optics')slitDraw();if(cur==='sr')srDraw();if(cur==='statmech')bbDraw();if(still){if(cur==='mechanics')pendDraw(0);if(cur==='quantum')qwDraw(0);}}
+let last=0;
+function tick(t){const dt=Math.min(0.05,(t-last)/1000||0);last=t;if(cur==='mechanics')pendDraw(dt);if(cur==='quantum')qwDraw(dt);requestAnimationFrame(tick);}
+addEventListener('resize',drawStatic);
+pendReset();paintProg();route();
+if(!still)requestAnimationFrame(tick);
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

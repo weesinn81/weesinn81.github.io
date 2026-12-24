@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>循证医学与健康管理通识课</title>
+<meta name="description" content="“减少一半风险”可以信几成？看懂证据和体检报告。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="循证医学与健康管理通识课">
+<meta property="og:description" content="“减少一半风险”可以信几成？看懂证据和体检报告。">
+<meta property="og:url" content="https://weesinn81.github.io/ebm/">
+<meta property="og:image" content="https://weesinn81.github.io/media/ebm.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/ebm-icon.png">
+<link rel="apple-touch-icon" href="../media/ebm-icon.png">
+<meta name="apple-mobile-web-app-title" content="循证医学">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">循证医学与健康管理<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="tl" href="#tools">工具</a>
+  <a class="tl" href="#glossary">术语</a>
+</header>
+<div id="shade"></div>
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#tools" data-v="tools">实验室</a>
+  <a href="#quiz" data-v="quiz">全部自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+<main id="main">
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 四十三章</div>
+  <h1>循证医学与健康管理通识课</h1>
+  <p class="lead">“减少一半风险”“科学证实”“我朋友吃了有效”，到底可以信几成？这门课先教你看懂证据和数字，再用同一套方法看血压、血糖、吃、动、睡、疫苗、补品和体检报告，最后替自己订一份一年计划。</p>
+  <div class="facts">
+    <div><b>43</b>章正文</div>
+    <div><b>43</b>个互动工具和练习</div>
+    <div><b id="nq">129</b>道自测题</div>
+    <div><b id="ng">80</b>条术语</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin:10px 0 0" id="progtxt"></p>
+  <div id="bar"><i></i></div>
+  <div class="resume" id="resume" hidden></div>
+  <h2>同一颗药，救几个人？</h2>
+  <p>拉动第一条：本来的风险不同，“减少 25%”的意思就完全不同。一个点是一个人。</p>
+  <div class="tool" data-lab="nntlab"></div>
+  <h2>从哪里开始</h2>
+  <div class="paths" id="paths"></div>
+  <h2>全部章节</h2>
+  <div class="route" id="route"></div>
+  <p class="note">这门课给成人自学用，不能诊断，也不能代替医生和药剂师。不要因为看了这里就开始、停止或改变任何药。指引和数字截至 2026 年 12 月。遇到紧急情形，打 999。 学习进度、答题记录和读到的位置会自动记住，下次在这台设备打开就接着读。</p>
+</section>
+<section class="view" id="view-ch" hidden></section>
+<section class="view" id="view-tools" hidden>
+  <div class="kicker">工具</div>
+  <h1>实验室</h1>
+  <p class="lead">全部互动工具集中在这里。先猜会怎样，再动手看结果。</p>
+
+  <h2>看懂研究</h2>
+  <section class="tool">
+    <h2>该用哪种研究</h2>
+    <p> <a href="#pico">第 2 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"design"}'></div>
+  </section>
+  <section class="tool">
+    <h2>哪一个比较可信</h2>
+    <p> <a href="#pyramid">第 3 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"level"}'></div>
+  </section>
+  <section class="tool">
+    <h2>抽签的力量</h2>
+    <p> <a href="#rct">第 4 章</a></p>
+    <div data-lab="rctsim"></div>
+  </section>
+  <section class="tool">
+    <h2>咖啡会致癌吗</h2>
+    <p>分开看，答案就变了。 <a href="#confound">第 6 章</a></p>
+    <div data-lab="strat"></div>
+  </section>
+  <section class="tool">
+    <h2>找出偏差</h2>
+    <p> <a href="#bias">第 7 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"bias"}'></div>
+  </section>
+  <section class="tool">
+    <h2>神奇茶降血压</h2>
+    <p> <a href="#placebo">第 8 章</a></p>
+    <div data-lab="rtm"></div>
+  </section>
+
+  <h2>看懂数字</h2>
+  <section class="tool">
+    <h2>一千个人里救几个</h2>
+    <p> <a href="#nnt">第 9 章</a></p>
+    <div data-lab="nntlab"></div>
+  </section>
+  <section class="tool">
+    <h2>硬币和 p 值</h2>
+    <p> <a href="#pval">第 10 章</a></p>
+    <div data-lab="coin"></div>
+  </section>
+  <section class="tool">
+    <h2>做二十个研究</h2>
+    <p> <a href="#pval">第 10 章</a></p>
+    <div data-lab="multi"></div>
+  </section>
+  <section class="tool">
+    <h2>置信区间</h2>
+    <p> <a href="#ci">第 11 章</a></p>
+    <div data-lab="cilab"></div>
+  </section>
+  <section class="tool">
+    <h2>生存曲线</h2>
+    <p> <a href="#surv">第 12 章</a></p>
+    <div data-lab="kmlab"></div>
+  </section>
+  <section class="tool">
+    <h2>检查说“有”，真的有吗</h2>
+    <p> <a href="#diag">第 13 章</a></p>
+    <div data-lab="diaglab"></div>
+  </section>
+  <section class="tool">
+    <h2>检查前和检查后</h2>
+    <p> <a href="#bayes">第 14 章</a></p>
+    <div data-lab="lrlab"></div>
+  </section>
+  <section class="tool">
+    <h2>把研究加起来</h2>
+    <p> <a href="#meta">第 15 章</a></p>
+    <div data-lab="forest"></div>
+  </section>
+  <section class="tool">
+    <h2>指标还是结果</h2>
+    <p> <a href="#surrogate">第 17 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"surro"}'></div>
+  </section>
+
+  <h2>筛查和急症</h2>
+  <section class="tool">
+    <h2>提早知道，多活了吗</h2>
+    <p> <a href="#screen">第 18 章</a></p>
+    <div data-lab="lead"></div>
+  </section>
+  <section class="tool">
+    <h2>我几岁该做什么</h2>
+    <p> <a href="#plan">第 19 章</a></p>
+    <div data-lab="checkup"></div>
+  </section>
+  <section class="tool">
+    <h2>体检项目查询</h2>
+    <p> <a href="#report">第 20 章</a></p>
+    <div data-lab="lookup" data-opt='{"ph":"输入：肝、胆固醇、贫血、肾…"}'></div>
+  </section>
+  <section class="tool">
+    <h2>马上打 999 的记号</h2>
+    <p> <a href="#urgent">第 21 章</a></p>
+    <div data-lab="list" data-opt='{"k":"red"}'></div>
+  </section>
+  <section class="tool">
+    <h2>腰痛要不要扫描</h2>
+    <p> <a href="#pain">第 33 章</a></p>
+    <div data-lab="walk" data-opt='{"k":"back"}'></div>
+  </section>
+
+  <h2>日常健康</h2>
+  <section class="tool">
+    <h2>家里和诊所的血压</h2>
+    <p> <a href="#bp">第 22 章</a></p>
+    <div data-lab="bphome"></div>
+  </section>
+  <section class="tool">
+    <h2>一天吃了多少盐</h2>
+    <p> <a href="#bp">第 22 章</a></p>
+    <div data-lab="salt"></div>
+  </section>
+  <section class="tool">
+    <h2>HbA1c</h2>
+    <p> <a href="#glucose">第 23 章</a></p>
+    <div data-lab="a1c"></div>
+  </section>
+  <section class="tool">
+    <h2>算 LDL</h2>
+    <p> <a href="#lipid">第 24 章</a></p>
+    <div data-lab="ldl"></div>
+  </section>
+  <section class="tool">
+    <h2>十年心血管风险</h2>
+    <p> <a href="#risk">第 25 章</a></p>
+    <div data-lab="fram"></div>
+  </section>
+  <section class="tool">
+    <h2>一周动多少</h2>
+    <p> <a href="#move">第 28 章</a></p>
+    <div data-lab="move"></div>
+  </section>
+  <section class="tool">
+    <h2>下午的咖啡</h2>
+    <p> <a href="#sleep">第 29 章</a></p>
+    <div data-lab="caffeine"></div>
+  </section>
+  <section class="tool">
+    <h2>戒烟的帐</h2>
+    <p> <a href="#smoke">第 30 章</a></p>
+    <div data-lab="smoke"></div>
+  </section>
+  <section class="tool">
+    <h2>住院的人多数打过疫苗</h2>
+    <p> <a href="#vaccine">第 32 章</a></p>
+    <div data-lab="vax"></div>
+  </section>
+
+  <h2>药和决定</h2>
+  <section class="tool">
+    <h2>没看到不等于没有</h2>
+    <p> <a href="#drug">第 34 章</a></p>
+    <div data-lab="rule3"></div>
+  </section>
+  <section class="tool">
+    <h2>药的水位</h2>
+    <p> <a href="#dose">第 35 章</a></p>
+    <div data-lab="halflife"></div>
+  </section>
+  <section class="tool">
+    <h2>可以一起用吗</h2>
+    <p> <a href="#dose">第 35 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"mix"}'></div>
+  </section>
+  <section class="tool">
+    <h2>药物大扫除</h2>
+    <p> <a href="#manydrugs">第 36 章</a></p>
+    <div data-lab="list" data-opt='{"k":"meds"}'></div>
+  </section>
+  <section class="tool">
+    <h2>真的是药的副作用吗</h2>
+    <p> <a href="#manydrugs">第 36 章</a></p>
+    <div data-lab="side"></div>
+  </section>
+  <section class="tool">
+    <h2>抗药性</h2>
+    <p> <a href="#antibiotic">第 37 章</a></p>
+    <div data-lab="resist"></div>
+  </section>
+  <section class="tool">
+    <h2>买补品之前</h2>
+    <p> <a href="#supp">第 38 章</a></p>
+    <div data-lab="list" data-opt='{"k":"supp"}'></div>
+  </section>
+  <section class="tool">
+    <h2>替自己秤一秤</h2>
+    <p> <a href="#decide">第 39 章</a></p>
+    <div data-lab="decide"></div>
+  </section>
+
+  <h2>判断和行动</h2>
+  <section class="tool">
+    <h2>健康新闻检查表</h2>
+    <p> <a href="#news">第 40 章</a></p>
+    <div data-lab="list" data-opt='{"k":"news"}'></div>
+  </section>
+  <section class="tool">
+    <h2>拆一则新闻</h2>
+    <p> <a href="#news">第 40 章</a></p>
+    <div data-lab="case" data-opt='{"k":"news"}'></div>
+  </section>
+  <section class="tool">
+    <h2>假疗法的记号</h2>
+    <p> <a href="#scam">第 41 章</a></p>
+    <div data-lab="list" data-opt='{"k":"scam"}'></div>
+  </section>
+  <section class="tool">
+    <h2>写一句“如果……就……”</h2>
+    <p> <a href="#habit">第 42 章</a></p>
+    <div data-lab="plan"></div>
+  </section>
+  <section class="tool">
+    <h2>阿玲的一年</h2>
+    <p> <a href="#capstone">第 43 章</a></p>
+    <div data-lab="case" data-opt='{"k":"year"}'></div>
+  </section>
+  <section class="tool">
+    <h2>陈先生要不要吃药</h2>
+    <p>把整门课用一次。 <a href="#capstone">第 43 章</a></p>
+    <div data-lab="case" data-opt='{"k":"chen"}'></div>
+  </section>
+</section>
+<section class="view" id="view-quiz" hidden>
+  <div class="kicker">检查自己</div>
+  <h1>全部自测题</h1>
+  <p class="lead">每章三道，选完立刻显示解析。题目只考正文讲过的内容。</p>
+  <p class="score"><span id="score"></span>　<button class="btn ghost" type="button" id="resetq" style="padding:3px 12px;font-size:.84rem">清空答题记录</button></p>
+  <div id="quizall"></div>
+</section>
+<section class="view" id="view-glossary" hidden>
+  <div class="kicker">查一查</div>
+  <h1>术语表</h1>
+  <p class="lead">中文、英文对照，用一句大白话解释。</p>
+  <input id="gq" type="search" placeholder="输入中文或英文查找" aria-label="查找术语">
+  <div id="glist"></div>
+</section>
+</main>
+</div>
+<script src="../up.js" data-c="ebm"></script>
+<script src="../mark.js" data-k="xunzheng"></script>
+<script src="tex.js"></script>
+<script src="core.js"></script>
+<script src="figs.js"></script>
+<script src="tools.js"></script>
+<script src="content.js"></script>
+<script src="site.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电子学通识课</title>
+<meta name="description" content="从电压是什么，讲到运放、开关电源和单片机。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="电子学通识课">
+<meta property="og:description" content="从电压是什么，讲到运放、开关电源和单片机。">
+<meta property="og:url" content="https://weesinn81.github.io/elec/">
+<meta property="og:image" content="https://weesinn81.github.io/media/elec.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/elec-icon.png">
+<link rel="apple-touch-icon" href="../media/elec-icon.png">
+<meta name="apple-mobile-web-app-title" content="电子学">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">电子学<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="q" href="#symbols">符号</a>
+  <a class="q" href="#tools">计算</a>
+</header>
+
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home"><span class="n">⌂</span>课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#symbols" data-v="symbols"><span class="n">·</span>元件符号表</a>
+  <a href="#tools" data-v="tools"><span class="n">·</span>电路计算器</a>
+  <a href="#quiz" data-v="quiz"><span class="n">·</span>自测题</a>
+  <a href="#glossary" data-v="glossary"><span class="n">·</span>术语表</a>
+</nav>
+
+<main id="main">
+
+<section class="view on" id="view-home">
+  <div class="kicker">成人自学 · 二十一章 · 从零到工程</div>
+  <h1>电子学通识课</h1>
+  <p class="lead">从“电压到底是什么”讲起，一路讲到运放、开关电源、单片机、无线通信和光伏逆变器。正文用大白话和生活例子，每个生词第一次出现就解释；较难的推导收在可展开的“想再深一点”里，第一遍可以全部跳过。</p>
+  <div id="resume">上次读到 <a id="resumeLink" href="#home"></a></div>
+  <div class="facts">
+    <div><b>21</b>章正文</div>
+    <div><b>24</b>幅电路图与波形图</div>
+    <div><b>9</b>个电路计算器</div>
+    <div><b>63</b>道自测题</div>
+  </div>
+  <p class="note" style="margin:10px 0 0">学习进度：<span id="progtxt">读完一章后点“标记为已学”</span>。读到的位置和学完的勾会自动记住，下次在这台设备打开就接着读。</p>
+  <div id="bar"><i></i></div>
+
+  <h2>学习路线</h2>
+  <p>各章按依赖关系排列，建议顺序读。前五章是地基，一定不要跳。</p>
+  <div class="route" id="route"></div>
+
+  <h2>三种读法</h2>
+  <ul>
+    <li><b>只想看懂</b>（约 15 小时）：每章读“一句话”、正文和“记住三件事”，跳过所有“想再深一点”。读完能看懂产品规格书和工程师在说什么。</li>
+    <li><b>想动手做</b>：先读第 1 至 5 章，直接跳到第 21 章买工具，再边做边读第 6、7、8、11、16 章。手上有一块开发板，进步快得多。</li>
+    <li><b>系统学习</b>：全部按顺序读，展开每个“想再深一点”，做完全部自测题，并在第 21 章列的仿真软件里把每章的电路搭一遍。</li>
+  </ul>
+
+  <h2>成年人怎样学电子</h2>
+  <ol>
+    <li><b>先建立直觉，再记公式。</b>电压像水压、电容像水桶、电感像飞轮。比喻不完全准确，但能让你先猜对方向。</li>
+    <li><b>每个公式都代一次数。</b>正文的“算一算”请自己先算，再对答案。电子学的手感来自数量级：毫安还是安，千欧还是兆欧。</li>
+    <li><b>用仿真器代替想象。</b>免费的在线电路仿真器能让你看见电流怎么流，改一个电阻立刻看到结果。</li>
+    <li><b>安全第一。</b>电池和 USB 供电的电路可以放心折腾。市电（230 V）电路在读完第 21 章的安全一节之前不要碰。</li>
+  </ol>
+  <p class="note">正文里的数值是通行教材和器件手册的常用值，没有逐条对照来源核对。真正做设计时，以你手上器件的数据手册为准。</p>
+</section>
+
+<section class="view" id="view-ch"></section>
+
+<section class="view" id="view-symbols">
+  <div class="kicker">工具</div>
+  <h1>元件符号表</h1>
+  <p class="lead">电路图是电子工程师的通用语言。先认得这十几个符号，就能读懂大部分入门电路图。</p>
+  <div class="syms" id="syms"></div>
+  <h2>电路图的三条约定</h2>
+  <ul>
+    <li>线表示理想导线，线上各处电压相同。两条线交叉处有圆点才算连在一起。</li>
+    <li>所有“地”的符号都连在一起，是全电路的 0 V 参考点。它不一定真的接大地。</li>
+    <li>习惯上电源画在上方，地画在下方，信号从左流向右。</li>
+  </ul>
+</section>
+
+<section class="view" id="view-tools">
+  <div class="kicker">工具</div>
+  <h1>电路计算器</h1>
+  <p class="lead">九个最常用的计算。改任何一个数字，结果立刻更新。</p>
+  <div class="tools">
+
+  <div class="tool"><h3>欧姆定律与功率</h3><p>四个量里填任意两个，另外两个留空。</p>
+    <div class="row">
+      <label>电压 V（伏）<input id="o-v" inputmode="decimal" value="5"></label>
+      <label>电流 I（安）<input id="o-i" inputmode="decimal" value=""></label>
+      <label>电阻 R（欧）<input id="o-r" inputmode="decimal" value="150"></label>
+      <label>功率 P（瓦）<input id="o-p" inputmode="decimal" value=""></label>
+    </div><output id="o-out"></output></div>
+
+  <div class="tool"><h3>分压器</h3><p>两个电阻把电压按比例分下来。R1 在上，R2 在下，输出取自 R2 两端。</p>
+    <div class="row">
+      <label>输入电压（伏）<input id="d-v" inputmode="decimal" value="12"></label>
+      <label>R1（欧）<input id="d-r1" inputmode="decimal" value="10000"></label>
+      <label>R2（欧）<input id="d-r2" inputmode="decimal" value="5000"></label>
+      <label>负载电阻（欧，可留空）<input id="d-rl" inputmode="decimal" value=""></label>
+    </div><output id="d-out"></output></div>
+
+  <div class="tool"><h3>LED 限流电阻</h3><p>红、黄 LED 压降约 2 V，蓝、白约 3 V。普通指示灯电流取 5 到 20 mA。</p>
+    <div class="row">
+      <label>电源电压（伏）<input id="l-vs" inputmode="decimal" value="5"></label>
+      <label>LED 压降（伏）<input id="l-vf" inputmode="decimal" value="2"></label>
+      <label>电流（毫安）<input id="l-i" inputmode="decimal" value="20"></label>
+    </div><output id="l-out"></output></div>
+
+  <div class="tool"><h3>色环电阻（四环）</h3><p>前两环是数字，第三环是乘数，第四环是误差。</p>
+    <div class="row">
+      <label>第一环<select id="c-1"></select></label>
+      <label>第二环<select id="c-2"></select></label>
+      <label>乘数环<select id="c-3"></select></label>
+      <label>误差环<select id="c-4"></select></label>
+    </div>
+    <div class="bands" aria-hidden="true"><span class="lead-w"></span><span class="body" id="c-body"></span><span class="lead-w"></span></div>
+    <output id="c-out"></output></div>
+
+  <div class="tool"><h3>RC 时间常数与截止频率</h3><p>同一组 R 和 C，既决定充电快慢，也决定滤波器的转折频率。</p>
+    <div class="row">
+      <label>电阻<span class="io"><input id="rc-r" inputmode="decimal" value="10"><select id="rc-ru"><option value="1">Ω</option><option value="1e3" selected>kΩ</option><option value="1e6">MΩ</option></select></span></label>
+      <label>电容<span class="io"><input id="rc-c" inputmode="decimal" value="100"><select id="rc-cu"><option value="1e-12">pF</option><option value="1e-9" selected>nF</option><option value="1e-6">µF</option></select></span></label>
+    </div><output id="rc-out"></output></div>
+
+  <div class="tool"><h3>电抗与谐振频率</h3><p>电感和电容对交流电的“阻力”随频率变化，两者相等的频率就是谐振频率。</p>
+    <div class="row">
+      <label>频率<span class="io"><input id="x-f" inputmode="decimal" value="1"><select id="x-fu"><option value="1">Hz</option><option value="1e3">kHz</option><option value="1e6" selected>MHz</option></select></span></label>
+      <label>电感<span class="io"><input id="x-l" inputmode="decimal" value="100"><select id="x-lu"><option value="1e-6" selected>µH</option><option value="1e-3">mH</option><option value="1">H</option></select></span></label>
+      <label>电容<span class="io"><input id="x-c" inputmode="decimal" value="253"><select id="x-cu"><option value="1e-12" selected>pF</option><option value="1e-9">nF</option><option value="1e-6">µF</option></select></span></label>
+    </div><output id="x-out"></output></div>
+
+  <div class="tool"><h3>分贝换算</h3><p>填倍数算分贝，或填分贝算倍数。两个框只填一个。</p>
+    <div class="row">
+      <label>倍数（如 100）<input id="db-x" inputmode="decimal" value="100"></label>
+      <label>分贝（dB）<input id="db-d" inputmode="decimal" value=""></label>
+    </div><output id="db-out"></output></div>
+
+  <div class="tool"><h3>555 定时器（自激振荡）</h3><p>经典的方波发生电路，频率由两个电阻和一个电容决定。</p>
+    <div class="row">
+      <label>R1（千欧）<input id="t-r1" inputmode="decimal" value="1"></label>
+      <label>R2（千欧）<input id="t-r2" inputmode="decimal" value="10"></label>
+      <label>C（微法）<input id="t-c" inputmode="decimal" value="10"></label>
+    </div><output id="t-out"></output></div>
+
+  <div class="tool"><h3>ADC 分辨率</h3><p>模数转换器能分辨的最小电压，由位数和参考电压决定。</p>
+    <div class="row">
+      <label>位数<input id="a-n" inputmode="numeric" value="12"></label>
+      <label>参考电压（伏）<input id="a-v" inputmode="decimal" value="3.3"></label>
+    </div><output id="a-out"></output></div>
+
+  </div>
+</section>
+
+<section class="view" id="view-quiz">
+  <div class="kicker">工具</div>
+  <h1>自测题</h1>
+  <p class="lead">每章三道，共 63 道。点一个选项立刻显示对错和解析。<span id="score"></span></p>
+  <div id="quizall"></div>
+</section>
+
+<section class="view" id="view-glossary">
+  <div class="kicker">工具</div>
+  <h1>术语表</h1>
+  <p class="lead">中英对照，大白话解释。读英文资料和数据手册时可以回来查。</p>
+  <input id="gs" type="search" placeholder="搜索中文或英文，例如 电容、MOSFET" aria-label="搜索术语">
+  <dl id="gl"></dl>
+</section>
+
+</main>
+</div>
+
+<script src="../up.js" data-c="elec"></script>
+<script src="../mark.js" data-k="elec"></script>
+<script src="schem.js"></script>
+<script src="content1.js"></script>
+<script src="content2.js"></script>
+<script src="content3.js"></script>
+<script src="content4.js"></script>
+<script src="content5.js"></script>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

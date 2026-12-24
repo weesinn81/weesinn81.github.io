@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地理通识课</title>
+<meta name="description" content="为什么下午四点总会下雨，这块地以后会不会淹。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="地理通识课">
+<meta property="og:description" content="为什么下午四点总会下雨，这块地以后会不会淹。">
+<meta property="og:url" content="https://weesinn81.github.io/geog/">
+<meta property="og:image" content="https://weesinn81.github.io/media/geog.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/geog-icon.png">
+<link rel="apple-touch-icon" href="../media/geog-icon.png">
+<meta name="apple-mobile-web-app-title" content="地理">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">地理<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="tl" href="#tools">工具</a>
+  <a class="tl" href="#glossary">术语</a>
+</header>
+<div id="shade"></div>
+
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#tools" data-v="tools">地球仪与互动工具</a>
+  <a href="#quiz" data-v="quiz">全部自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+
+<main id="main">
+
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 四十三章</div>
+  <h1>地理通识课</h1>
+  <p class="lead">为什么下午四点总会下雨？为什么一条海峡塞住，你家附近的油站会涨价？这块地以后会不会淹？这门课用大白话讲地球怎样运作、人为什么住在那里，以及怎样把它用在买房、出游和看新闻上。</p>
+  <div class="facts">
+    <div><b>43</b>章正文</div>
+    <div><b>16</b>个案例练习</div>
+    <div><b id="nq">129</b>道自测题</div>
+    <div><b id="ng">0</b>条术语</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin:10px 0 0" id="progtxt"></p>
+  <div id="bar"><i></i></div>
+  <div class="resume" id="resume" hidden></div>
+
+  <h2>先转一转地球</h2>
+  <p>换一个图层，看板块、洋流、地震和海峡怎样连在一起。</p>
+  <div class="tool" data-lab="globe" data-opt='{"layer":"plates"}'></div>
+  <p class="note">地图和地球仪都是手工简化的示意图，不能用来导航或判断国界；有争议的边界不画线。会变的消息放在注明“截至 2026 年 12 月”的方框里，附来源链接。没有附链接的数字是通行的约数。</p>
+
+  <h2>从哪里开始</h2>
+  <div class="paths" id="paths"></div>
+
+  <h2>全部章节</h2>
+  <div class="route" id="route"></div>
+  <p class="cap" style="margin-top:16px">学习进度、答题记录和读到的位置会自动记住，下次在这台设备打开就接着读。</p>
+</section>
+
+<section class="view" id="view-ch" hidden></section>
+
+<section class="view" id="view-tools" hidden>
+  <div class="kicker">工具</div>
+  <h1>地球仪与互动工具</h1>
+  <p class="lead">转动地球、找地方、比气候、算时差，买地之前先走一遍判断树。</p>
+
+  <section class="tool">
+    <h2>1　地球仪</h2>
+    <p>八个图层：白天黑夜、板块、地震、洋流、气候带、大城市、海峡。</p>
+    <div data-lab="globe" data-opt='{"layer":"day"}'></div>
+  </section>
+
+  <section class="tool">
+    <h2>2　在地球上找到它</h2>
+    <p>一轮八题，点一下你认为的位置，看差了几公里。</p>
+    <div data-lab="find"></div>
+  </section>
+
+  <section class="tool">
+    <h2>3　两地最短的路</h2>
+    <p>三十六个城市，算距离、飞行时间和航线怎样弯。对应第 2、28 章。</p>
+    <div data-lab="dist"></div>
+  </section>
+
+  <section class="tool">
+    <h2>4　现在那里几点</h2>
+    <p>已计入夏令时间，适合约跨国会议。对应第 3 章。</p>
+    <div data-lab="tz"></div>
+  </section>
+
+  <section class="tool">
+    <h2>5　太阳多高、白天多长</h2>
+    <p>对应第 5 章。看日照、影子和东晒西晒。</p>
+    <div data-lab="sun"></div>
+  </section>
+
+  <section class="tool">
+    <h2>6　比较两个城市的气候</h2>
+    <p>十六个城市的月平均气温和雨量。对应第 16、40 章。</p>
+    <div data-lab="climo" data-opt='{"a":"kul","b":"pek"}'></div>
+  </section>
+
+  <section class="tool">
+    <h2>7　地震规模差多少</h2>
+    <p>对应第 7 章。</p>
+    <div data-lab="quake"></div>
+  </section>
+
+  <section class="tool">
+    <h2>8　真实大小</h2>
+    <p>把格陵兰移到赤道，看它其实多大。对应第 2 章。</p>
+    <div data-lab="merc"></div>
+  </section>
+
+  <section class="tool">
+    <h2>9　图上距离变实地距离</h2>
+    <p>对应第 2 章。</p>
+    <div data-lab="scalem"></div>
+  </section>
+
+  <section class="tool">
+    <h2>10　人口几年加倍</h2>
+    <p>对应第 22 章。</p>
+    <div data-lab="grow"></div>
+  </section>
+
+  <section class="tool">
+    <h2>11　看地判断树</h2>
+    <p>买房、租店之前回答五个问题。对应第 42 章。</p>
+    <div data-lab="walk" data-opt='{"k":"house"}'></div>
+  </section>
+
+  <section class="tool">
+    <h2>12　国家与首都速查</h2>
+    <p>联合国 193 个会员国和 2 个观察员国。其他地位有争议的地区没有列入，不表示任何立场。</p>
+    <div data-lab="lookup" data-opt='{"ph":"例如：挪威、Peru、内罗毕"}'></div>
+  </section>
+
+  <section class="tool">
+    <h2>13　全部案例练习</h2>
+    <p>十六个案例，选一个来判断。</p>
+    <div data-lab="cases"></div>
+  </section>
+</section>
+
+<section class="view" id="view-quiz" hidden>
+  <div class="kicker">检查自己</div>
+  <h1>全部自测题</h1>
+  <p class="lead">每章三道，选完立刻显示解析。题目只考正文讲过的内容。</p>
+  <p class="score"><span id="score"></span>　<button class="btn ghost" type="button" id="resetq" style="padding:3px 12px;font-size:.84rem">清空答题记录</button></p>
+  <div id="quizall"></div>
+</section>
+
+<section class="view" id="view-glossary" hidden>
+  <div class="kicker">查一查</div>
+  <h1>术语表</h1>
+  <p class="lead">中文、英文对照，常用的附马来文，用一句大白话解释。</p>
+  <input id="gq" type="search" placeholder="输入中文、英文或马来文查找" aria-label="查找术语">
+  <div id="glist"></div>
+</section>
+
+</main>
+</div>
+
+<script src="../up.js" data-c="geog"></script>
+<script src="../mark.js" data-k="geog"></script>
+<script src="core.js"></script>
+<script src="geo.js"></script>
+<script src="figs.js"></script>
+<script src="tools.js"></script>
+<script src="c1.js"></script>
+<script src="c2.js"></script>
+<script src="c3.js"></script>
+<script src="c4.js"></script>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>统计学通识课</title>
+<meta name="description" content="平均数为什么会骗人，民调为什么会错。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="统计学通识课">
+<meta property="og:description" content="平均数为什么会骗人，民调为什么会错。">
+<meta property="og:url" content="https://weesinn81.github.io/stat/">
+<meta property="og:image" content="https://weesinn81.github.io/media/stat.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/stat-icon.png">
+<link rel="apple-touch-icon" href="../media/stat-icon.png">
+<meta name="apple-mobile-web-app-title" content="统计学">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">统计学<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="tl" href="#tools">计算工具</a>
+  <a class="tl" href="#glossary">术语</a>
+</header>
+<div id="shade"></div>
+
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#tools" data-v="tools">计算工具</a>
+  <a href="#quiz" data-v="quiz">全部自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+
+<main id="main">
+
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 二十三章</div>
+  <h1>统计学通识课</h1>
+  <p class="lead">从“平均数为什么会骗人”讲起，一路讲到民调的误差、A/B 测试怎么判输赢、相关为什么不等于因果。全程用大白话和带数字的例子，公式只留最必要的几个，较难的内容收在可以展开的“想再深一点”里。</p>
+  <div class="facts">
+    <div><b>23</b>章正文</div>
+    <div><b>7</b>个计算工具</div>
+    <div><b id="nq">69</b>道自测题</div>
+    <div><b id="ng">0</b>条术语</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin:10px 0 0" id="progtxt"></p>
+  <div id="bar"><i></i></div>
+  <div class="resume" id="resume" hidden></div>
+
+  <h2>从哪里开始</h2>
+  <div class="paths" id="paths"></div>
+
+  <h2>全部章节</h2>
+  <div class="route" id="route"></div>
+  <p class="cap" style="margin-top:16px">学习进度、答题记录和读到的位置会自动记住，下次在这台设备打开就接着读。</p>
+</section>
+
+<section class="view" id="view-ch" hidden></section>
+
+<section class="view" id="view-tools" hidden>
+  <div class="kicker">动手算</div>
+  <h1>计算工具</h1>
+  <p class="lead">每个工具都已填好一组示例数字，改成你自己的数字，结果立即更新。</p>
+
+  <section class="tool">
+    <h2>1　描述一组数据</h2>
+    <p>粘贴一列数字，用空格、逗号或换行隔开。对应第 2、3、11 章。</p>
+    <label class="lab">数据<textarea id="t1-data">4000 4200 4500 4800 5000 5200 5500 6000 6800 50000</textarea></label>
+    <div class="out" id="t1-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>2　正态分布的概率</h2>
+    <p>求一个正态分布的数值落在某个范围内的概率。下限或上限留空表示不设限。对应第 8 章。</p>
+    <div class="flds">
+      <label>均值<input id="t2-mu" type="number" value="170" step="any"></label>
+      <label>标准差<input id="t2-sd" type="number" value="6" step="any"></label>
+      <label>下限<input id="t2-a" type="number" value="182" step="any"></label>
+      <label>上限<input id="t2-b" type="number" value="" step="any" placeholder="不设限"></label>
+    </div>
+    <div class="out" id="t2-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>3　中心极限定理模拟</h2>
+    <p>从一个形状很不“正态”的总体里反复抽样，看样本平均数的分布怎样变成钟形、怎样变窄。对应第 10 章。</p>
+    <div class="flds">
+      <label>总体的形状<select id="t3-pop"><option value="e">右偏（像收入）</option><option value="u">均匀（像掷骰子）</option><option value="b">双峰（两类人混在一起）</option></select></label>
+      <label>每次抽多少个：<span id="t3-nv">30</span><input id="t3-n" type="range" min="1" max="100" value="30"></label>
+    </div>
+    <button class="btn ghost" type="button" id="t3-go">重新抽 2000 次</button>
+    <div class="out" id="t3-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>4　比例的置信区间与样本量</h2>
+    <p>例如民调 1000 人里 520 人支持。对应第 11 章。</p>
+    <div class="flds">
+      <label>样本人数 n<input id="t4-n" type="number" value="1000" min="1" step="1"></label>
+      <label>其中“是”的人数<input id="t4-x" type="number" value="520" min="0" step="1"></label>
+      <label>置信水平<select id="t4-c"><option value="0.90">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></label>
+    </div>
+    <div class="out" id="t4-out"></div>
+    <h3>反过来：想要这么小的误差，需要多少人</h3>
+    <div class="flds">
+      <label>可接受的误差（百分点）<input id="t4-e" type="number" value="3" min="0.1" step="any"></label>
+      <label>预计比例（%，不知道就填 50）<input id="t4-p" type="number" value="50" min="1" max="99" step="any"></label>
+    </div>
+    <div class="out" id="t4-out2"></div>
+  </section>
+
+  <section class="tool">
+    <h2>5　两组比较（A/B 测试）</h2>
+    <p>比较两个转化率，或者两组数据的平均数。对应第 12、13、14 章。</p>
+    <h3>比较两个比例</h3>
+    <div class="flds">
+      <label>A 组人数<input id="t5-na" type="number" value="1000" min="1" step="1"></label>
+      <label>A 组成交数<input id="t5-xa" type="number" value="50" min="0" step="1"></label>
+      <label>B 组人数<input id="t5-nb" type="number" value="1000" min="1" step="1"></label>
+      <label>B 组成交数<input id="t5-xb" type="number" value="75" min="0" step="1"></label>
+    </div>
+    <div class="out" id="t5-out"></div>
+    <h3>比较两组平均数</h3>
+    <div class="flds">
+      <label>A 组数据<textarea id="t5-da">98 112 105 87 120 101 95 109 116 92</textarea></label>
+      <label>B 组数据<textarea id="t5-db">90 96 88 102 85 99 91 94 87 100</textarea></label>
+    </div>
+    <div class="out" id="t5-out2"></div>
+  </section>
+
+  <section class="tool">
+    <h2>6　检测结果该信几分</h2>
+    <p>检查结果是阳性，真的有问题的概率是多少。对应第 6 章。</p>
+    <div class="flds">
+      <label>人群中的患病率（%）<input id="t6-prev" type="number" value="1" min="0" max="100" step="any"></label>
+      <label>灵敏度（%）：有病的人被查出<input id="t6-sens" type="number" value="90" min="0" max="100" step="any"></label>
+      <label>特异度（%）：没病的人被判没病<input id="t6-spec" type="number" value="91" min="0" max="100" step="any"></label>
+    </div>
+    <div class="out" id="t6-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>7　相关与回归</h2>
+    <p>每行一对数字：先 x 后 y。对应第 15、16 章。</p>
+    <label class="lab">数据<textarea id="t7-data">1, 3
+2, 5
+3, 4
+4, 7
+5, 8</textarea></label>
+    <div class="out" id="t7-out"></div>
+  </section>
+</section>
+
+<section class="view" id="view-quiz" hidden>
+  <div class="kicker">检查自己</div>
+  <h1>全部自测题</h1>
+  <p class="lead">每章三道，选完立刻显示解析。题目只考正文讲过的内容。</p>
+  <p class="score"><span id="score"></span>　<button class="btn ghost" type="button" id="resetq" style="padding:3px 12px;font-size:.84rem">清空答题记录</button></p>
+  <div id="quizall"></div>
+</section>
+
+<section class="view" id="view-glossary" hidden>
+  <div class="kicker">查一查</div>
+  <h1>术语表</h1>
+  <p class="lead">中英对照，用一句大白话解释。</p>
+  <input id="gq" type="search" placeholder="输入中文或英文查找" aria-label="查找术语">
+  <div id="glist"></div>
+</section>
+
+</main>
+</div>
+
+<script src="../up.js" data-c="stat"></script>
+<script src="../mark.js" data-k="stat"></script>
+<script src="stats.js"></script>
+<script src="c1.js"></script>
+<script src="c2.js"></script>
+<script src="c3.js"></script>
+<script src="c4.js"></script>
+<script src="c5.js"></script>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

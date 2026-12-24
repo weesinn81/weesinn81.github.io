@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>财报分析通识课</title>
+<meta name="description" content="利润创新高，现金却快用光？三年财报教你看出来。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="财报分析通识课">
+<meta property="og:description" content="利润创新高，现金却快用光？三年财报教你看出来。">
+<meta property="og:url" content="https://weesinn81.github.io/fin/">
+<meta property="og:image" content="https://weesinn81.github.io/media/fin.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/fin-icon.png">
+<link rel="apple-touch-icon" href="../media/fin-icon.png">
+<meta name="apple-mobile-web-app-title" content="财报分析">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">财报分析<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="tl" href="#statements">示例财报</a>
+  <a class="tl" href="#tools">工具</a>
+</header>
+<div id="shade"></div>
+
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#statements" data-v="statements">青禾家电的财报</a>
+  <a href="#tools" data-v="tools">计算工具</a>
+  <a href="#quiz" data-v="quiz">全部自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+
+<main id="main">
+
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 二十七章</div>
+  <h1>财报分析通识课</h1>
+  <p class="lead">一家公司连续两年利润创新高，为什么现金却快用光了？这门课用同一家虚构公司的三年财报，从头到尾教你看出这类问题。不需要会计基础，每个生词第一次出现就解释，较难的内容收在可以展开的“想再深一点”里。</p>
+  <div class="facts">
+    <div><b>27</b>章正文</div>
+    <div><b>8</b>个计算工具</div>
+    <div><b id="nq">81</b>道自测题</div>
+    <div><b id="ng">0</b>条术语</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin:10px 0 0" id="progtxt"></p>
+  <div id="bar"><i></i></div>
+  <div class="resume" id="resume" hidden></div>
+
+  <h2>先认识主角</h2>
+  <p>青禾家电是一家卖电风扇和小家电的公司，全课的例题都用它的数字。它是虚构的，但毛病很常见。第 3 年收入增长两成，利润创新高，老板还加了分红。先别往下读，花三分钟翻一翻它的三张表，记下你觉得奇怪的地方，学完最后一章再回来对照。</p>
+  <p><a class="btn" href="#statements">翻看青禾家电的财报</a></p>
+
+  <h2>从哪里开始</h2>
+  <div class="paths" id="paths"></div>
+
+  <h2>全部章节</h2>
+  <div class="route" id="route"></div>
+  <p class="cap" style="margin-top:16px">学习进度、答题记录和读到的位置会自动记住，下次在这台设备打开就接着读。</p>
+</section>
+
+<section class="view" id="view-ch" hidden></section>
+
+<section class="view" id="view-statements" hidden>
+  <div class="kicker">全课的主角</div>
+  <h1>青禾家电的三年财报</h1>
+  <p class="lead">虚构公司，单位是百万元。点任意一行的名称，看这一行是什么意思。</p>
+  <p id="st-back" hidden></p>
+  <div class="seg" id="st-mode" role="group" aria-label="显示方式">
+    <button type="button" data-m="amt" aria-pressed="true">金额</button>
+    <button type="button" data-m="pct" aria-pressed="false">占比</button>
+    <button type="button" data-m="chg" aria-pressed="false">比上年变化</button>
+  </div>
+  <p class="cap">括号表示减项或现金流出，这是财报的通行写法。</p>
+  <div id="st-out"></div>
+  <h2>主要比率，和对手蓝杉家电对照</h2>
+  <p>蓝杉家电也是虚构的，同样卖小家电，这里只列第 3 年。每个比率怎么算、怎么看，在第 8 到 14 章讲。</p>
+  <div id="st-ratio"></div>
+</section>
+
+<section class="view" id="view-tools" hidden>
+  <div class="kicker">动手算</div>
+  <h1>计算工具</h1>
+  <p class="lead">每个工具都已填好示例公司的数字，换成你手上那份财报的数字，结果立即更新。金额用同一个单位就行，万元或百万元都可以。</p>
+
+  <section class="tool">
+    <h2>1　财报体检</h2>
+    <p>输入十七个数字，算出主要比率，并指出值得追问的地方。对应第 9 到 14 章。</p>
+    <p class="lab">载入示例</p>
+    <div class="seg"><button type="button" data-load="0">青禾 第 1 年</button><button type="button" data-load="1">青禾 第 2 年</button><button type="button" data-load="2">青禾 第 3 年</button><button type="button" data-load="b">蓝杉</button></div>
+    <div class="flds">
+      <label>营业收入<input id="t1-rev" type="number" value="1104" step="any"></label>
+      <label>营业成本<input id="t1-cogs" type="number" value="784" step="any"></label>
+      <label>营业利润<input id="t1-op" type="number" value="140" step="any"></label>
+      <label>利息支出<input id="t1-int" type="number" value="19" step="any"></label>
+      <label>净利润<input id="t1-ni" type="number" value="91" step="any"></label>
+      <label>折旧摊销<input id="t1-da" type="number" value="40" step="any"></label>
+      <label>现金及存款<input id="t1-cash" type="number" value="61" step="any"></label>
+      <label>应收账款<input id="t1-ar" type="number" value="196" step="any"></label>
+      <label>存货<input id="t1-inv" type="number" value="204" step="any"></label>
+      <label>流动资产合计<input id="t1-ca" type="number" value="478" step="any"></label>
+      <label>总资产<input id="t1-ta" type="number" value="858" step="any"></label>
+      <label>应付账款<input id="t1-ap" type="number" value="104" step="any"></label>
+      <label>流动负债合计<input id="t1-cl" type="number" value="308" step="any"></label>
+      <label>有息借款合计<input id="t1-debt" type="number" value="340" step="any"></label>
+      <label>股东权益<input id="t1-eq" type="number" value="360" step="any"></label>
+      <label>经营现金流（流出填负数）<input id="t1-cfo" type="number" value="-19" step="any"></label>
+      <label>资本支出（填正数）<input id="t1-capex" type="number" value="99" step="any"></label>
+    </div>
+    <div class="out" id="t1-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>2　杜邦对比</h2>
+    <p>两家公司的 ROE 差在哪里：赚得多、转得快，还是借得多。对应第 10 章。</p>
+    <h3>甲（示例：蓝杉）</h3>
+    <div class="flds">
+      <label>净利率（%）<input id="t2-n1" type="number" value="10" step="any"></label>
+      <label>资产周转（次）<input id="t2-a1" type="number" value="1.5" step="any"></label>
+      <label>权益乘数（倍）<input id="t2-e1" type="number" value="1.61" step="any"></label>
+    </div>
+    <h3>乙（示例：青禾）</h3>
+    <div class="flds">
+      <label>净利率（%）<input id="t2-n2" type="number" value="8.24" step="any"></label>
+      <label>资产周转（次）<input id="t2-a2" type="number" value="1.29" step="any"></label>
+      <label>权益乘数（倍）<input id="t2-e2" type="number" value="2.38" step="any"></label>
+    </div>
+    <div class="out" id="t2-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>3　现金循环周期</h2>
+    <p>自己要垫多少天的钱，收款快几天能放出多少现金。对应第 11、26 章。</p>
+    <div class="flds">
+      <label>一年的收入<input id="t3-rev" type="number" value="1104" step="any"></label>
+      <label>一年的营业成本<input id="t3-cogs" type="number" value="784" step="any"></label>
+      <label>应收账款<input id="t3-ar" type="number" value="196" step="any"></label>
+      <label>存货<input id="t3-inv" type="number" value="204" step="any"></label>
+      <label>应付账款<input id="t3-ap" type="number" value="104" step="any"></label>
+      <label>收款能快几天<input id="t3-k" type="number" value="10" step="any"></label>
+      <label>借款年利率（%）<input id="t3-r" type="number" value="6" step="any"></label>
+    </div>
+    <div class="out" id="t3-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>4　盈利操纵的初步筛查</h2>
+    <p>学者贝尼什设计的 M 分数，用两年的数字找出值得细查的公司。对应第 19、20 章。</p>
+    <div class="tw"><table class="two"><tr><th></th><th class="r">本年</th><th class="r">上年</th></tr>
+      <tr><td>营业收入</td><td><input id="t4-a-rev" type="number" value="1104" step="any" aria-label="本年营业收入"></td><td><input id="t4-p-rev" type="number" value="920" step="any" aria-label="上年营业收入"></td></tr>
+      <tr><td>营业成本</td><td><input id="t4-a-cogs" type="number" value="784" step="any" aria-label="本年营业成本"></td><td><input id="t4-p-cogs" type="number" value="644" step="any" aria-label="上年营业成本"></td></tr>
+      <tr><td>应收账款</td><td><input id="t4-a-ar" type="number" value="196" step="any" aria-label="本年应收账款"></td><td><input id="t4-p-ar" type="number" value="121" step="any" aria-label="上年应收账款"></td></tr>
+      <tr><td>流动资产</td><td><input id="t4-a-ca" type="number" value="478" step="any" aria-label="本年流动资产"></td><td><input id="t4-p-ca" type="number" value="343" step="any" aria-label="上年流动资产"></td></tr>
+      <tr><td>固定资产净值</td><td><input id="t4-a-ppe" type="number" value="330" step="any" aria-label="本年固定资产净值"></td><td><input id="t4-p-ppe" type="number" value="276" step="any" aria-label="上年固定资产净值"></td></tr>
+      <tr><td>总资产</td><td><input id="t4-a-ta" type="number" value="858" step="any" aria-label="本年总资产"></td><td><input id="t4-p-ta" type="number" value="629" step="any" aria-label="上年总资产"></td></tr>
+      <tr><td>折旧摊销</td><td><input id="t4-a-da" type="number" value="40" step="any" aria-label="本年折旧摊销"></td><td><input id="t4-p-da" type="number" value="34" step="any" aria-label="上年折旧摊销"></td></tr>
+      <tr><td>销售和管理费用</td><td><input id="t4-a-sga" type="number" value="187" step="any" aria-label="本年销售和管理费用"></td><td><input id="t4-p-sga" type="number" value="154" step="any" aria-label="上年销售和管理费用"></td></tr>
+      <tr><td>流动负债</td><td><input id="t4-a-cl" type="number" value="308" step="any" aria-label="本年流动负债"></td><td><input id="t4-p-cl" type="number" value="195" step="any" aria-label="上年流动负债"></td></tr>
+      <tr><td>长期借款</td><td><input id="t4-a-ltd" type="number" value="190" step="any" aria-label="本年长期借款"></td><td><input id="t4-p-ltd" type="number" value="120" step="any" aria-label="上年长期借款"></td></tr>
+      <tr><td>净利润</td><td><input id="t4-ni" type="number" value="91" step="any" aria-label="本年净利润"></td><td></td></tr>
+      <tr><td>经营现金流</td><td><input id="t4-cfo" type="number" value="-19" step="any" aria-label="本年经营现金流"></td><td></td></tr>
+    </table></div>
+    <div class="out" id="t4-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>5　财务困境 Z 分数</h2>
+    <p>阿特曼的公式，衡量一家公司离财务困境有多远。对应第 13 章。</p>
+    <label class="lab">选公式<select id="t5-m"><option value="2">未上市的制造业（Z′）</option><option value="3">非制造业及服务业（Z″）</option><option value="1">上市的制造业（原版 Z）</option></select></label>
+    <div class="flds">
+      <label>流动资产<input id="t5-ca" type="number" value="478" step="any"></label>
+      <label>流动负债<input id="t5-cl" type="number" value="308" step="any"></label>
+      <label>总资产<input id="t5-ta" type="number" value="858" step="any"></label>
+      <label>留存收益<input id="t5-re" type="number" value="240" step="any"></label>
+      <label>营业利润（EBIT）<input id="t5-ebit" type="number" value="140" step="any"></label>
+      <label>总负债<input id="t5-tl" type="number" value="498" step="any"></label>
+      <label>营业收入<input id="t5-rev" type="number" value="1104" step="any"></label>
+      <label>股东权益（账面）<input id="t5-eq" type="number" value="360" step="any"></label>
+      <label>股票市值（原版才用）<input id="t5-mv" type="number" value="1092" step="any"></label>
+    </div>
+    <div class="out" id="t5-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>6　保本点与经营杠杆</h2>
+    <p>要卖多少才不亏，销量变一点利润变多少。对应第 21 章。</p>
+    <div class="flds">
+      <label>每件售价<input id="t6-p" type="number" value="100" step="any"></label>
+      <label>每件变动成本<input id="t6-v" type="number" value="60" step="any"></label>
+      <label>每月固定成本<input id="t6-f" type="number" value="40000" step="any"></label>
+      <label>目前每月销量<input id="t6-q" type="number" value="1250" step="any"></label>
+      <label>想赚的目标利润<input id="t6-t" type="number" value="30000" step="any"></label>
+    </div>
+    <div class="out" id="t6-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>7　增长要多少钱</h2>
+    <p>生意长大要垫多少资金，利润够不够。对应第 22 章。</p>
+    <div class="flds">
+      <label>今年收入<input id="t7-rev" type="number" value="1104" step="any"></label>
+      <label>明年增长（%）<input id="t7-g" type="number" value="20" step="any"></label>
+      <label>营运资金（应收＋存货－应付）<input id="t7-wc" type="number" value="296" step="any"></label>
+      <label>固定资产<input id="t7-ppe" type="number" value="330" step="any"></label>
+      <label>净利率（%）<input id="t7-nm" type="number" value="8.2" step="any"></label>
+      <label>分红占利润（%）<input id="t7-po" type="number" value="50" step="any"></label>
+      <label>股东权益<input id="t7-eq" type="number" value="360" step="any"></label>
+    </div>
+    <div class="out" id="t7-out"></div>
+  </section>
+
+  <section class="tool">
+    <h2>8　现金流折现估值</h2>
+    <p>把未来的自由现金流折回今天，并看假设变动时差多少。对应第 24 章。</p>
+    <div class="flds">
+      <label>今年的自由现金流<input id="t8-f" type="number" value="100" step="any"></label>
+      <label>未来几年增长（%）<input id="t8-g" type="number" value="6" step="any"></label>
+      <label>折现率（%）<input id="t8-r" type="number" value="10" step="any"></label>
+      <label>之后永续增长（%）<input id="t8-gt" type="number" value="2.5" step="any"></label>
+      <label>预测几年<input id="t8-n" type="number" value="5" step="any"></label>
+      <label>净负债（有净现金填负数）<input id="t8-nd" type="number" value="-40" step="any"></label>
+      <label>股数<input id="t8-sh" type="number" value="150" step="any"></label>
+    </div>
+    <div class="out" id="t8-out"></div>
+  </section>
+
+</section>
+
+<section class="view" id="view-quiz" hidden>
+  <div class="kicker">检查自己</div>
+  <h1>全部自测题</h1>
+  <p class="lead">每章三道，选完立刻显示解析。题目只考正文讲过的内容。</p>
+  <p class="score"><span id="score"></span>　<button class="btn ghost" type="button" id="resetq" style="padding:3px 12px;font-size:.84rem">清空答题记录</button></p>
+  <div id="quizall"></div>
+</section>
+
+<section class="view" id="view-glossary" hidden>
+  <div class="kicker">查一查</div>
+  <h1>术语表</h1>
+  <p class="lead">中英对照，用一句大白话解释。</p>
+  <input id="gq" type="search" placeholder="输入中文或英文查找" aria-label="查找术语">
+  <div id="glist"></div>
+</section>
+
+</main>
+</div>
+
+<script src="../up.js" data-c="fin"></script>
+<script src="../mark.js" data-k="fin"></script>
+<script src="data.js"></script>
+<script src="finlib.js"></script>
+<script src="f1.js"></script>
+<script src="f2.js"></script>
+<script src="f3.js"></script>
+<script src="f4.js"></script>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

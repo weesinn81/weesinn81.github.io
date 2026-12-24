@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社会新鲜人通识课</title>
+<meta name="description" content="找工作、管钱、成家，刚出社会用得到的三十六章。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="社会新鲜人通识课">
+<meta property="og:description" content="找工作、管钱、成家，刚出社会用得到的三十六章。">
+<meta property="og:url" content="https://weesinn81.github.io/fresh/">
+<meta property="og:image" content="https://weesinn81.github.io/media/fresh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/fresh-icon.png">
+<link rel="apple-touch-icon" href="../media/fresh-icon.png">
+<meta name="apple-mobile-web-app-title" content="社会新鲜人">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="at-home">
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">社会新鲜人通识课</a>
+  <span class="sp"></span>
+  <a class="q" href="#search">搜索</a>
+  <button id="fsBtn" type="button" aria-controls="fsz" aria-expanded="false">字号</button>
+  <div id="fsz" class="hidden" role="group" aria-label="字号"><button type="button" data-fs="1">小</button><button type="button" data-fs="2">中</button><button type="button" data-fs="3">大</button><button type="button" data-fs="4">特大</button></div>
+  <i id="rp"></i>
+</header>
+
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">封面</a>
+  <div id="navch"></div>
+  <div class="grp">随手可用</div>
+  <a href="#search" data-v="search">全站搜索</a>
+  <a href="#tools" data-v="tools">计算器</a>
+  <a href="#wheel" data-v="wheel">生活平衡轮</a>
+  <a href="#phrases" data-v="phrases">话术：这句话怎么说</a>
+  <a href="#checklists" data-v="checklists">清单</a>
+  <a href="#quiz" data-v="quiz">情境自测</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+  <a href="#help" data-v="help">求助电话与资料来源</a>
+</nav>
+
+<main id="main">
+
+<!-- 封面 -->
+<section class="view" id="view-home">
+  <div class="cover">
+    <div class="cin">
+      <h1><span>社会新鲜人</span><span>通识课</span></h1>
+      <div class="ctext">
+        <p>走出校门之后，没有人再给你课本。</p>
+        <p>这一本陪你从第一份履历，走到一个圆满的人生。九部分，三十六章，每章都有道理、案例、范本和练习。</p>
+        <p class="acts"><a class="btn" id="resume" href="#direction">从第一章开始</a><a class="btn line" href="#contents">看目录</a></p>
+      </div>
+      <svg class="art" viewBox="0 0 640 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="昏暗的教室里，一扇门打开，门外是朝阳下的城市，一个背着背包的年轻人站在门口">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee6338"/><stop offset=".55" stop-color="#ffb061"/><stop offset="1" stop-color="#ffe7b5"/></linearGradient>
+          <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8"/><stop offset="1" stop-color="#d98a4d"/></linearGradient>
+          <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#17595a"/><stop offset="1" stop-color="#2c7a77"/></linearGradient>
+          <clipPath id="open"><path d="M250 60h200v372H250z"/></clipPath>
+        </defs>
+        <path d="M-2600 432h6000v128h-6000z" fill="#0a2c2d"/>
+        <g><path d="M494 128h170v132H494z" fill="#0a2c2d"/><path d="M494 128h170v132H494z" fill="none" stroke="#b9794a" stroke-width="7"/>
+          <text x="514" y="186" font-size="27" font-weight="700" fill="#dfeae5" transform="rotate(-3 514 186)" font-family="inherit">毕业快乐</text>
+          <path d="M516 208q22-9 44 0t44 0M516 226h62" stroke="#dfeae5" stroke-width="3" fill="none" stroke-linecap="round" opacity=".65"/></g>
+        <g clip-path="url(#open)">
+          <path d="M250 60h200v372H250z" fill="url(#sky)"/>
+          <circle cx="386" cy="246" r="42" fill="#fff4cf"/>
+          <path d="M250 432V288h22v-34h26v20h20v-46h24v62h18v-24h24v40h20v-56h24v36h22v146z" fill="#e8834f"/>
+          <path d="M250 432V330h30v-26h26v40h34v-22h22v30h28v-44h28v28h32v96z" fill="#a9473a"/>
+          <path d="M296 432l46-92h16l46 92z" fill="#ffe7b5"/>
+          <path d="M349 350v14M348 376v18M347 406v26" stroke="#e8834f" stroke-width="4"/>
+        </g>
+        <path d="M250 432h200l150 128H100z" fill="url(#spill)"/>
+        <path d="M243 436V53h214v383" fill="none" stroke="#072223" stroke-width="13"/>
+        <path d="M248 58v374l-98 46V22z" fill="url(#leaf)"/>
+        <path d="M232 92v128l-64 6V74zM232 252v142l-64 30V258z" fill="none" stroke="#0f4344" stroke-width="5"/>
+        <circle cx="163" cy="248" r="7" fill="#ffe2a8"/>
+        <path d="M330 462h42l46 98H284z" fill="#7a3a26" opacity=".55"/>
+        <g>
+          <path d="M334 382l-4 82h17l7-58 7 58h17l-6-82z" fill="#17325a"/>
+          <path d="M326 458h22v9h-26c0-4 1-7 4-9zM358 458h20c3 2 5 5 5 9h-25z" fill="#fff"/>
+          <path d="M324 318c2-14 14-20 29-20s27 6 29 20l5 72h-67z" fill="#fdf3e0"/>
+          <path d="M322 322c-10 16-13 34-10 54l9 12 7-6-6-12c0-16 3-28 9-40zM384 322c10 16 13 34 10 54l-9 12-7-6 6-12c0-16-3-28-9-40z" fill="#eadbbd"/>
+          <rect x="330" y="306" width="46" height="66" rx="13" fill="#12734a"/><rect x="336" y="338" width="34" height="28" rx="7" fill="#0b5637"/>
+          <path d="M346 284h14v18h-14z" fill="#dd9d70"/>
+          <path d="M332 268c-2-22 8-33 22-33s23 11 21 33c-1 14-9 24-21 24s-21-10-22-24z" fill="#2a1f1d"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap way">
+    <h2 class="big">一条走得通的路</h2>
+    <p class="sub">好好学习，好好工作，好好理财，好好成家，守住自己。年纪只是参考，每个人有自己的速度。</p>
+    <ol class="road">
+      <li><a href="#resume" data-p="1" style="--n:0"><small>二十二岁</small><b>踏出第一步</b><span>写好履历，进到一家学得到东西的公司。</span><i></i></a></li>
+      <li><a href="#budget" data-p="4" style="--n:1"><small>二十五岁</small><b>站稳</b><span>有一门本领，有应急金，不欠高利债。</span><i></i></a></li>
+      <li><a href="#marry" data-p="7" style="--n:2"><small>三十岁前后</small><b>成家</b><span>找到对的人，两个人一起过日子。</span><i></i></a></li>
+      <li><a href="#grow" data-p="3" style="--n:3"><small>三十五岁</small><b>一边进修，一边带孩子</b><span>学历、本领和家人，一起长大。</span><i></i></a></li>
+      <li><a href="#climb" data-p="2" style="--n:4"><small>四十五岁</small><b>走到高处</b><span>带着团队做大事，名声和收入都来得堂堂正正。</span><i></i></a></li>
+      <li><a href="#full" data-p="9" style="--n:5"><small>六十岁以后</small><b>圆满</b><span>身体好，家人在旁，回头拉年轻人一把。</span><i></i></a></li>
+    </ol>
+  </div>
+
+  <div class="wrap" id="contents">
+    <h2 class="big">目录</h2>
+    <p class="sub">按顺序读，或者哪一章急就先读哪一章。<span id="progtxt"></span></p>
+    <div id="parts"></div>
+  </div>
+
+  <div class="now"><div class="wrap">
+    <h2 class="big">你现在卡在哪里？</h2>
+    <p class="sub">点一句最像你的话，直接翻到那一章。</p>
+    <div id="stuck"></div>
+  </div></div>
+
+  <div class="wrap low">
+    <h2 class="big">每一章，分四层读</h2>
+    <ol class="layers">
+      <li><b>先会做</b>十分钟看完就能用的做法。赶时间，读到这里就够。</li>
+      <li><b>再弄懂</b>背后的道理、完整的案例和对话、可以复制的范本。</li>
+      <li><b>常见问题</b>别人真的会问的七八个问题，一题一题回答。</li>
+      <li><b>练四周</b>每周一件小功课，最后用三句话检查自己会了没有。</li>
+    </ol>
+    <h2 class="big">边读边用</h2>
+    <div class="kit" id="kit"></div>
+    <p class="fine">薪水扣款、假期、税务等规定以马来西亚和新加坡为例，核对日期是 2026 年 12 月，规定会改，办事前请看官方网站。案例和范本里的人物、公司、电话都是虚构的。本站提供一般知识，不是个别的法律、财务或医疗意见。</p>
+  </div>
+</section>
+
+<!-- 章节 -->
+<section class="view hidden" id="view-chapter">
+  <div class="opener"><div class="oin">
+    <div><p class="where" id="chk"></p><h1 id="cht"></h1><p id="chl"></p><p class="meta" id="chm"></p></div>
+    <svg id="cha" viewBox="0 0 240 160" aria-hidden="true"></svg>
+  </div></div>
+  <button id="secbtn" type="button" aria-controls="toc" aria-expanded="false"><span>本章目录</span><b id="secnow"></b></button>
+  <div class="cbody">
+    <aside id="toc" aria-label="本章目录"></aside>
+    <div class="col">
+      <article class="prose" id="chb"></article>
+      <div class="chfoot"><button class="btn" id="done" type="button">标记为已学</button><a class="btn line" id="toquiz" href="#quiz">做这一章的五道题</a></div>
+      <div class="pn"><a id="prev" href="#home"></a><a id="next" href="#home"></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 搜索 -->
+<section class="view page hidden" id="view-search">
+  <h1>全站搜索</h1>
+  <p class="lead">输入两个字以上，例如：试用期、加薪、劝酒、产假。</p>
+  <input id="ssearch" type="search" placeholder="想找什么？" aria-label="搜索全站">
+  <p class="fine" id="scount"></p>
+  <div id="slist"></div>
+</section>
+
+<!-- 计算器 -->
+<section class="view page wide hidden" id="view-tools">
+  <h1>计算器</h1>
+  <p class="lead">框里预填了例子，直接改成你的数字。所有数字只在你的浏览器里计算，不会传出去。</p>
+  <div class="tools">
+    <div class="tool">
+      <h2>到手薪水</h2>
+      <p>合约写的是税前薪水，进户口的会少一截。</p>
+      <label for="pw">在哪里工作</label>
+      <select id="pw"><option value="my" selected>马来西亚（公民或永久居民）</option><option value="sg">新加坡（公民或永久居民满三年）</option><option value="sgf">新加坡（外籍准证，没有 CPF）</option></select>
+      <div class="row2">
+        <div><label for="pg">税前月薪</label><input id="pg" inputmode="decimal" value="3500"></div>
+        <div><label for="py">课税年</label><select id="py"><option value="26" selected>2026</option><option value="27">2027</option></select></div>
+      </div>
+      <div class="out" id="po"></div>
+    </div>
+    <div class="tool">
+      <h2>两份工作的真实时薪</h2>
+      <p>把通勤时间和上班开销算进去，再比哪份划算。</p>
+      <div class="cmp">
+        <span></span><b>工作甲</b><b>工作乙</b>
+        <label for="ha">到手月薪</label><input id="ha" inputmode="decimal" value="3000"><input id="hb" inputmode="decimal" value="3400" aria-label="工作乙 到手月薪">
+        <label for="hc">每天工时</label><input id="hc" inputmode="decimal" value="8.5"><input id="hd" inputmode="decimal" value="10.5" aria-label="工作乙 每天工时">
+        <label for="he">来回通勤（分钟）</label><input id="he" inputmode="decimal" value="50"><input id="hf" inputmode="decimal" value="130" aria-label="工作乙 来回通勤分钟">
+        <label for="hg">每月交通伙食</label><input id="hg" inputmode="decimal" value="450"><input id="hh" inputmode="decimal" value="750" aria-label="工作乙 每月交通伙食">
+      </div>
+      <div class="out" id="ho"></div>
+    </div>
+    <div class="tool">
+      <h2>预算分配</h2>
+      <p>先决定存多少，剩下的才是花的。拖动比例看金额。</p>
+      <label for="ba">每月到手</label><input id="ba" inputmode="decimal" value="3000">
+      <label for="bn">必要开销 <output id="bnv"></output></label><input id="bn" type="range" min="20" max="90" step="5" value="50">
+      <label for="bw">想要的 <output id="bwv"></output></label><input id="bw" type="range" min="0" max="60" step="5" value="30">
+      <div class="out" id="bo"></div>
+    </div>
+    <div class="tool">
+      <h2>应急金</h2>
+      <p>够几个月生活费的现金，失业、生病、车坏时用。</p>
+      <div class="row2">
+        <div><label for="ea">每月必要开销</label><input id="ea" inputmode="decimal" value="1800"></div>
+        <div><label for="eb">想存够几个月</label><input id="eb" inputmode="decimal" value="4"></div>
+        <div><label for="ec">已经存了</label><input id="ec" inputmode="decimal" value="1000"></div>
+        <div><label for="ed">每月存入</label><input id="ed" inputmode="decimal" value="500"></div>
+      </div>
+      <div class="out" id="eo"></div>
+    </div>
+    <div class="tool">
+      <h2>卡债：只还最低会怎样</h2>
+      <p>假设不再刷新的消费，看两种还法差多少。</p>
+      <div class="row2">
+        <div><label for="ca">欠款</label><input id="ca" inputmode="decimal" value="5000"></div>
+        <div><label for="cb">年利率 %</label><input id="cb" inputmode="decimal" value="18"></div>
+        <div><label for="cc">最低还款 %</label><input id="cc" inputmode="decimal" value="5"></div>
+        <div><label for="cd">改成每月固定还</label><input id="cd" inputmode="decimal" value="500"></div>
+      </div>
+      <div class="out" id="co"></div>
+    </div>
+    <div class="tool">
+      <h2>复利：早十年和晚十年</h2>
+      <p>回报率是假设，真实投资每年有涨有跌，也可能亏。</p>
+      <div class="row2">
+        <div><label for="ia">每月投入</label><input id="ia" inputmode="decimal" value="500"></div>
+        <div><label for="ib">假设年回报 %</label><input id="ib" inputmode="decimal" value="6"></div>
+        <div><label for="ic">投多少年</label><input id="ic" inputmode="decimal" value="40"></div>
+        <div><label for="id">假设通胀 %</label><input id="id" inputmode="decimal" value="2.5"></div>
+      </div>
+      <div class="out" id="io"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 平衡轮 -->
+<section class="view page wide hidden" id="view-wheel">
+  <h1>生活平衡轮</h1>
+  <p class="lead">给八个方面各打一个分，10 分是“现在这样我很满意”。轮子不需要圆，它的用处是让你看见最近忽略了什么。</p>
+  <div class="wheel">
+    <svg id="wsvg" viewBox="0 0 420 400" role="img" aria-label="八个方面的分数雷达图"></svg>
+    <div id="wrows"></div>
+  </div>
+  <div id="wtip"></div>
+  <p class="acts"><button class="btn" id="wsave" type="button">记下这次的分数</button><button class="btn line" id="wclear" type="button">清除记录</button></p>
+  <p class="fine" id="wlog"></p>
+</section>
+
+<!-- 话术 -->
+<section class="view page hidden" id="view-phrases">
+  <h1>话术：这句话怎么说</h1>
+  <p class="lead">知道该做什么，却开不了口？六十种情况，先照着说，熟了再改成自己的话。</p>
+  <div class="chips" id="pcats"></div>
+  <div id="plist"></div>
+</section>
+
+<!-- 清单 -->
+<section class="view page hidden" id="view-checklists">
+  <h1>清单</h1>
+  <p class="lead">十九张清单，做一项勾一项，记录留在这台设备的浏览器里。</p>
+  <div id="clists"></div>
+</section>
+
+<!-- 自测 -->
+<section class="view page hidden" id="view-quiz">
+  <h1>情境自测</h1>
+  <p class="lead">每章五道，共一百八十题，多数是真实会碰到的情况。选了就看到解析。</p>
+  <div class="qbar">
+    <label for="qsel">范围</label>
+    <select id="qsel"></select>
+    <span id="score"></span>
+    <button class="btn line" id="qreset" type="button">重做这一组</button>
+  </div>
+  <div id="qlist"></div>
+</section>
+
+<!-- 术语 -->
+<section class="view page hidden" id="view-glossary">
+  <h1>术语表</h1>
+  <p class="lead">合约、薪水单、银行和公司里常见的词。输入中文或英文筛选。</p>
+  <input id="gsearch" type="search" placeholder="例如：试用期、EPF" aria-label="筛选术语">
+  <dl id="glist"></dl>
+</section>
+
+<!-- 求助 -->
+<section class="view page hidden" id="view-help">
+  <h1>求助电话与资料来源</h1>
+  <p class="lead">有些事不该一个人扛。号码核对于 2026 年 12 月。</p>
+  <article class="prose" id="helpb"></article>
+</section>
+
+</main>
+<footer class="foot"><div class="wrap"><b>社会新鲜人通识课</b><a href="#contents-top" id="footc">目录</a><a href="#checklists">清单</a><a href="#glossary">术语表</a><a href="#help">求助电话与资料来源</a></div></footer>
+
+<script src="../up.js" data-c="fresh"></script>
+<script src="../mark.js" data-k="fresh"></script>
+<script src="content1.js"></script>
+<script src="content2.js"></script>
+<script src="content3.js"></script>
+<script src="content4.js"></script>
+<script src="content5.js"></script>
+<script src="content6.js"></script>
+<script src="deep1.js"></script>
+<script src="deep2.js"></script>
+<script src="deep3.js"></script>
+<script src="deep4.js"></script>
+<script src="deep5.js"></script>
+<script src="deep6.js"></script>
+<script src="more.js"></script>
+<script src="drill.js"></script>
+<script src="part7.js"></script>
+<script src="part8.js"></script>
+<script src="part9.js"></script>
+<script src="extras.js"></script>
+<script src="extras2.js"></script>
+<script src="extras3.js"></script>
+<script src="quiz.js"></script>
+<script src="quiz2.js"></script>
+<script src="quiz3.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

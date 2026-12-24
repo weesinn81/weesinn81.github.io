@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成人日语自学站</title>
+<meta name="description" content="每天二十分钟，从五十音到出差、点餐。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="日语">
+<meta property="og:description" content="每天二十分钟，从五十音到出差、点餐。">
+<meta property="og:url" content="https://weesinn81.github.io/jp/">
+<meta property="og:image" content="https://weesinn81.github.io/media/jp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/jp-icon.png">
+<link rel="apple-touch-icon" href="../media/jp-icon.png">
+<meta name="apple-mobile-web-app-title" content="日语">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 布局思路：单栏长页，顶部粘性章节导航；蓝染色为主，朱色只用于提醒与错误 */
+:root{--bg:#f3f5f8;--card:#ffffff;--ink:#17212f;--mute:#5d6b7e;--line:#d8dee7;--ai:#234a7d;--ai-soft:#e4ecf6;--shu:#c8402a;--ok:#1f7a55;
+--f-d:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Songti SC",serif;--f-b:"Noto Sans SC","PingFang SC","Hiragino Sans","Microsoft YaHei",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10161f;--card:#19212d;--ink:#e8edf4;--mute:#9aa7b8;--line:#2c3746;--ai:#8fb4e6;--ai-soft:#1f2d42;--shu:#f0806b;--ok:#5fc79b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10161f;--card:#19212d;--ink:#e8edf4;--mute:#9aa7b8;--line:#2c3746;--ai:#8fb4e6;--ai-soft:#1f2d42;--shu:#f0806b;--ok:#5fc79b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--f-b)}
+main{max-width:860px;margin:0 auto;padding:0 16px 64px;display:flex;flex-direction:column;gap:40px}
+section{scroll-margin-top:64px}
+h1,h2,h3{text-wrap:balance;margin:0}h2{font:800 26px/1.3 var(--f-d);margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 16px;max-width:38em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ai);border-color:var(--ai);color:var(--bg);font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.jp{font-family:var(--f-d)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ai-soft);border-bottom:1px solid var(--line);padding:28px 16px 24px}
+.top div{max-width:828px;margin:0 auto}
+.top h1{font:800 34px/1.25 var(--f-d)}
+.top h1 span{color:var(--ai)}
+.top p{margin:10px 0 0;color:var(--mute);max-width:34em}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;overflow-x:auto}
+nav a{color:var(--ink);text-decoration:none}
+</style>
+<header class="top"><div>
+<h1><span class="jp">はじめまして。</span><br>成人日语自学站</h1>
+<p>给工作之余学日语的人：每天 20 分钟，从五十音到能应付出差、点餐和基本商务往来。目标是 12 周达到 JLPT N5 水平。</p>
+</div></header>
+<nav aria-label="章节"><div>
+<a class="chip" href="#kana">五十音</a><a class="chip" href="#vocab">场景词汇</a><a class="chip" href="#kanji">汉字陷阱</a><a class="chip" href="#grammar">语法</a><a class="chip" href="#quiz">测验</a><a class="chip" href="#plan">12 周计划</a>
+</div></nav>
+
+<main>
+
+<style>
+#kanaGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 0 6px;text-align:center;min-width:0}
+.k b{display:block;font:600 26px/1.2 var(--f-d)}
+.k small{color:var(--mute);font-size:12px}
+.k:hover{border-color:var(--ai)}.k.off{visibility:hidden}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+<section id="kana">
+<h2>五十音</h2>
+<p class="lead">日语的拼音字母。平假名用于日常书写，片假名用于外来语。点任意一格听发音，先认平假名，再认片假名。</p>
+<div class="chips" role="group" aria-label="假名类型">
+<button class="chip" id="kHira" aria-pressed="true">平假名 <span class="jp">ひらがな</span></button>
+<button class="chip" id="kKata" aria-pressed="false">片假名 <span class="jp">カタカナ</span></button>
+</div>
+<div id="kanaGrid" aria-live="off"></div>
+<p class="note" id="ttsNote">发音使用你设备自带的日语语音。没有声音时，请检查系统是否装有日语语音。</p>
+</section>
+
+<style>
+#vocabList{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.v{text-align:left;display:flex;flex-direction:column;gap:2px;width:100%}
+.v .w{font:600 21px/1.4 var(--f-d)}
+.v .r{font-size:13px;color:var(--mute)}
+.v .z{font-weight:500;color:var(--ai)}
+</style>
+<section id="vocab">
+<h2>场景词汇</h2>
+<p class="lead">成年人最先用得上的四类场景，每类 8 条。点卡片听发音。</p>
+<div class="chips" id="vocabTabs" role="group" aria-label="场景"></div>
+<div id="vocabList"></div>
+</section>
+
+<style>
+#kanjiTable{width:100%;border-collapse:collapse}
+#kanjiTable th,#kanjiTable td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+#kanjiTable th{font-size:13px;color:var(--mute);font-weight:500}
+#kanjiTable td:first-child{font:600 20px/1.4 var(--f-d);white-space:nowrap}
+#kanjiTable .x{color:var(--shu)}
+.scroll{overflow-x:auto}
+</style>
+<section id="kanji">
+<h2>汉字陷阱</h2>
+<p class="lead">会中文是优势，大部分日语汉字词一看就懂。但下面这些同形异义词，按中文理解会出错。</p>
+<div class="card scroll"><table id="kanjiTable">
+<thead><tr><th>日语</th><th>读音</th><th>真正的意思</th><th>容易误解成</th></tr></thead>
+<tbody>
+<tr><td>手紙</td><td>てがみ</td><td>信件</td><td class="x">卫生纸</td></tr>
+<tr><td>勉強</td><td>べんきょう</td><td>学习</td><td class="x">勉强</td></tr>
+<tr><td>大丈夫</td><td>だいじょうぶ</td><td>没问题</td><td class="x">男子汉</td></tr>
+<tr><td>娘</td><td>むすめ</td><td>女儿</td><td class="x">母亲</td></tr>
+<tr><td>新聞</td><td>しんぶん</td><td>报纸</td><td class="x">新闻（新闻是 ニュース）</td></tr>
+<tr><td>床</td><td>ゆか</td><td>地板</td><td class="x">床（床是 ベッド）</td></tr>
+<tr><td>汽車</td><td>きしゃ</td><td>蒸汽火车</td><td class="x">汽车（汽车是 車）</td></tr>
+<tr><td>怪我</td><td>けが</td><td>受伤</td><td class="x">怪我</td></tr>
+<tr><td>愛人</td><td>あいじん</td><td>情人</td><td class="x">爱人、配偶</td></tr>
+<tr><td>丈夫</td><td>じょうぶ</td><td>结实、耐用</td><td class="x">丈夫</td></tr>
+<tr><td>邪魔</td><td>じゃま</td><td>打扰、碍事</td><td class="x">邪魔</td></tr>
+<tr><td>留守</td><td>るす</td><td>不在家</td><td class="x">留在家里</td></tr>
+</tbody></table></div>
+</section>
+
+<style>
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.g h3{font-size:17px;margin-bottom:6px}
+.g p{margin:0 0 8px}.g p:last-child{margin:0}
+.ex{background:var(--ai-soft);border-radius:6px;padding:8px 10px;font-family:var(--f-d);font-size:17px}
+.ex small{display:block;font:400 13px/1.5 var(--f-b);color:var(--mute)}
+.pt{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+.pt dt{font:600 18px/1.5 var(--f-d);color:var(--ai)}.pt dd{margin:0}
+</style>
+<section id="grammar">
+<h2>基础语法</h2>
+<p class="lead">入门阶段先掌握这六件事，就能造出大部分 N5 句子。</p>
+<div class="g">
+<div class="card"><h3>1. 语序：动词放最后</h3><p>中文是主谓宾，日语是主宾谓。</p><div class="ex">私は寿司を食べます。<small>我 + 寿司 + 吃。→ 我吃寿司。</small></div></div>
+<div class="card"><h3>2. です：是</h3><p>名词句的礼貌结尾。否定用 ではありません。</p><div class="ex">会社員です。<small>我是公司职员。</small></div></div>
+<div class="card"><h3>3. ます形的四种变化</h3><p>行きます 去／行きません 不去／行きました 去了／行きませんでした 没去。</p><div class="ex">昨日、東京に行きました。<small>昨天去了东京。</small></div></div>
+<div class="card"><h3>4. 助词</h3><dl class="pt"><dt>は</dt><dd>提示主题</dd><dt>が</dt><dd>标出主语</dd><dt>を</dt><dd>标出宾语</dd><dt>に</dt><dd>时间点、目的地</dd><dt>で</dt><dd>动作的地点、手段</dd><dt>の</dt><dd>的</dd><dt>も</dt><dd>也</dd><dt>か</dt><dd>句尾表疑问</dd></dl></div>
+<div class="card"><h3>5. 动词三类</h3><p>五段动词（書く）、一段动词（食べる）、不规则动词（する、来る）。分清类别，后面的变形才不会乱。</p><div class="ex">書く → 書きます<small>食べる → 食べます／する → します</small></div></div>
+<div class="card"><h3>6. て形：请、正在、然后</h3><p>食べて、書いて、飲んで、して。接 ください 就是请求。</p><div class="ex">少々お待ちください。<small>请稍等。（服务场合最常听到）</small></div></div>
+</div>
+</section>
+
+<style>
+#quizBox{display:flex;flex-direction:column;gap:14px}
+#qPrompt{font:800 44px/1.3 var(--f-d);text-align:center;padding:10px 0;overflow-wrap:anywhere}
+#qPrompt.long{font-size:26px}
+#qOpts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#qOpts button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:12px 8px;min-width:0;overflow-wrap:anywhere}
+#qOpts button.ok{border-color:var(--ok);color:var(--ok);font-weight:700}
+#qOpts button.no{border-color:var(--shu);color:var(--shu)}
+#qMeta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+#qNext{align-self:center;background:var(--ai);color:var(--bg);border:0;border-radius:8px;padding:10px 28px;font-weight:700}
+@media (max-width:420px){#qOpts{grid-template-columns:1fr}}
+</style>
+<section id="quiz">
+<h2>测验</h2>
+<p class="lead">每轮 10 题。看假名选读音，或看日语选中文意思。</p>
+<div class="chips" role="group" aria-label="测验类型">
+<button class="chip" id="qmKana" aria-pressed="true">假名读音</button>
+<button class="chip" id="qmVocab" aria-pressed="false">词汇意思</button>
+</div>
+<div class="card" id="quizBox">
+<div id="qMeta"><span id="qCount">第 1 / 10 题</span><span id="qScore">得分 0</span></div>
+<div id="qPrompt" class="jp">あ</div>
+<div id="qOpts"></div>
+<button id="qNext" hidden>下一题</button>
+</div>
+</section>
+
+<style>
+#planList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+#planList li{border-bottom:1px solid var(--line)}#planList li:last-child{border:0}
+#planList label{display:grid;grid-template-columns:auto 4.5em 1fr;gap:10px;align-items:start;padding:10px 4px;cursor:pointer}
+#planList input{width:18px;height:18px;margin-top:5px;accent-color:var(--ai)}
+#planList .wk{color:var(--ai);font-weight:700;font-variant-numeric:tabular-nums}
+#planList input:checked~span{color:var(--mute);text-decoration:line-through}
+#bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 14px}
+#bar i{display:block;height:100%;width:0;background:var(--ai);transition:width .3s}
+</style>
+<section id="plan">
+<h2>12 周计划</h2>
+<p class="lead">工作日每天 20 分钟，周末复习 40 分钟。学完一周就打勾。JLPT 每年 7 月和 12 月各考一次，可以倒推报名时间。</p>
+<div class="card">
+<div id="planTxt" class="note" style="margin:0">已完成 0 / 12 周</div>
+<div id="bar"><i></i></div>
+<ul id="planList"></ul>
+</div>
+<p class="note">打卡记录只保存在这台设备的浏览器里。</p>
+</section>
+
+</main>
+
+<script src="../up.js" data-c="jp"></script>
+<script src="../mark.js" data-k="jp" data-mode="page"></script>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function speak(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/〜/g,''));u.lang='ja-JP';u.rate=.85;s.speak(u)}catch(e){}}
+if(!('speechSynthesis' in window))$('ttsNote').textContent='当前浏览器不支持语音朗读，可对照罗马音自己读。';
+
+/* 五十音 */
+const ROWS=[['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so'],['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to'],['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no'],['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho'],['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo'],['や','ya'],0,['ゆ','yu'],0,['よ','yo'],['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],['わ','wa'],0,0,0,['を','wo'],['ん','n']];
+const KANA=ROWS.filter(Boolean);
+const kata=c=>String.fromCharCode(c.charCodeAt(0)+96);
+let kanaMode='h';
+function drawKana(){const g=$('kanaGrid');g.textContent='';ROWS.forEach(r=>{const b=document.createElement('button');b.className='k'+(r?'':' off');if(r){const ch=kanaMode==='h'?r[0]:kata(r[0]);b.innerHTML='<b></b><small></small>';b.firstChild.textContent=ch;b.lastChild.textContent=r[1];b.setAttribute('aria-label',ch+'，读作 '+r[1]);b.onclick=()=>speak(r[0])}else{b.tabIndex=-1;b.setAttribute('aria-hidden','true')}g.appendChild(b)});
+$('kHira').setAttribute('aria-pressed',kanaMode==='h');$('kKata').setAttribute('aria-pressed',kanaMode==='k')}
+$('kHira').onclick=()=>{kanaMode='h';drawKana()};$('kKata').onclick=()=>{kanaMode='k';drawKana()};drawKana();
+
+/* 词汇：日语，假名，罗马音，中文 */
+const VOCAB={'职场':[['お疲れ様です','おつかれさまです','otsukaresama desu','辛苦了'],['よろしくお願いします','よろしくおねがいします','yoroshiku onegai shimasu','请多关照'],['会議','かいぎ','kaigi','会议'],['名刺','めいし','meishi','名片'],['見積書','みつもりしょ','mitsumorisho','报价单'],['納期','のうき','nōki','交货期'],['打ち合わせ','うちあわせ','uchiawase','碰头会、洽谈'],['承知しました','しょうちしました','shōchi shimashita','明白了（敬语）']],
+'出行':[['駅','えき','eki','车站'],['切符','きっぷ','kippu','车票'],['空港','くうこう','kūkō','机场'],['乗り換え','のりかえ','norikae','换乘'],['予約','よやく','yoyaku','预约'],['両替','りょうがえ','ryōgae','兑换外币'],['〜はどこですか','〜はどこですか','… wa doko desu ka','…在哪里？'],['いくらですか','いくらですか','ikura desu ka','多少钱？']],
+'餐饮':[['すみません','すみません','sumimasen','不好意思（叫店员）'],['メニュー','メニュー','menyū','菜单'],['お水','おみず','omizu','水'],['おすすめ','おすすめ','osusume','推荐菜'],['注文','ちゅうもん','chūmon','点餐'],['お会計','おかいけい','okaikei','结账'],['いただきます','いただきます','itadakimasu','我开动了'],['ごちそうさまでした','ごちそうさまでした','gochisōsama deshita','多谢款待']],
+'日常':[['おはようございます','おはようございます','ohayō gozaimasu','早上好'],['こんにちは','こんにちは','konnichiwa','你好'],['ありがとうございます','ありがとうございます','arigatō gozaimasu','谢谢'],['ごめんなさい','ごめんなさい','gomen nasai','对不起'],['大丈夫です','だいじょうぶです','daijōbu desu','没问题'],['分かりません','わかりません','wakarimasen','我不明白'],['もう一度お願いします','もういちどおねがいします','mō ichido onegai shimasu','请再说一遍'],['またね','またね','mata ne','回头见']]};
+let scene=store.get('jp-scene','职场');if(!VOCAB[scene])scene='职场';
+function drawVocab(){const t=$('vocabTabs');t.textContent='';Object.keys(VOCAB).forEach(s=>{const b=document.createElement('button');b.className='chip';b.textContent=s;b.setAttribute('aria-pressed',s===scene);b.onclick=()=>{scene=s;store.set('jp-scene',s);drawVocab()};t.appendChild(b)});
+const l=$('vocabList');l.textContent='';VOCAB[scene].forEach(v=>{const b=document.createElement('button');b.className='card v';[['w',v[0]],['r',(v[1]!==v[0]?v[1]+'　':'')+v[2]],['z',v[3]]].forEach(([c,x])=>{const s=document.createElement('span');s.className=c;s.textContent=x;b.appendChild(s)});b.onclick=()=>speak(v[1]);l.appendChild(b)})}
+drawVocab();
+addEventListener('claude:export',e=>{const rows=[];for(const s in VOCAB)VOCAB[s].forEach(v=>rows.push({场景:s,日语:v[0],假名:v[1],罗马音:v[2],中文:v[3]}));e.detail.setRows('#vocabList',rows)});
+
+/* 测验 */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ALLV=Object.values(VOCAB).flat();
+let Q={mode:'kana',items:[],i:0,score:0,done:false};
+function newQuiz(mode){const pool=mode==='kana'?KANA.flatMap(k=>[[k[0],k[1]],[kata(k[0]),k[1]]]):ALLV.map(v=>[v[0],v[3]]);
+Q={mode,i:0,score:0,done:false,items:shuffle(pool).slice(0,10).map(p=>{const wrong=shuffle([...new Set(pool.map(x=>x[1]))].filter(a=>a!==p[1])).slice(0,3);return{q:p[0],a:p[1],opts:shuffle([p[1],...wrong])}})};
+$('qmKana').setAttribute('aria-pressed',mode==='kana');$('qmVocab').setAttribute('aria-pressed',mode==='vocab');drawQ()}
+function drawQ(){const p=$('qPrompt'),o=$('qOpts'),n=$('qNext');o.textContent='';$('qScore').textContent='得分 '+Q.score;
+if(Q.done){const key='jp-best-'+Q.mode,best=Math.max(store.get(key,0),Q.score);store.set(key,best);$('qCount').textContent='本轮结束';p.className='long';p.textContent='答对 '+Q.score+' / 10，最高纪录 '+best;n.hidden=false;n.textContent='再来一轮';return}
+const it=Q.items[Q.i];$('qCount').textContent='第 '+(Q.i+1)+' / 10 题';p.className='jp'+(it.q.length>4?' long':'');p.textContent=it.q;n.hidden=true;n.textContent=Q.i===9?'看结果':'下一题';
+it.opts.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{[...o.children].forEach(c=>{c.disabled=true;if(c.textContent===it.a)c.classList.add('ok')});if(t===it.a)Q.score++;else b.classList.add('no');$('qScore').textContent='得分 '+Q.score;n.hidden=false;n.focus()};o.appendChild(b)})}
+$('qNext').onclick=()=>{if(Q.done){newQuiz(Q.mode);return}Q.i++;if(Q.i>9)Q.done=true;drawQ()};
+$('qmKana').onclick=()=>newQuiz('kana');$('qmVocab').onclick=()=>newQuiz('vocab');newQuiz('kana');
+
+/* 计划 */
+const PLAN=['平假名清音 46 个，会读会写','片假名，加上浊音、拗音、长音','问候与自我介绍，です 句型','数字、时间、日期、价格','助词 は・が・を・に・で','ます形的四种变化，常用动词 30 个','い形容词与 な形容词','て形，以及 〜てください','存在句 あります／います，方位词','场景会话：餐厅、交通、购物','N5 汉字约 100 个，每天听力 10 分钟','做一套 N5 模拟题，整理错题'];
+let done=store.get('jp-plan',[]);if(!Array.isArray(done))done=[];
+function planStat(){const n=PLAN.filter((_,i)=>done.includes(i)).length;$('planTxt').textContent='已完成 '+n+' / 12 周';$('bar').firstChild.style.width=(n/12*100)+'%'}
+PLAN.forEach((t,i)=>{const li=document.createElement('li'),lb=document.createElement('label'),c=document.createElement('input'),w=document.createElement('span'),s=document.createElement('span');c.type='checkbox';c.id='wk'+(i+1);c.checked=done.includes(i);c.onchange=()=>{done=c.checked?[...new Set([...done,i])]:done.filter(x=>x!==i);store.set('jp-plan',done);planStat()};w.className='wk';w.textContent='第 '+(i+1)+' 周';s.textContent=t;lb.append(c,w,s);li.appendChild(lb);$('planList').appendChild(li)});planStat();
+
+/* 章节导航 */
+document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{const t=$(a.getAttribute('href').slice(1));if(t){e.preventDefault();t.scrollIntoView();try{history.replaceState(null,'',a.getAttribute('href'))}catch(_){}}});
+</script>
+</body>
+</html>

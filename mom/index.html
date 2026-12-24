@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>妈妈育儿通识课</title>
+<meta name="description" content="从想要一个孩子，到他三岁自己跑出去玩。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="妈妈育儿通识课">
+<meta property="og:description" content="从想要一个孩子，到他三岁自己跑出去玩。">
+<meta property="og:url" content="https://weesinn81.github.io/mom/">
+<meta property="og:image" content="https://weesinn81.github.io/media/mom.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/mom-icon.png">
+<link rel="apple-touch-icon" href="../media/mom-icon.png">
+<meta name="apple-mobile-web-app-title" content="妈妈育儿">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">妈妈<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="q" href="#map">成长地图</a>
+  <a class="q sos" href="#sos">急症</a>
+</header>
+
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp" style="--pt:var(--tint)">随手用</div>
+  <a href="#map" data-v="map">成长地图</a>
+  <a href="#tools" data-v="tools">妈妈工具</a>
+  <a href="#sos" data-v="sos">急症信号与电话</a>
+  <a href="#quiz" data-v="quiz">自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+  <a href="#sources" data-v="sources">资料来源</a>
+  <a data-nest="services" target="_blank" rel="noopener">暖巢服务预订</a>
+</nav>
+
+<main id="main">
+
+<section class="view" id="view-home">
+  <div id="hero" class="pt1"></div>
+  <h1>妈妈育儿通识课</h1>
+  <p class="lead">从想要一个孩子，到他三岁自己跑出去玩。这门课站在妈妈这一边讲：你的身体正在发生什么，宝宝正在经历什么，为什么会这样，以及哪些时候必须去医院。</p>
+  <p id="resume" class="hidden" style="margin:0 0 14px"><a class="btn" href="#home">继续阅读</a></p>
+  <p class="small" style="margin:0"><span id="progtxt"></span></p>
+  <div id="bar"><i></i></div>
+
+  <div class="enter">
+    <a href="#map"><b>成长地图</b><span>怀孕每一周、宝宝每个阶段在发生什么</span></a>
+    <a href="#tools"><b>妈妈工具</b><span>预产期、宫缩计时、疫苗日期、待产包</span></a>
+    <a href="#sos"><b>急症信号</b><span>什么情况不要等，马上去医院</span></a>
+    <a href="#quiz"><b>自测题</b><span>每章三题，看看记住了多少</span></a>
+  </div>
+
+  <div class="prose"><h2>六个部分，二十四章</h2>
+  <p>可以从第一章顺着读，也可以直接跳到你现在的阶段。</p></div>
+  <div class="route" id="route"></div>
+  <div id="homen"></div>
+
+  <div class="prose">
+  <h2>每一章怎么读</h2>
+  <ul>
+    <li><b>先看“一句话”和“记住三件事”。</b>抱着孩子只有两分钟的时候，看这两块就够。</li>
+    <li><b>“说给妈妈听”</b>讲的是你的感受，不讲道理。</li>
+    <li><b>“家人可以做”</b>可以直接截图发给爸爸和长辈。</li>
+    <li><b>“老话怎么看”</b>把长辈的说法一条一条拿出来，说清楚哪些有道理，哪些有风险。</li>
+    <li><b>“想再深一点”</b>放的是原理和研究，有精力再展开。</li>
+  </ul>
+  <p class="small">本课用于学习，不能代替医生。它没有办法认识你和你的宝宝，凡是和你的医生说法不同的地方，听医生的。疫苗、假期等本地资料按马来西亚和新加坡整理，核对时间为 2026 年 12 月。</p>
+  </div>
+</section>
+
+<section class="view hidden" id="view-chapter">
+  <div id="chs"></div>
+  <div class="kicker" id="chk"></div>
+  <h1 id="cht"></h1>
+  <p class="lead" id="chl"></p>
+  <button type="button" id="anim" aria-pressed="false">暂停动画</button>
+  <article class="prose" id="chb"></article>
+  <div id="chn"></div>
+  <div class="chfoot">
+    <a class="btn ghost" id="prev" href="#home">上一章</a>
+    <button class="btn" id="done" type="button">标记为已学</button>
+    <a class="btn ghost" id="toquiz" href="#quiz">做本章自测</a>
+    <span class="sp"></span>
+    <a class="btn ghost" id="next" href="#home">下一章</a>
+  </div>
+</section>
+
+<section class="view hidden" id="view-map">
+  <h1>成长地图</h1>
+  <p class="lead">拖动滑杆，看他一周一周长大，也看你自己正在经历什么。</p>
+  <div class="seg" role="group" aria-label="选择地图"><button type="button" data-m="w" class="on">孕期 40 周</button><button type="button" data-m="b">宝宝 0–36 个月</button></div>
+  <div id="mapw">
+    <div class="wk" id="wkcard"></div>
+    <div class="ctl"><button class="btn ghost" type="button" id="wkp" aria-label="上一周">‹</button><input type="range" id="wkr" min="4" max="40" value="12" aria-label="孕周"><button class="btn ghost" type="button" id="wkn" aria-label="下一周">›</button></div>
+    <div class="tri" id="wktri"></div>
+    <p class="small">图是示意，早期特意画大一些。19 周以前量的是头到臀的长度，20 周起量的是头到脚。身长体重是平均值，相差一成左右很常见，以你的超声报告为准。</p>
+  </div>
+  <div id="mapb" class="hidden">
+    <div class="wk m" id="mbcard"></div>
+    <div class="mchips" id="mbchips"></div>
+    <div class="tri" id="mbtri"></div>
+    <p class="small">里程碑参考美国 CDC 清单，写的是大约四分之三的孩子到这个月龄能做到的事。早产宝宝用矫正月龄看。清单用来提醒你和医生聊，不能用来诊断。</p>
+  </div>
+</section>
+
+<section class="view hidden" id="view-tools">
+  <h1>妈妈工具</h1>
+  <p class="lead">填的内容只存在你这台设备的浏览器里，不会传到任何地方。</p>
+
+  <div class="tool">
+    <h2>预产期与孕周</h2>
+    <p>用末次月经第一天推算。如果早期超声给过预产期，以超声为准。</p>
+    <div class="row2">
+      <div><label for="lmp">末次月经第一天</label><input type="date" id="lmp"></div>
+      <div><label for="cyc">平均周期（天）</label><input id="cyc" inputmode="numeric" value="28"></div>
+    </div>
+    <div class="out" id="lmpo"></div>
+  </div>
+
+  <div class="tool">
+    <h2>宫缩计时</h2>
+    <p>一阵开始时按一下，结束时再按一下。</p>
+    <button type="button" class="cbtn" id="cbtn">宫缩开始了，按这里</button>
+    <div class="out" id="cono"></div>
+    <p style="margin-top:10px"><button type="button" class="btn ghost" id="cclr">清空记录</button></p>
+  </div>
+
+  <div class="tool">
+    <h2>孕期增重范围</h2>
+    <p>按怀孕前的身高体重计算，适用于单胎。</p>
+    <div class="row2">
+      <div><label for="ht">身高（厘米）</label><input id="ht" inputmode="decimal" placeholder="例如 160"></div>
+      <div><label for="wt">孕前体重（公斤）</label><input id="wt" inputmode="decimal" placeholder="例如 54"></div>
+    </div>
+    <div class="out" id="wto"></div>
+  </div>
+
+  <div class="tool">
+    <h2>宝宝月龄与疫苗日期</h2>
+    <p>早产宝宝填上预产期，会同时算出矫正月龄。疫苗一律按实际出生日期打。</p>
+    <div class="row2">
+      <div><label for="bd">出生日期</label><input type="date" id="bd"></div>
+      <div><label for="edd">原本的预产期（早产才填）</label><input type="date" id="edd"></div>
+    </div>
+    <label for="cty">疫苗时间表</label>
+    <select id="cty"><option value="my">马来西亚 NIP</option><option value="sg">新加坡 NCIS</option></select>
+    <div class="out" id="bdo"></div>
+  </div>
+
+  <div class="tool">
+    <h2>待产包清单</h2>
+    <p>建议 34 到 36 周收好，放在门口。医院提供什么各家不同，先问一声再买。</p>
+    <div id="bag"></div>
+  </div>
+</section>
+
+<section class="view hidden" id="view-sos">
+  <h1>急症信号与电话</h1>
+  <p class="lead">出现下面任何一条，不要等到明天，也不要先上网查。去急诊时说清楚：“我怀孕 __ 周”，或者“我生完 __ 天”。</p>
+  <div class="tel">
+    <div><b>马来西亚</b>急救 <a href="tel:999">999</a><br>心理危机 HEAL <a href="tel:15555">15555</a>（每天 8:00 到午夜）<br>Talian Kasih <a href="tel:15999">15999</a></div>
+    <div><b>新加坡</b>急救 <a href="tel:995">995</a><br>心理热线 <a href="tel:1771">1771</a>（24 小时）<br>SOS 情绪支援 <a href="tel:1767">1767</a>（24 小时）</div>
+  </div>
+  <div class="sosc"><h2>怀孕的你</h2><ul>
+    <li>阴道出血，或者有水不断流出来</li>
+    <li><b>胎动明显变少、变弱，或和平时不一样</b></li>
+    <li>剧烈头痛不退，看东西模糊、有闪光，脸和手突然肿起来</li>
+    <li>剧烈的肚子痛，或肚子持续发硬不放松</li>
+    <li>胸痛、心跳很快、喘不过气，或晕倒</li>
+    <li>发烧 38 °C 或以上</li>
+    <li>吐到 8 小时喝不进水，或 24 小时吃不下东西</li>
+    <li>一条腿肿、红、痛</li>
+    <li>不到 37 周就有规律的宫缩</li>
+  </ul></div>
+  <div class="sosc"><h2>生完一年内的你</h2><ul>
+    <li>一小时湿透一片或以上的卫生巾，或排出比鸡蛋还大的血块</li>
+    <li>剧烈头痛、视力改变。子痫前期在产后也会发生</li>
+    <li>胸痛、气喘，或一条腿肿痛</li>
+    <li>发烧 38 °C 或以上，伤口红肿流脓，恶露有臭味</li>
+    <li>乳房红肿发硬又发烧，24 小时没有好转</li>
+    <li>有伤害自己或宝宝的念头，或者觉得家里人看见、听见你在说不存在的东西。这和发烧一样是急症，可以马上打上面的电话，也可以直接去急诊</li>
+  </ul></div>
+  <div class="sosc"><h2>宝宝</h2><ul>
+    <li><b>不到 3 个月，体温 38 °C 或以上：不管看起来好不好，马上去儿童急诊</b></li>
+    <li>呼吸很快、很费力，肋骨下面凹进去，嘴唇发紫</li>
+    <li>叫不醒，软趴趴，或者哭声又尖又弱</li>
+    <li>不肯喝奶，6 到 8 小时没有湿尿布</li>
+    <li>出生 24 小时内就发黄，或黄到手心脚底，或大便是灰白色</li>
+    <li>呕吐物是绿色，或者带血</li>
+    <li>抽筋。超过 5 分钟、反复发作或第一次发作，都要叫救护车</li>
+    <li>皮肤上有按压不褪色的紫红点</li>
+    <li>头部撞到以后呕吐、嗜睡、行为不对劲</li>
+    <li>吞了纽扣电池、磁铁、药物或清洁剂</li>
+  </ul></div>
+  <p>噎到、抽筋、烫伤的处理步骤在 <a href="#safety">第 22 章</a>和 <a href="#illness">第 21 章</a>。建议今天就把这一页收藏起来。</p>
+</section>
+
+<section class="view hidden" id="view-quiz">
+  <h1>自测题</h1>
+  <p class="lead">每章三道，只考正文讲过的内容。选一个答案后立刻看到解析。</p>
+  <div class="qbar">
+    <label for="qsel">范围</label>
+    <select id="qsel"></select>
+    <span id="score"></span>
+    <button class="btn ghost" id="qreset" type="button">重做这一组</button>
+  </div>
+  <div id="qlist"></div>
+</section>
+
+<section class="view hidden" id="view-glossary">
+  <h1>术语表</h1>
+  <p class="lead">产检本子和病历上常见的词。输入中文或英文筛选。</p>
+  <input id="gsearch" type="search" placeholder="例如：恶露、OGTT" aria-label="筛选术语">
+  <dl id="glist"></dl>
+</section>
+
+<section class="view hidden" id="view-sources">
+  <h1>资料来源</h1>
+  <p class="lead">写这门课时实际查证过的机构资料。</p>
+  <article class="prose" id="srclist"></article>
+</section>
+
+</main>
+</div>
+
+<script src="../up.js" data-c="mom"></script>
+<script src="../mark.js" data-k="mom"></script>
+<script src="art.js"></script>
+<script src="rig.js"></script>
+<script src="content1.js"></script>
+<script src="content2.js"></script>
+<script src="content3.js"></script>
+<script src="content4.js"></script>
+<script src="scenes1.js"></script>
+<script src="scenes2.js"></script>
+<script src="map.js"></script>
+<script src="quiz.js"></script>
+<script src="nest.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

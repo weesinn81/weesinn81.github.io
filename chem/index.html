@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化学通识课</title>
+<meta name="description" content="不用基础，从生活里的现象看原子怎样手拉手。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="化学通识课">
+<meta property="og:description" content="不用基础，从生活里的现象看原子怎样手拉手。">
+<meta property="og:url" content="https://weesinn81.github.io/chem/">
+<meta property="og:image" content="https://weesinn81.github.io/media/chem.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/chem-icon.png">
+<link rel="apple-touch-icon" href="../media/chem-icon.png">
+<meta name="apple-mobile-web-app-title" content="化学">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">化学<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="q" href="#ptable">周期表</a>
+  <a class="q" href="#tools">计算</a>
+</header>
+
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#ptable" data-v="ptable">元素周期表</a>
+  <a href="#tools" data-v="tools">计算工具</a>
+  <a href="#quiz" data-v="quiz">自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+
+<main id="main">
+
+<!-- 首页 -->
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 零基础可读 · 十六章</div>
+  <h1>化学通识课</h1>
+  <p class="lead">不需要任何基础，忘光了中学化学也没关系。每一章都从生活里的现象讲起，用大白话和比方把道理说清楚，生词第一次出现就解释。想钻得深一点的地方，收在可以展开的“想再深一点”里，不看也不影响往下读。</p>
+  <div class="facts">
+    <div><b>16</b>章正文</div>
+    <div><b>118</b>种元素的周期表</div>
+    <div><b>5</b>个计算器</div>
+    <div><b>48</b>道自测题</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin:10px 0 0">学习进度：<span id="progtxt">读完一章后点“标记为已学”，进度保存在本机浏览器</span></p>
+  <div id="bar"><i></i></div>
+  <p id="resume" class="hidden" style="margin:14px 0 0"><a class="btn" href="#home">继续阅读</a></p>
+
+  <div class="prose">
+  <h2>学习路线</h2>
+  <p>请按顺序读，后面的章节会用到前面的概念。每章大约十到十五分钟。忘了某个词的意思，随时查术语表。</p>
+  </div>
+  <div class="route">
+    <section>
+      <h3>一　物质的基础</h3>
+      <p>原子长什么样，为什么会连在一起，怎么数它们。</p>
+      <ol><li><a href="#atoms">原子：万物的积木</a></li><li><a href="#periodic">周期表：元素的地图</a></li><li><a href="#bonding">化学键：原子怎样手拉手</a></li><li><a href="#stoich">摩尔：化学家怎样数原子</a></li></ol>
+    </section>
+    <section>
+      <h3>二　状态与能量</h3>
+      <p>反应能不能发生、有多快、为什么会停在半路。</p>
+      <ol start="5"><li><a href="#states">气体、液体、固体和溶液</a></li><li><a href="#thermo">能量与方向：反应为什么会发生</a></li><li><a href="#kinetics">反应的快慢</a></li><li><a href="#equilibrium">化学平衡：反应为什么不走到底</a></li></ol>
+    </section>
+    <section>
+      <h3>三　溶液中的反应</h3>
+      <p>酸碱、电池和有颜色的金属，三类最常见的反应。</p>
+      <ol start="9"><li><a href="#acidbase">酸和碱</a></li><li><a href="#redox">氧化还原与电池</a></li><li><a href="#coordination">金属离子与颜色</a></li></ol>
+    </section>
+    <section>
+      <h3>四　碳的化学</h3>
+      <p>汽油、塑料、药物和我们自己的身体。</p>
+      <ol start="12"><li><a href="#organic">有机化学入门：碳搭出的世界</a></li><li><a href="#mechanisms">有机反应：电子往哪跑</a></li><li><a href="#biochem">生命里的化学</a></li></ol>
+    </section>
+    <section>
+      <h3>五　测量与应用</h3>
+      <p>东西是怎么检测出来的，以及化学在电池、材料和环境里的样子。</p>
+      <ol start="15"><li><a href="#analysis">怎样知道里面有什么</a></li><li><a href="#materials">电池、材料与环境</a></li></ol>
+    </section>
+  </div>
+
+  <div class="prose">
+  <h2>怎样学效果好</h2>
+  <ul>
+    <li><b>先读正文，跳过“想再深一点”。</b>第一遍只求把主线看懂。全部读完之后再回头展开它们，会容易得多。</li>
+    <li><b>每章最后有“记住三件事”。</b>合上页面能说出这三句话，这一章就算过关。</li>
+    <li><b>读完做三道自测题。</b>题目只考正文讲过的内容，答错了看解析就行。</li>
+    <li><b>一天一两章就够。</b>第二部分的四章最抽象，慢一点读。</li>
+  </ul>
+  <p style="color:var(--muted);font-size:.9rem">数据取自通行的大学教材和 IUPAC 推荐值，不同来源的末位数字可能略有出入。本站用于学习原理，不能代替实验室安全培训。</p>
+  </div>
+</section>
+
+<!-- 章节 -->
+<section class="view hidden" id="view-chapter">
+  <div class="kicker" id="chk"></div>
+  <h1 id="cht"></h1>
+  <p class="lead" id="chl"></p>
+  <article class="prose" id="chb"></article>
+  <div class="chfoot">
+    <a class="btn ghost" id="prev" href="#home">上一章</a>
+    <button class="btn" id="done" type="button">标记为已学</button>
+    <a class="btn ghost" id="toquiz" href="#quiz">做本章自测</a>
+    <span class="sp"></span>
+    <a class="btn ghost" id="next" href="#home">下一章</a>
+  </div>
+</section>
+
+<!-- 周期表 -->
+<section class="view wide hidden" id="view-ptable">
+  <div class="kicker">工具</div>
+  <h1>元素周期表</h1>
+  <p class="lead" style="max-width:760px">点任意元素查看原子量、电负性和基态电子排布。点类别可以高亮同类元素。手机上可左右滑动。</p>
+  <div id="eldetail"></div>
+  <div class="legend" id="legend"></div>
+  <div class="ptwrap"><div class="pt" id="pt"></div></div>
+  <p style="color:var(--muted);font-size:.85rem;max-width:760px">方括号内的数值是最稳定同位素的质量数。电负性为鲍林标度。104 号以后元素的化学性质多为理论预测。</p>
+</section>
+
+<!-- 工具 -->
+<section class="view wide hidden" id="view-tools">
+  <div class="kicker">工具</div>
+  <h1>计算工具</h1>
+  <p class="lead" style="max-width:760px">输入数值即时得出结果。框里预填了正文中的例题，可以直接改。</p>
+  <div class="tools">
+    <div class="tool">
+      <h2>摩尔质量</h2>
+      <p>支持括号和结晶水，例如 Ca(OH)2、CuSO4·5H2O。结晶水也可以用英文句点代替间隔号。</p>
+      <label for="mmf">化学式</label><input id="mmf" value="CuSO4·5H2O" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <label for="mmg">质量 / g（可选，用来换算摩尔数）</label><input id="mmg" inputmode="decimal" value="25">
+      <div class="out" id="mmo"></div>
+    </div>
+    <div class="tool">
+      <h2>溶液 pH</h2>
+      <p>25 °C 的理想稀溶液。弱碱请填它的共轭酸的 pKa（氨填 9.25）。</p>
+      <label for="pht">溶液类型</label>
+      <select id="pht"><option value="sa">强酸</option><option value="sb">强碱</option><option value="wa" selected>弱酸</option><option value="wb">弱碱</option><option value="bf">缓冲溶液</option></select>
+      <div class="row2">
+        <div><label for="phc">酸（或碱）浓度 mol/L</label><input id="phc" inputmode="decimal" value="0.10"></div>
+        <div><label for="phk">pKa</label><input id="phk" inputmode="decimal" value="4.76"></div>
+      </div>
+      <label for="phb">共轭碱浓度 mol/L（仅缓冲溶液）</label><input id="phb" inputmode="decimal" value="0.10">
+      <div class="out" id="pho"></div>
+    </div>
+    <div class="tool">
+      <h2>稀释</h2>
+      <p>由 c₁V₁ = c₂V₂ 求需要量取的浓溶液体积。</p>
+      <div class="row2">
+        <div><label for="dc1">浓溶液浓度 c₁</label><input id="dc1" inputmode="decimal" value="12.1"></div>
+        <div><label for="dc2">目标浓度 c₂</label><input id="dc2" inputmode="decimal" value="0.10"></div>
+      </div>
+      <label for="dv2">目标体积 V₂ / mL</label><input id="dv2" inputmode="decimal" value="500">
+      <div class="out" id="do"></div>
+    </div>
+    <div class="tool">
+      <h2>理想气体</h2>
+      <p>由压强、体积、温度求物质的量和分子数。</p>
+      <div class="row2">
+        <div><label for="gp">压强 / kPa</label><input id="gp" inputmode="decimal" value="101.325"></div>
+        <div><label for="gv">体积 / L</label><input id="gv" inputmode="decimal" value="24.47"></div>
+      </div>
+      <label for="gt">温度 / °C</label><input id="gt" inputmode="decimal" value="25">
+      <div class="out" id="go"></div>
+    </div>
+    <div class="tool">
+      <h2>自由能与平衡常数</h2>
+      <p>由 ΔH° 和 ΔS° 求某温度下的 ΔG° 和 K，并给出 ΔG° 变号的温度。</p>
+      <div class="row2">
+        <div><label for="th">ΔH° / kJ·mol⁻¹</label><input id="th" inputmode="decimal" value="-92.2"></div>
+        <div><label for="ts">ΔS° / J·mol⁻¹·K⁻¹</label><input id="ts" inputmode="decimal" value="-198.7"></div>
+      </div>
+      <label for="tt">温度 / °C</label><input id="tt" inputmode="decimal" value="25">
+      <div class="out" id="to"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 自测 -->
+<section class="view hidden" id="view-quiz">
+  <div class="kicker">工具</div>
+  <h1>自测题</h1>
+  <p class="lead">每章三道，只考正文讲过的内容。选一个答案后立即显示对错和解析。</p>
+  <div class="qbar">
+    <label for="qsel">范围</label>
+    <select id="qsel"></select>
+    <span id="score"></span>
+    <button class="btn ghost" id="qreset" type="button">重做这一组</button>
+  </div>
+  <div id="qlist"></div>
+</section>
+
+<!-- 术语 -->
+<section class="view hidden" id="view-glossary">
+  <div class="kicker">工具</div>
+  <h1>术语表</h1>
+  <p class="lead">用大白话解释的常用词，按出现顺序排列。输入中文或英文筛选。</p>
+  <input id="gsearch" type="search" placeholder="例如：熵、ligand" aria-label="筛选术语">
+  <dl id="glist"></dl>
+</section>
+
+</main>
+</div>
+
+<script src="../up.js" data-c="chem"></script>
+<script src="../mark.js" data-k="chem"></script>
+<script src="elements.js"></script>
+<script src="content1.js"></script>
+<script src="content2.js"></script>
+<script src="content3.js"></script>
+<script src="content4.js"></script>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

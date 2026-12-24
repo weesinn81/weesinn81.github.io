@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逻辑学与批判性思维通识课</title>
+<meta name="description" content="找出没说出来的那一句，认出二十几种常见的毛病。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="逻辑学与批判性思维通识课">
+<meta property="og:description" content="找出没说出来的那一句，认出二十几种常见的毛病。">
+<meta property="og:url" content="https://weesinn81.github.io/logic/">
+<meta property="og:image" content="https://weesinn81.github.io/media/logic.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/logic-icon.png">
+<link rel="apple-touch-icon" href="../media/logic-icon.png">
+<meta name="apple-mobile-web-app-title" content="逻辑学">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">逻辑学与批判性思维<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="tl" href="#tools">工具</a>
+  <a class="tl" href="#glossary">术语</a>
+</header>
+<div id="shade"></div>
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#tools" data-v="tools">实验室</a>
+  <a href="#quiz" data-v="quiz">全部自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+<main id="main">
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 三十八章</div>
+  <h1>逻辑学与批判性思维通识课</h1>
+  <p class="lead">从“他到底想说什么”开始，学会看出理由撑不撑得住结论，找出没说出来的那一句，分清一定对和很可能对，认出二十几种常见的毛病，最后把同一把尺用在自己身上。</p>
+  <div class="facts">
+    <div><b>38</b>章正文</div>
+    <div><b>21</b>道跟着算的例题</div>
+    <div><b id="nq">114</b>道自测题</div>
+    <div><b id="ng">93</b>条术语</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin:10px 0 0" id="progtxt"></p>
+  <div id="bar"><i></i></div>
+  <div class="resume" id="resume" hidden></div>
+  <h2>先试四张卡片</h2>
+  <p>1966 年的一道小题，抽象版大约十个人错九个。先做抽象版，再做酒吧版，看看差在哪里。</p>
+  <div class="tool" data-lab="wasoncards"></div>
+  <h2>从哪里开始</h2>
+  <div class="paths" id="paths"></div>
+  <h2>全部章节</h2>
+  <div class="route" id="route"></div>
+  <p class="note">这门课给成人自学用。例子里的公司和人物都是虚构的，历史故事和研究除外。 学习进度、答题记录和读到的位置会自动记住，下次在这台设备打开就接着读。</p>
+</section>
+<section class="view" id="view-ch" hidden></section>
+<section class="view" id="view-tools" hidden>
+  <div class="kicker">工具</div>
+  <h1>实验室</h1>
+  <p class="lead">全部互动工具集中在这里。先猜会怎样，再动手看结果。</p>
+
+  <h2>论证</h2>
+  <section class="tool">
+    <h2>找出结论</h2>
+    <p>六段话，点出作者最想说的那一句。 <a href="#claim">第 2 章</a></p>
+    <div data-lab="concl"></div>
+  </section>
+  <section class="tool">
+    <h2>有效还是无效</h2>
+    <p>只看形状，不看内容。 <a href="#valid">第 4 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"valid"}'></div>
+  </section>
+  <section class="tool">
+    <h2>词有没有被偷换</h2>
+    <p>同一个字，前后意思一样吗？ <a href="#words">第 6 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"equiv"}'></div>
+  </section>
+
+  <h2>演绎</h2>
+  <section class="tool">
+    <h2>真值表</h2>
+    <p>输入式子或整个论证，自动检查有没有反例。 <a href="#truth">第 10 章</a></p>
+    <div data-lab="tt"></div>
+  </section>
+  <section class="tool">
+    <h2>充分还是必要</h2>
+    <p>有它就够，还是没它不行？ <a href="#ifthen">第 8 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"suff"}'></div>
+  </section>
+  <section class="tool">
+    <h2>认出推理的形状</h2>
+    <p>三种可靠，两种陷阱。 <a href="#forms">第 9 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"forms"}'></div>
+  </section>
+  <section class="tool">
+    <h2>三个圆圈</h2>
+    <p>选两个前提和一个结论，电脑找反例。 <a href="#quant">第 11 章</a></p>
+    <div data-lab="syll"></div>
+  </section>
+  <section class="tool">
+    <h2>怎样说“不对”</h2>
+    <p>选出刚好的否定。 <a href="#neg">第 12 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"neg"}'></div>
+  </section>
+  <section class="tool">
+    <h2>四张卡片</h2>
+    <p>该翻哪几张？ <a href="#wason">第 13 章</a></p>
+    <div data-lab="wasoncards"></div>
+  </section>
+  <section class="tool">
+    <h2>二四六</h2>
+    <p>试几组数，再猜规则。 <a href="#wason">第 13 章</a></p>
+    <div data-lab="rule246"></div>
+  </section>
+  <section class="tool">
+    <h2>老实人和骗子</h2>
+    <p>四道小岛谜题。 <a href="#truth">第 10 章</a></p>
+    <div data-lab="knights"></div>
+  </section>
+  <section class="tool">
+    <h2>哪一种悖论</h2>
+    <p>认出打结的地方。 <a href="#paradox">第 15 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"para"}'></div>
+  </section>
+
+  <h2>归纳与数字</h2>
+  <section class="tool">
+    <h2>问对人</h2>
+    <p>多，救不了偏。 <a href="#induct">第 16 章</a></p>
+    <div data-lab="sample"></div>
+  </section>
+  <section class="tool">
+    <h2>类比撑得住吗</h2>
+    <p>看相关的地方像不像。 <a href="#analogy">第 17 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"ana"}'></div>
+  </section>
+  <section class="tool">
+    <h2>分开看，合起来看</h2>
+    <p>辛普森悖论的真实数字。 <a href="#cause">第 18 章</a></p>
+    <div data-lab="simpson"></div>
+  </section>
+  <section class="tool">
+    <h2>一个好实验的清单</h2>
+    <p>看到“研究证明”时打勾。 <a href="#trial">第 19 章</a></p>
+    <div data-lab="list" data-opt='{"k":"trial"}'></div>
+  </section>
+  <section class="tool">
+    <h2>哪个解释最好</h2>
+    <p>四个问题走到底。 <a href="#abduct">第 20 章</a></p>
+    <div data-lab="walk" data-opt='{"k":"explain"}'></div>
+  </section>
+  <section class="tool">
+    <h2>伪科学的红灯</h2>
+    <p>打勾越多越要小心。 <a href="#falsify">第 21 章</a></p>
+    <div data-lab="list" data-opt='{"k":"pseudo"}'></div>
+  </section>
+  <section class="tool">
+    <h2>把轴拉一拉</h2>
+    <p>2% 怎样变成一倍。 <a href="#numbers">第 22 章</a></p>
+    <div data-lab="axis"></div>
+  </section>
+  <section class="tool">
+    <h2>相对和绝对</h2>
+    <p>减少一半，到底少了几个人？ <a href="#numbers">第 22 章</a></p>
+    <div data-lab="relrisk"></div>
+  </section>
+
+  <h2>谬误</h2>
+  <section class="tool">
+    <h2>打人的几种</h2>
+    <p> <a href="#attack">第 23 章</a></p>
+    <div data-lab="fall" data-opt='{"g":"a"}'></div>
+  </section>
+  <section class="tool">
+    <h2>转话题的几种</h2>
+    <p> <a href="#dodge">第 24 章</a></p>
+    <div data-lab="fall" data-opt='{"g":"b"}'></div>
+  </section>
+  <section class="tool">
+    <h2>假选项的几种</h2>
+    <p> <a href="#choices">第 25 章</a></p>
+    <div data-lab="fall" data-opt='{"g":"c"}'></div>
+  </section>
+  <section class="tool">
+    <h2>乱召唤的几种</h2>
+    <p> <a href="#appeal">第 26 章</a></p>
+    <div data-lab="fall" data-opt='{"g":"d"}'></div>
+  </section>
+  <section class="tool">
+    <h2>兜圈子的几种</h2>
+    <p> <a href="#circle">第 27 章</a></p>
+    <div data-lab="fall" data-opt='{"g":"e"}'></div>
+  </section>
+  <section class="tool">
+    <h2>全部混在一起</h2>
+    <p> <a href="#fallacy2">第 28 章</a></p>
+    <div data-lab="fall" data-opt='{"g":"all"}'></div>
+  </section>
+
+  <h2>信息与应用</h2>
+  <section class="tool">
+    <h2>家庭群组的消息</h2>
+    <p> <a href="#source">第 29 章</a></p>
+    <div data-lab="case" data-opt='{"k":"viral"}'></div>
+  </section>
+  <section class="tool">
+    <h2>警察来电</h2>
+    <p> <a href="#scams">第 31 章</a></p>
+    <div data-lab="case" data-opt='{"k":"scam"}'></div>
+  </section>
+  <section class="tool">
+    <h2>老板的语音</h2>
+    <p> <a href="#aimedia">第 32 章</a></p>
+    <div data-lab="case" data-opt='{"k":"voice"}'></div>
+  </section>
+  <section class="tool">
+    <h2>检查自己的看法</h2>
+    <p> <a href="#mybias">第 33 章</a></p>
+    <div data-lab="list" data-opt='{"k":"self"}'></div>
+  </section>
+  <section class="tool">
+    <h2>交报告之前</h2>
+    <p> <a href="#write">第 35 章</a></p>
+    <div data-lab="list" data-opt='{"k":"write"}'></div>
+  </section>
+  <section class="tool">
+    <h2>估一估</h2>
+    <p>附近有几间理发店？ <a href="#solve">第 37 章</a></p>
+    <div data-lab="fermi"></div>
+  </section>
+  <section class="tool">
+    <h2>最该先问哪一句</h2>
+    <p>混合练习。 <a href="#practice">第 38 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"mix"}'></div>
+  </section>
+</section>
+<section class="view" id="view-quiz" hidden>
+  <div class="kicker">检查自己</div>
+  <h1>全部自测题</h1>
+  <p class="lead">每章三道，选完立刻显示解析。题目只考正文讲过的内容。</p>
+  <p class="score"><span id="score"></span>　<button class="btn ghost" type="button" id="resetq" style="padding:3px 12px;font-size:.84rem">清空答题记录</button></p>
+  <div id="quizall"></div>
+</section>
+<section class="view" id="view-glossary" hidden>
+  <div class="kicker">查一查</div>
+  <h1>术语表</h1>
+  <p class="lead">中文、英文对照，用一句大白话解释。</p>
+  <input id="gq" type="search" placeholder="输入中文或英文查找" aria-label="查找术语">
+  <div id="glist"></div>
+</section>
+</main>
+</div>
+<script src="../up.js" data-c="logic"></script>
+<script src="../mark.js" data-k="luoji"></script>
+<script src="tex.js"></script>
+<script src="core.js"></script>
+<script src="figs.js"></script>
+<script src="tools.js"></script>
+<script src="content.js"></script>
+<script src="site.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

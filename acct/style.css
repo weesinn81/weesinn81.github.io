@@ -1,0 +1,134 @@
+/* 设计思路：账簿纸的配色。淡绿色账页作底，墨绿作主色，账簿“划红线”的红只用于合计线和误区。
+   左侧目录 + 单栏正文；数字一律等宽对齐；分录按真实账簿的“借在左、贷缩进”排版。 */
+:root{
+  --bg:#edf2ee; --card:#fbfcfb; --ink:#15231e; --muted:#5a6a63; --line:#cdd8d1;
+  --green:#1d6a4e; --green-soft:#dcece4; --rule:#b3322c; --rule-soft:#f8e7e4; --indigo:#2f4396; --indigo-soft:#e6eaf8;
+  --display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --body:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1613; --card:#17201c; --ink:#e5eee9; --muted:#9aaba3; --line:#2b3a33;
+  --green:#6fcf9f; --green-soft:#1b3228; --rule:#ef8a80; --rule-soft:#3a1f1c; --indigo:#a3b4ff; --indigo-soft:#1f2748; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0f1613; --card:#17201c; --ink:#e5eee9; --muted:#9aaba3; --line:#2b3a33;
+  --green:#6fcf9f; --green-soft:#1b3228; --rule:#ef8a80; --rule-soft:#3a1f1c; --indigo:#a3b4ff; --indigo-soft:#1f2748; color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.8}
+a{color:var(--green)}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.top .brand{font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none}
+.top .brand span{color:var(--green)}
+.top .sp{flex:1}
+.top .q{font-size:.9rem;text-decoration:none;padding:4px 8px;border-radius:6px}
+#menuBtn{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 12px;font-size:.9rem}
+
+.shell{display:flex;max-width:1120px;margin:0 auto}
+#nav{width:260px;flex:none;padding:18px 12px 60px 16px;font-size:.92rem;position:sticky;top:49px;align-self:flex-start;max-height:calc(100vh - 49px);overflow:auto}
+#nav a{display:flex;gap:8px;padding:5px 10px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.5}
+#nav a .n{font-family:var(--mono);font-size:.78rem;color:var(--muted);min-width:1.4em;padding-top:2px}
+#nav a.on{background:var(--green-soft);color:var(--green);font-weight:600}
+#nav a.done .n{color:var(--green)}
+#nav a.done .n::before{content:"✓"}
+#nav a.done .n i{display:none}
+#nav .grp{margin:14px 10px 4px;font-size:.76rem;color:var(--muted);letter-spacing:.08em}
+main{flex:1;min-width:0;padding:26px 20px 90px}
+.view{display:none;max-width:44rem;margin:0 auto}
+.view.on{display:block}
+@media (max-width:860px){
+  #nav{position:fixed;top:49px;left:0;bottom:0;z-index:15;background:var(--card);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .2s;width:280px;max-height:none}
+  #nav.open{transform:none}
+  main{padding:20px 16px 90px}
+}
+@media (min-width:861px){#menuBtn{display:none}}
+
+.kicker{font-size:.8rem;letter-spacing:.12em;color:var(--green);font-weight:600}
+h1{font-family:var(--display);font-size:1.9rem;line-height:1.3;margin:.15em 0 .5em;padding-bottom:.35em;border-bottom:3px double var(--rule);text-wrap:balance}
+h2{font-family:var(--display);font-size:1.3rem;line-height:1.4;margin:2em 0 .5em;text-wrap:balance}
+h3{font-size:1.02rem;margin:1.4em 0 .3em}
+p{margin:.7em 0}
+.lead{color:var(--muted);font-size:1.05rem}
+b{font-weight:650}
+.num,td.r,.amt{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+.one,.three,.trap,.eg{border-radius:8px;padding:12px 16px;margin:1.1em 0}
+.one{background:var(--green-soft);border-left:4px solid var(--green)}
+.one>b:first-child,.three>b:first-child,.trap>b:first-child,.eg>b:first-child{display:block;font-size:.8rem;letter-spacing:.1em;margin-bottom:2px}
+.one>b:first-child{color:var(--green)}
+.three{background:var(--card);border:1px solid var(--line)}
+.three ol{margin:.2em 0;padding-left:1.3em}
+.trap{background:var(--rule-soft);border-left:4px solid var(--rule)}
+.trap>b:first-child{color:var(--rule)}
+.eg{background:var(--indigo-soft);border-left:4px solid var(--indigo)}
+.eg>b:first-child{color:var(--indigo)}
+details.deep{border:1px dashed var(--line);border-radius:8px;padding:8px 16px;margin:1.2em 0;background:var(--card)}
+details.deep summary{cursor:pointer;font-weight:600;color:var(--green)}
+details.deep[open] summary{margin-bottom:.3em}
+
+.tw{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:.94rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--green-soft);font-weight:600;white-space:nowrap}
+td.r,th.r{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:650;border-bottom:3px double var(--rule)}
+
+/* 会计分录：借在左，贷缩进 */
+.je{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:1em 0;padding:8px 14px;font-size:.96rem}
+.je .cap{color:var(--muted);font-size:.86rem;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:4px}
+.je .row{display:grid;grid-template-columns:2em 1fr auto;gap:8px;align-items:baseline;padding:2px 0}
+.je .row.cr{padding-left:2em}
+.je .tag{font-weight:700;color:var(--green)}
+.je .cr .tag{color:var(--indigo)}
+
+.btn{border:1px solid var(--green);background:var(--green);color:var(--card);border-radius:6px;padding:7px 16px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn:disabled{opacity:.4;cursor:default}
+.row-btns{display:flex;flex-wrap:wrap;gap:10px;margin:1.2em 0}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:2.4em;padding-top:1em;border-top:1px solid var(--line)}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:1.2em 0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.88rem;color:var(--muted)}
+.facts b{display:block;font-family:var(--mono);font-size:1.5rem;color:var(--green)}
+#bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 4px}
+#bar i{display:block;height:100%;width:0;background:var(--green)}
+#resume{display:none;background:var(--card);border:1px solid var(--green);border-radius:8px;padding:10px 14px;margin:1em 0}
+.route{display:grid;gap:12px;margin-top:1em}
+.route section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.route h3{margin:0;font-family:var(--display)}
+.route p{margin:.2em 0;color:var(--muted);font-size:.92rem}
+.route ol{margin:.3em 0;padding-left:1.6em}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:1.2em 0}
+.card h2{margin-top:0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fields label{display:block;font-size:.84rem;color:var(--muted)}
+input,select{width:100%;font:inherit;font-family:var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.out{margin-top:12px}
+.out .kv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--line);padding:3px 0}
+.out .kv b{font-family:var(--mono)}
+.hint{font-size:.86rem;color:var(--muted)}
+
+.bsgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.bsgrid{grid-template-columns:1fr}}
+.ok{color:var(--green);font-weight:650}
+.bad{color:var(--rule);font-weight:650}
+.drillq{font-family:var(--display);font-size:1.25rem;margin:.4em 0}
+
+.qz{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:1em 0}
+.qz p{margin:.2em 0 .6em;font-weight:600}
+.qz button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:7px 12px;margin:6px 0;line-height:1.6}
+.qz button.right{border-color:var(--green);background:var(--green-soft)}
+.qz button.wrong{border-color:var(--rule);background:var(--rule-soft)}
+.qz .ex{font-size:.92rem;color:var(--muted);margin-top:6px}
+.qhead{font-family:var(--display);font-size:1.1rem;margin:1.6em 0 0}
+#gsearch{font-family:var(--body);margin:.6em 0 1em}
+dl.gl dt{font-weight:650;margin-top:.9em}
+dl.gl dt span{font-family:var(--mono);font-weight:400;font-size:.84rem;color:var(--muted);margin-left:8px}
+dl.gl dd{margin:0;color:var(--muted)}

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电力系统与电网工程通识课</title>
+<meta name="description" content="按下开关就有电，因为有人让发电和用电每一秒都相等。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="电力系统与电网工程通识课">
+<meta property="og:description" content="按下开关就有电，因为有人让发电和用电每一秒都相等。">
+<meta property="og:url" content="https://weesinn81.github.io/power/">
+<meta property="og:image" content="https://weesinn81.github.io/media/power.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/power-icon.png">
+<link rel="apple-touch-icon" href="../media/power-icon.png">
+<meta name="apple-mobile-web-app-title" content="电力系统">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">电力系统与电网工程<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="tl" href="#tools">工具</a>
+  <a class="tl" href="#glossary">术语</a>
+</header>
+<div id="shade"></div>
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#tools" data-v="tools">实验室</a>
+  <a href="#quiz" data-v="quiz">全部自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+<main id="main">
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 四十三章</div>
+  <h1>电力系统与电网工程通识课</h1>
+  <p class="lead">你按下开关，电就来了，因为有人让全国的发电和用电每一秒都相等。这门课从一度电讲到高压输电、频率、保护、太阳能和电池，也讲电费单和马来西亚的电网。</p>
+  <div class="facts">
+    <div><b>43</b>章正文</div>
+    <div><b>40</b>个互动工具和练习</div>
+    <div><b id="nq">129</b>道自测题</div>
+    <div><b id="ng">106</b>条术语</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin:10px 0 0" id="progtxt"></p>
+  <div id="bar"><i></i></div>
+  <div class="resume" id="resume" hidden></div>
+  <h2>先当一分钟调度员</h2>
+  <p>用电一直在变。拉动发电量，把频率守在 50 赫兹附近。</p>
+  <div class="tool" data-lab="balance"></div>
+  <h2>从哪里开始</h2>
+  <div class="paths" id="paths"></div>
+  <h2>全部章节</h2>
+  <div class="route" id="route"></div>
+  <p class="note">这门课给成人自学用，帮你看懂电网、电费和能源新闻。马来西亚的数字截至 2026 年 12 月，会变动。电力设计、安装和维修，一定要交给有执照的工程师和电工。 学习进度、答题记录和读到的位置会自动记住，下次在这台设备打开就接着读。</p>
+</section>
+<section class="view" id="view-ch" hidden></section>
+<section class="view" id="view-tools" hidden>
+  <div class="kicker">工具</div>
+  <h1>实验室</h1>
+  <p class="lead">全部互动工具集中在这里。先猜会怎样，再动手看结果。</p>
+
+  <h2>电的底子</h2>
+  <section class="tool">
+    <h2>一度电多少钱</h2>
+    <p> <a href="#units">第 2 章</a></p>
+    <div data-lab="kwh"></div>
+  </section>
+  <section class="tool">
+    <h2>kW 还是 kWh</h2>
+    <p> <a href="#units">第 2 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"kwkwh"}'></div>
+  </section>
+  <section class="tool">
+    <h2>波形和相位</h2>
+    <p> <a href="#ac">第 3 章</a></p>
+    <div data-lab="sine"></div>
+  </section>
+  <section class="tool">
+    <h2>三相平不平衡</h2>
+    <p> <a href="#threeph">第 4 章</a></p>
+    <div data-lab="three"></div>
+  </section>
+  <section class="tool">
+    <h2>功率因数和电容</h2>
+    <p> <a href="#pf">第 5 章</a></p>
+    <div data-lab="pftri"></div>
+  </section>
+
+  <h2>发电</h2>
+  <section class="tool">
+    <h2>转速和极数</h2>
+    <p> <a href="#gen">第 7 章</a></p>
+    <div data-lab="syncsp"></div>
+  </section>
+  <section class="tool">
+    <h2>燃料成本和碳</h2>
+    <p> <a href="#thermal">第 8 章</a></p>
+    <div data-lab="fuelcost"></div>
+  </section>
+  <section class="tool">
+    <h2>水电站</h2>
+    <p> <a href="#hydro">第 9 章</a></p>
+    <div data-lab="hyd"></div>
+  </section>
+  <section class="tool">
+    <h2>太阳能容量因数</h2>
+    <p> <a href="#solar">第 10 章</a></p>
+    <div data-lab="solcap"></div>
+  </section>
+  <section class="tool">
+    <h2>谁先发</h2>
+    <p>拉动用电量，看边际价。 <a href="#dispatch">第 12 章</a></p>
+    <div data-lab="merit"></div>
+  </section>
+  <section class="tool">
+    <h2>会不会不够电</h2>
+    <p> <a href="#capacity">第 13 章</a></p>
+    <div data-lab="lole"></div>
+  </section>
+
+  <h2>输电</h2>
+  <section class="tool">
+    <h2>电压和损耗</h2>
+    <p> <a href="#hv">第 14 章</a></p>
+    <div data-lab="loss"></div>
+  </section>
+  <section class="tool">
+    <h2>变压器</h2>
+    <p> <a href="#xfmr">第 15 章</a></p>
+    <div data-lab="xf"></div>
+  </section>
+  <section class="tool">
+    <h2>长线的电压</h2>
+    <p> <a href="#linech">第 16 章</a></p>
+    <div data-lab="linev"></div>
+  </section>
+  <section class="tool">
+    <h2>三个站的潮流</h2>
+    <p>可以断线，检查 N-1。 <a href="#flow">第 17 章</a></p>
+    <div data-lab="flow3"></div>
+  </section>
+  <section class="tool">
+    <h2>交流还是直流</h2>
+    <p> <a href="#hvdc">第 19 章</a></p>
+    <div data-lab="hvdcx"></div>
+  </section>
+
+  <h2>稳定</h2>
+  <section class="tool">
+    <h2>当一分钟调度员</h2>
+    <p> <a href="#freq">第 21 章</a></p>
+    <div data-lab="balance"></div>
+  </section>
+  <section class="tool">
+    <h2>丢掉一个电厂</h2>
+    <p>惯性、备用和电池。 <a href="#inertia">第 22 章</a></p>
+    <div data-lab="rocof"></div>
+  </section>
+  <section class="tool">
+    <h2>谁出多少力</h2>
+    <p> <a href="#control">第 23 章</a></p>
+    <div data-lab="droop"></div>
+  </section>
+  <section class="tool">
+    <h2>电压崩溃</h2>
+    <p> <a href="#voltage">第 24 章</a></p>
+    <div data-lab="volt"></div>
+  </section>
+  <section class="tool">
+    <h2>要多快切掉短路</h2>
+    <p> <a href="#stab">第 25 章</a></p>
+    <div data-lab="swing"></div>
+  </section>
+  <section class="tool">
+    <h2>控制室的一个下午</h2>
+    <p> <a href="#blackout">第 26 章</a></p>
+    <div data-lab="case" data-opt='{"k":"ops"}'></div>
+  </section>
+
+  <h2>配电和安全</h2>
+  <section class="tool">
+    <h2>一条街的电压</h2>
+    <p>加上太阳能试试。 <a href="#dist">第 27 章</a></p>
+    <div data-lab="feeder"></div>
+  </section>
+  <section class="tool">
+    <h2>短路电流</h2>
+    <p> <a href="#fault">第 28 章</a></p>
+    <div data-lab="faultI"></div>
+  </section>
+  <section class="tool">
+    <h2>谁先跳</h2>
+    <p> <a href="#protect">第 29 章</a></p>
+    <div data-lab="coord"></div>
+  </section>
+  <section class="tool">
+    <h2>该靠哪一种保护</h2>
+    <p> <a href="#protect">第 29 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"prot"}'></div>
+  </section>
+  <section class="tool">
+    <h2>流过身体的电流</h2>
+    <p> <a href="#earth">第 30 章</a></p>
+    <div data-lab="shock"></div>
+  </section>
+  <section class="tool">
+    <h2>家里的用电安全</h2>
+    <p> <a href="#earth">第 30 章</a></p>
+    <div data-lab="list" data-opt='{"k":"home"}'></div>
+  </section>
+  <section class="tool">
+    <h2>谐波</h2>
+    <p> <a href="#quality">第 31 章</a></p>
+    <div data-lab="harm"></div>
+  </section>
+  <section class="tool">
+    <h2>停电指标</h2>
+    <p> <a href="#reliab">第 32 章</a></p>
+    <div data-lab="saidi"></div>
+  </section>
+
+  <h2>新的电网</h2>
+  <section class="tool">
+    <h2>鸭子曲线</h2>
+    <p> <a href="#duck">第 33 章</a></p>
+    <div data-lab="duck"></div>
+  </section>
+  <section class="tool">
+    <h2>电池削峰值不值</h2>
+    <p> <a href="#bess">第 34 章</a></p>
+    <div data-lab="bessd"></div>
+  </section>
+  <section class="tool">
+    <h2>一条街的电动车</h2>
+    <p> <a href="#ev">第 37 章</a></p>
+    <div data-lab="evload"></div>
+  </section>
+  <section class="tool">
+    <h2>把用电搬个时间</h2>
+    <p> <a href="#smart">第 38 章</a></p>
+    <div data-lab="dr"></div>
+  </section>
+
+  <h2>钱和规划</h2>
+  <section class="tool">
+    <h2>住宅电费</h2>
+    <p> <a href="#bill">第 39 章</a></p>
+    <div data-lab="bill"></div>
+  </section>
+  <section class="tool">
+    <h2>工厂电费</h2>
+    <p> <a href="#bill">第 39 章</a></p>
+    <div data-lab="bigbill"></div>
+  </section>
+  <section class="tool">
+    <h2>哪一种收费</h2>
+    <p> <a href="#market">第 40 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"mkt"}'></div>
+  </section>
+  <section class="tool">
+    <h2>设计 2035 年的半岛</h2>
+    <p> <a href="#future">第 42 章</a></p>
+    <div data-lab="mix"></div>
+  </section>
+  <section class="tool">
+    <h2>替工厂设计供电</h2>
+    <p>把整门课用一次。 <a href="#capstone">第 43 章</a></p>
+    <div data-lab="case" data-opt='{"k":"factory"}'></div>
+  </section>
+  <section class="tool">
+    <h2>验收清单</h2>
+    <p> <a href="#capstone">第 43 章</a></p>
+    <div data-lab="list" data-opt='{"k":"site"}'></div>
+  </section>
+</section>
+<section class="view" id="view-quiz" hidden>
+  <div class="kicker">检查自己</div>
+  <h1>全部自测题</h1>
+  <p class="lead">每章三道，选完立刻显示解析。题目只考正文讲过的内容。</p>
+  <p class="score"><span id="score"></span>　<button class="btn ghost" type="button" id="resetq" style="padding:3px 12px;font-size:.84rem">清空答题记录</button></p>
+  <div id="quizall"></div>
+</section>
+<section class="view" id="view-glossary" hidden>
+  <div class="kicker">查一查</div>
+  <h1>术语表</h1>
+  <p class="lead">中文、英文对照，用一句大白话解释。</p>
+  <input id="gq" type="search" placeholder="输入中文或英文查找" aria-label="查找术语">
+  <div id="glist"></div>
+</section>
+</main>
+</div>
+<script src="../up.js" data-c="power"></script>
+<script src="../mark.js" data-k="dianwang"></script>
+<script src="tex.js"></script>
+<script src="core.js"></script>
+<script src="figs.js"></script>
+<script src="tools.js"></script>
+<script src="content.js"></script>
+<script src="site.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

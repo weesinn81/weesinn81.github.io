@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生物通识课</title>
+<meta name="description" content="从一个细胞怎样活着，讲到基因、疫苗、癌症和变老。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="生物通识课">
+<meta property="og:description" content="从一个细胞怎样活着，讲到基因、疫苗、癌症和变老。">
+<meta property="og:url" content="https://weesinn81.github.io/bio/">
+<meta property="og:image" content="https://weesinn81.github.io/media/bio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/bio-icon.png">
+<link rel="apple-touch-icon" href="../media/bio-icon.png">
+<meta name="apple-mobile-web-app-title" content="生物">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">生物<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="q" href="#codon">密码子</a>
+  <a class="q" href="#tools">工具</a>
+</header>
+
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#codon" data-v="codon">密码子表与翻译器</a>
+  <a href="#tools" data-v="tools">遗传与种群计算</a>
+  <a href="#timeline" data-v="timeline">生命四十亿年</a>
+  <a href="#quiz" data-v="quiz">自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+
+<main id="main">
+
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 十八章</div>
+  <h1>生物通识课</h1>
+  <p class="lead">从一个细胞怎样活着讲起，一路讲到基因怎样变成身体、疫苗为什么管用、癌症是怎么回事、人为什么会老。全部用大白话写，生词第一次出现就解释，较难的内容收在可以展开的“想再深一点”里。</p>
+  <div id="resume"></div>
+  <div class="facts">
+    <div><b>18</b>章正文</div>
+    <div><b>64</b>个密码子的互动表</div>
+    <div><b>4</b>个计算工具</div>
+    <div><b>54</b>道自测题</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin:10px 0 0">学习进度：<span id="progtxt">读完一章后点“标记为已学”，进度保存在本机浏览器</span></p>
+  <div id="bar"><i></i></div>
+  <h2>学习路线</h2>
+  <p>各章按依赖关系排列，建议顺序阅读。每章开头有“一句话”，结尾有“记住三件事”和三道小测。下次打开时会自动回到你上次读到的位置。</p>
+  <div class="route" id="route"></div>
+</section>
+
+<section class="view" id="view-ch"></section>
+
+<section class="view wide" id="view-codon">
+  <div class="kicker">工具</div>
+  <h1>密码子表与翻译器</h1>
+  <p class="lead">细胞读基因时三个字母一组，每组叫一个密码子，对应一种氨基酸。下面是全部 64 个密码子，点任意一个看它的含义。</p>
+  <div class="legend">
+    <span><i style="background:var(--hema-soft)"></i>不亲水（非极性）</span>
+    <span><i style="background:var(--leaf-soft)"></i>亲水不带电（极性）</span>
+    <span><i style="background:var(--eosin-soft)"></i>带负电（酸性）</span>
+    <span><i style="background:var(--line)"></i>带正电（碱性）</span>
+    <span><i style="outline:1px dashed var(--eosin)"></i>终止信号</span>
+  </div>
+  <div class="tw"><div id="ctable"></div></div>
+  <div class="tool"><div id="cinfo" class="out">点一个密码子查看。AUG 既是“开始”信号，也编码甲硫氨酸。</div></div>
+
+  <div class="tool">
+    <h2>DNA 翻译器</h2>
+    <p>输入一段 DNA（只含 A、T、G、C）。工具先把它抄成信使 RNA，再从第一个 ATG 开始三个一组翻译成蛋白质，遇到终止密码子停下。</p>
+    <label for="dnaIn">DNA 序列（编码链，5′→3′）</label>
+    <textarea id="dnaIn" spellcheck="false">ATGGTGCATCTGACTCCTGAGGAGAAGTCT</textarea>
+    <p style="margin:.6em 0 0;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" type="button" id="exNormal">例：正常血红蛋白开头</button>
+      <button class="btn ghost" type="button" id="exSickle">例：镰状细胞突变（只改一个字母）</button>
+    </p>
+    <div class="out" id="dnaOut"></div>
+  </div>
+</section>
+
+<section class="view" id="view-tools">
+  <div class="kicker">工具</div>
+  <h1>遗传与种群计算</h1>
+  <p class="lead">三个小工具，配合第 6、8、18 章使用。</p>
+
+  <div class="tool">
+    <h2>遗传方格</h2>
+    <p>选父母双方的基因型，看孩子各种可能的比例。每个格子的机会相等。</p>
+    <div class="row">
+      <div><label for="pMode">遗传方式</label>
+        <select id="pMode"><option value="ad">普通显隐性（A 显性，a 隐性）</option><option value="abo">ABO 血型</option><option value="xl">伴 X 隐性（如红绿色盲）</option></select></div>
+      <div><label for="pMom">母亲</label><select id="pMom"></select></div>
+      <div><label for="pDad">父亲</label><select id="pDad"></select></div>
+    </div>
+    <div class="out" id="pOut"></div>
+  </div>
+
+  <div class="tool">
+    <h2>携带者有多少</h2>
+    <p>一种隐性遗传病，如果每 N 个人里有 1 个患者，那么不发病但带着一份致病基因的“携带者”有多少？（按哈迪-温伯格平衡估算，见第 8 章。）</p>
+    <label for="hwN">每多少人中有 1 名患者</label>
+    <input type="number" id="hwN" value="2500" min="1" step="1">
+    <div class="out" id="hwOut"></div>
+  </div>
+
+  <div class="tool">
+    <h2>种群增长曲线</h2>
+    <p>虚线是没有任何限制的指数增长，实线是资源有限时的 S 形增长，最终停在环境容纳量 K 附近。</p>
+    <div class="row">
+      <div><label for="gN0">起始数量</label><input type="number" id="gN0" value="10" min="1"></div>
+      <div><label for="gR">每代增长率 r</label><input type="number" id="gR" value="0.5" min="0.01" max="3" step="0.05"></div>
+      <div><label for="gK">环境容纳量 K</label><input type="number" id="gK" value="1000" min="2"></div>
+    </div>
+    <div class="out"><canvas id="gCv" width="640" height="300" role="img" aria-label="种群增长曲线"></canvas><div id="gOut"></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-timeline">
+  <div class="kicker">工具</div>
+  <h1>生命四十亿年</h1>
+  <p class="lead">如果把地球 46 亿年的历史压缩成一年，生命在 2 月底前后就出现了，但直到 11 月中旬才有肉眼看得见的复杂动物，恐龙在圣诞节后一天消失，智人在 12 月 31 日 23 点 25 分左右才登场。</p>
+  <ol class="tl" id="tl"></ol>
+  <p style="font-size:.9rem;color:var(--muted)">红色圆点是大灭绝。年代是通行教材里的约数，越早的事件不确定性越大。</p>
+</section>
+
+<section class="view" id="view-quiz">
+  <div class="kicker">自测</div>
+  <h1>自测题</h1>
+  <p class="lead">每章三道，共 54 道。选完立刻看到解析。<span id="score"></span></p>
+  <div id="quizAll"></div>
+</section>
+
+<section class="view" id="view-glossary">
+  <div class="kicker">查词</div>
+  <h1>术语表</h1>
+  <label for="gsearch" class="lead" style="display:block;margin-bottom:.4em">输入中文或英文查找</label>
+  <input id="gsearch" type="search" placeholder="例如：线粒体、CRISPR">
+  <dl id="glist"></dl>
+</section>
+
+</main>
+</div>
+
+<script src="../up.js" data-c="bio"></script>
+<script src="../mark.js" data-k="bio"></script>
+<script src="content1.js"></script>
+<script src="content2.js"></script>
+<script src="content3.js"></script>
+<script src="content4.js"></script>
+<script src="content5.js"></script>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

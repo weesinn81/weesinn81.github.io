@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>心理学与认知偏差通识课</title>
+<meta name="description" content="脑怎样看、怎样记，又怎样骗自己。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="心理学与认知偏差通识课">
+<meta property="og:description" content="脑怎样看、怎样记，又怎样骗自己。">
+<meta property="og:url" content="https://weesinn81.github.io/psych/">
+<meta property="og:image" content="https://weesinn81.github.io/media/psych.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/psych-icon.png">
+<link rel="apple-touch-icon" href="../media/psych-icon.png">
+<meta name="apple-mobile-web-app-title" content="心理学">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+SC:wght@600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">目录</button>
+  <a class="brand" href="#home">心理学与认知偏差<span>通识课</span></a>
+  <span class="sp"></span>
+  <a class="tl" href="#tools">工具</a>
+  <a class="tl" href="#glossary">术语</a>
+</header>
+<div id="shade"></div>
+<div class="shell">
+<nav id="nav" aria-label="目录">
+  <a href="#home" data-v="home">课程首页</a>
+  <div id="navch"></div>
+  <div class="grp">工具</div>
+  <a href="#tools" data-v="tools">实验室</a>
+  <a href="#quiz" data-v="quiz">全部自测题</a>
+  <a href="#glossary" data-v="glossary">术语表</a>
+</nav>
+<main id="main">
+<section class="view" id="view-home">
+  <div class="kicker">成人自学 · 四十章</div>
+  <h1>心理学与认知偏差通识课</h1>
+  <p class="lead">脑怎样看、怎样记、怎样骗自己，人为什么跟着别人走，什么让日子好过一点，什么时候该找人帮忙。每一章都会说清楚：哪些发现很扎实，哪些还在争，哪些已经站不住。</p>
+  <div class="facts">
+    <div><b>40</b>章正文</div>
+    <div><b>29</b>个小实验和工具</div>
+    <div><b id="nq">120</b>道自测题</div>
+    <div><b id="ng">85</b>条术语</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin:10px 0 0" id="progtxt"></p>
+  <div id="bar"><i></i></div>
+  <div class="resume" id="resume" hidden></div>
+  <h2>先试一次</h2>
+  <p>点出字的颜色，不要管写的是什么字。二十题，大约半分钟。你会感觉到两个脑在拉扯。</p>
+  <div class="tool" data-lab="stroop"></div>
+  <h2>从哪里开始</h2>
+  <div class="paths" id="paths"></div>
+  <h2>全部章节</h2>
+  <div class="route" id="route"></div>
+  <p class="note">这门课给成人自学用，不能代替诊断和治疗。如果你或身边的人正处在危险中，请打 999；想找人讲，马来西亚可以打 Talian HEAL 15555 或 Befrienders 03-7627 2929。 学习进度、答题记录和读到的位置会自动记住，下次在这台设备打开就接着读。</p>
+</section>
+<section class="view" id="view-ch" hidden></section>
+<section class="view" id="view-tools" hidden>
+  <div class="kicker">工具</div>
+  <h1>实验室</h1>
+  <p class="lead">全部互动工具集中在这里。先猜会怎样，再动手看结果。</p>
+
+  <h2>脑的小实验</h2>
+  <section class="tool">
+    <h2>字和颜色</h2>
+    <p>快的脑停不下来。 <a href="#attention">第 6 章</a></p>
+    <div data-lab="stroop"></div>
+  </section>
+  <section class="tool">
+    <h2>两条线</h2>
+    <p>把它们调到看起来一样长。 <a href="#sense">第 5 章</a></p>
+    <div data-lab="muller"></div>
+  </section>
+  <section class="tool">
+    <h2>记数字</h2>
+    <p>你的小桌子有多大？ <a href="#memory">第 7 章</a></p>
+    <div data-lab="span"></div>
+  </section>
+  <section class="tool">
+    <h2>你记得这个词吗</h2>
+    <p>记忆会补上没有的东西。 <a href="#falsemem">第 8 章</a></p>
+    <div data-lab="drm"></div>
+  </section>
+  <section class="tool">
+    <h2>忘记曲线</h2>
+    <p>复习几次，差多少？ <a href="#memory">第 7 章</a></p>
+    <div data-lab="forget"></div>
+  </section>
+  <section class="tool">
+    <h2>排复习的日子</h2>
+    <p>输入离考试几天。 <a href="#study">第 10 章</a></p>
+    <div data-lab="spacing"></div>
+  </section>
+  <section class="tool">
+    <h2>睡意的水位</h2>
+    <p>起床时间、午睡、咖啡。 <a href="#sleep">第 11 章</a></p>
+    <div data-lab="twoproc"></div>
+  </section>
+  <section class="tool">
+    <h2>呼吸</h2>
+    <p>吸四秒，呼六秒。 <a href="#emotion">第 12 章</a></p>
+    <div data-lab="breath"></div>
+  </section>
+  <section class="tool">
+    <h2>如果……就……</h2>
+    <p>写一个会做到的计划。 <a href="#motive">第 13 章</a></p>
+    <div data-lab="ifplan"></div>
+  </section>
+
+  <h2>偏差</h2>
+  <section class="tool">
+    <h2>先看到的数字</h2>
+    <p>你会被拉走多少？ <a href="#anchor">第 16 章</a></p>
+    <div data-lab="anchorlab"></div>
+  </section>
+  <section class="tool">
+    <h2>哪一样比较危险</h2>
+    <p>想起来容易，不等于常见。 <a href="#avail">第 17 章</a></p>
+    <div data-lab="availq"></div>
+  </section>
+  <section class="tool">
+    <h2>九成把握的范围</h2>
+    <p>七题，看你开得够不够宽。 <a href="#overconf">第 20 章</a></p>
+    <div data-lab="interval"></div>
+  </section>
+  <section class="tool">
+    <h2>同一件事，两种讲法</h2>
+    <p> <a href="#frame">第 22 章</a></p>
+    <div data-lab="framelab"></div>
+  </section>
+  <section class="tool">
+    <h2>诱饵</h2>
+    <p>拿掉没人要的选项，看结果。 <a href="#frame">第 22 章</a></p>
+    <div data-lab="decoy"></div>
+  </section>
+  <section class="tool">
+    <h2>认出偏差</h2>
+    <p>十六个情景。 <a href="#confirm">第 19 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"bias"}'></div>
+  </section>
+  <section class="tool">
+    <h2>试用快到期了</h2>
+    <p> <a href="#loss">第 21 章</a></p>
+    <div data-lab="case" data-opt='{"k":"sub"}'></div>
+  </section>
+  <section class="tool">
+    <h2>做决定的清单</h2>
+    <p> <a href="#debias">第 24 章</a></p>
+    <div data-lab="list" data-opt='{"k":"decide"}'></div>
+  </section>
+
+  <h2>研究</h2>
+  <section class="tool">
+    <h2>两群人的重叠</h2>
+    <p>差多少，比有没有重要。 <a href="#method">第 2 章</a></p>
+    <div data-lab="overlap"></div>
+  </section>
+  <section class="tool">
+    <h2>一直试到显著</h2>
+    <p>没有差别，也找得到“发现”。 <a href="#replic">第 3 章</a></p>
+    <div data-lab="phack"></div>
+  </section>
+  <section class="tool">
+    <h2>真的，还是传说</h2>
+    <p>十四个流行的说法。 <a href="#replic">第 3 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"myth"}'></div>
+  </section>
+
+  <h2>人和人</h2>
+  <section class="tool">
+    <h2>大家都说另一条</h2>
+    <p>你会跟着答吗？ <a href="#social">第 25 章</a></p>
+    <div data-lab="asch"></div>
+  </section>
+  <section class="tool">
+    <h2>说服的六条路</h2>
+    <p>认出对方按了哪个按钮。 <a href="#persuade">第 28 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"cial"}'></div>
+  </section>
+  <section class="tool">
+    <h2>听完之后打勾</h2>
+    <p> <a href="#listen">第 30 章</a></p>
+    <div data-lab="list" data-opt='{"k":"listen"}'></div>
+  </section>
+  <section class="tool">
+    <h2>同学最近怪怪的</h2>
+    <p>练习怎样开口。 <a href="#support">第 39 章</a></p>
+    <div data-lab="case" data-opt='{"k":"friend"}'></div>
+  </section>
+
+  <h2>自己</h2>
+  <section class="tool">
+    <h2>五个性格刻度</h2>
+    <p>十题，看个大概。 <a href="#person">第 33 章</a></p>
+    <div data-lab="big5"></div>
+  </section>
+  <section class="tool">
+    <h2>智商的分布</h2>
+    <p>分数是名次。 <a href="#iq">第 34 章</a></p>
+    <div data-lab="iqcurve"></div>
+  </section>
+  <section class="tool">
+    <h2>改得动，改不动</h2>
+    <p>配对正确的力气。 <a href="#stress">第 36 章</a></p>
+    <div data-lab="coping"></div>
+  </section>
+  <section class="tool">
+    <h2>检查一个想法</h2>
+    <p>五格，写给自己看。 <a href="#therapy">第 38 章</a></p>
+    <div data-lab="thought"></div>
+  </section>
+  <section class="tool">
+    <h2>该用哪一招</h2>
+    <p> <a href="#daily">第 40 章</a></p>
+    <div data-lab="pick" data-opt='{"k":"use"}'></div>
+  </section>
+</section>
+<section class="view" id="view-quiz" hidden>
+  <div class="kicker">检查自己</div>
+  <h1>全部自测题</h1>
+  <p class="lead">每章三道，选完立刻显示解析。题目只考正文讲过的内容。</p>
+  <p class="score"><span id="score"></span>　<button class="btn ghost" type="button" id="resetq" style="padding:3px 12px;font-size:.84rem">清空答题记录</button></p>
+  <div id="quizall"></div>
+</section>
+<section class="view" id="view-glossary" hidden>
+  <div class="kicker">查一查</div>
+  <h1>术语表</h1>
+  <p class="lead">中文、英文对照，用一句大白话解释。</p>
+  <input id="gq" type="search" placeholder="输入中文或英文查找" aria-label="查找术语">
+  <div id="glist"></div>
+</section>
+</main>
+</div>
+<script src="../up.js" data-c="psych"></script>
+<script src="../mark.js" data-k="xinli"></script>
+<script src="tex.js"></script>
+<script src="core.js"></script>
+<script src="figs.js"></script>
+<script src="tools.js"></script>
+<script src="content.js"></script>
+<script src="site.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

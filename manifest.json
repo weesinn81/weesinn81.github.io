@@ -1,0 +1,1 @@
+{"name": "成人通识课", "short_name": "通识课", "lang": "zh-Hans", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#e8e2d7", "theme_color": "#e8e2d7", "icons": [{"src": "media/home-icon.png", "sizes": "512x512", "type": "image/png"}]}
