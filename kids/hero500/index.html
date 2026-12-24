@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>识字小勇士</title>
+<meta name="description" content="30 天认识 500 个字，每天一关。适合：6 岁左右。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="识字小勇士">
+<meta property="og:description" content="30 天认识 500 个字，每天一关。适合：6 岁左右。">
+<meta property="og:url" content="https://weesinn81.github.io/kids/hero500/">
+<meta property="og:image" content="https://weesinn81.github.io/kids/media/hero500.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5b4b88">
+<meta name="apple-mobile-web-app-title" content="识字小勇士">
+<link rel="icon" type="image/png" href="../media/hero500-icon.png">
+<link rel="apple-touch-icon" href="../media/hero500-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 设计：晴空蓝纸面 + 朱红印章 + 太阳黄；田字格是主角。单列，手机优先，大按钮给小手用。 */
+:root{--paper:#eaf4fb;--card:#fff;--ink:#1d2b3a;--muted:#566779;--seal:#dc3f2a;--sun:#ffc93c;--leaf:#1f9460;--line:#c5d9e8;
+  --display:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;--body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--kai:"Kaiti SC","STKaiti","KaiTi","楷体","Noto Sans SC",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#101d28;--card:#1a2b3a;--ink:#eaf2f8;--muted:#9fb2c2;--seal:#ff6e57;--sun:#ffd257;--leaf:#4cc38a;--line:#2f4759}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#101d28;--card:#1a2b3a;--ink:#eaf2f8;--muted:#9fb2c2;--seal:#ff6e57;--sun:#ffd257;--leaf:#4cc38a;--line:#2f4759}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body)}
+main{max-width:560px;margin:0 auto;padding:16px 16px 48px;display:flex;flex-direction:column;gap:20px}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{background:var(--seal);color:#fff;border-radius:16px;padding:14px 20px;font:22px var(--display);width:100%;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn.soft{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none;font-size:18px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<!-- ===== 首页 ===== -->
+<section id="home">
+<style>
+#home{display:flex;flex-direction:column;gap:20px}
+.top{display:flex;align-items:center;gap:12px}
+.top h1{font-size:30px;flex:1;line-height:1.2}
+.top h1 small{display:block;font:14px var(--body);color:var(--muted)}
+.stars{background:var(--sun);color:#1d2b3a;border-radius:999px;padding:4px 14px;font:20px var(--display);white-space:nowrap}
+.meter{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.meter p{margin:0;display:flex;align-items:baseline;gap:8px}
+.meter b{font:44px/1 var(--display);color:var(--seal);font-variant-numeric:tabular-nums}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--leaf);border-radius:7px;transition:width .4s}
+#hint{margin:0;color:var(--muted);font-size:14px;text-align:center}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.map button{aspect-ratio:1;border-radius:14px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;min-width:0}
+.map b{font:24px/1 var(--display)}
+.map span{font-size:11px;line-height:1.2;color:var(--muted);text-align:center}
+.map .done{border-color:var(--seal);color:var(--seal)}.map .done span{color:var(--seal)}
+.map .now{background:var(--sun);border-color:var(--sun);color:#1d2b3a}.map .now span{color:#1d2b3a}
+.map :disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.tips{border-top:2px dashed var(--line);padding-top:16px;color:var(--muted);font-size:14px}
+.tips h2{font-size:20px;color:var(--ink);margin-bottom:6px}
+.tips ul{margin:0;padding-left:20px}
+.tips button{background:none;color:var(--muted);text-decoration:underline;padding:8px 0;font-size:13px}
+</style>
+  <div class="top">
+    <h1>识字小勇士<small>30 天认识 500 个字</small></h1>
+    <div class="stars" aria-label="星星数">★ <span id="starN">0</span></div>
+  </div>
+  <div class="meter">
+    <p><b id="learnN">0</b><span>/ 500 个字已经认识</span></p>
+    <div class="bar"><i id="learnBar"></i></div>
+  </div>
+  <button class="btn" id="go">开始第 1 天</button>
+  <p id="hint">每天 17 个新字，先复习旧字，再学新字。</p>
+  <div class="map" id="map" aria-label="30天地图"></div>
+  <div class="row">
+    <button class="btn soft" id="goReview">复习学过的字</button>
+    <button class="btn soft" id="goLib">我的字库</button>
+  </div>
+  <div class="tips">
+    <h2>给爸爸妈妈</h2>
+    <ul>
+      <li>目标是<strong>看到字能读出来</strong>，不要求会写。一个月 500 字对认读可行，对书写不现实。</li>
+      <li>每天分两次，每次 10 到 15 分钟，早上学新字，晚上点“复习学过的字”。</li>
+      <li>答错的字会自动在后面几天反复出现，答对的字间隔越来越长（1、2、4、7、15 天）。</li>
+      <li>孩子累了就停。漏一天没关系，第二天接着学，不要一天补两天。</li>
+      <li>睡前读绘本时让孩子找今天学的字，比多刷题更有效。</li>
+      <li id="syncNote">进度保存在这台设备的浏览器里。</li>
+    </ul>
+    <button id="reset">清空全部进度</button>
+  </div>
+</section>
+
+<!-- ===== 学习 / 测验 ===== -->
+<section id="session" hidden>
+<style>
+#session{display:flex;flex-direction:column;gap:16px}
+.shead{display:flex;align-items:center;gap:10px}
+.shead h2{flex:1;font-size:22px}
+.shead button{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-size:14px}
+#stage{display:flex;flex-direction:column;align-items:center;gap:16px}
+.tian{width:min(64vw,260px);aspect-ratio:1;background:var(--card);border:4px solid var(--seal);border-radius:8px;position:relative;display:grid;place-items:center;font:min(46vw,190px)/1 var(--kai)}
+.tian::before,.tian::after{content:"";position:absolute;border:0 dashed var(--seal);opacity:.35}
+.tian::before{left:0;right:0;top:50%;border-top-width:2px}
+.tian::after{top:0;bottom:0;left:50%;border-left-width:2px}
+.tian span{position:relative;z-index:1}
+.py{font:30px/1 var(--body);color:var(--seal);margin:0}
+.word{font:32px/1.2 var(--kai);margin:0}.word b{color:var(--seal)}
+.listen{width:96px;height:96px;border-radius:50%;background:var(--sun);color:#1d2b3a;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.listen svg{width:48px;height:48px}
+.ask{margin:0;font:22px var(--display);text-align:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.opts button{background:var(--card);border:3px solid var(--line);border-radius:18px;font:min(22vw,88px)/1.3 var(--kai);padding:8px 0}
+.opts .ok{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.opts .no{opacity:.35;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.count{color:var(--muted);font-size:14px;margin:0;font-variant-numeric:tabular-nums}
+</style>
+  <div class="shead">
+    <button id="quit">回地图</button>
+    <h2 id="stepTitle">学新字</h2>
+    <button id="pyToggle" aria-pressed="false">显示拼音</button>
+  </div>
+  <div class="bar"><i id="stepBar"></i></div>
+  <div id="stage"></div>
+</section>
+
+<!-- ===== 完成 ===== -->
+<section id="done" hidden>
+<style>
+#done{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding-top:24px}
+.stamp{width:200px;height:200px;border:8px solid var(--seal);color:var(--seal);border-radius:24px;display:grid;place-items:center;font:44px/1.25 var(--display);transform:rotate(-8deg);animation:pop .5s}
+@keyframes pop{from{transform:rotate(-8deg) scale(1.6)}}
+#done p{margin:0;font-size:20px}
+#doneChars{font:30px/1.5 var(--kai);letter-spacing:.15em}
+</style>
+  <div class="stamp" id="stamp">第1天<br>完成</div>
+  <p id="doneMsg"></p>
+  <p id="doneChars"></p>
+  <button class="btn" id="backHome">回到地图</button>
+</section>
+
+<!-- ===== 字库 ===== -->
+<section id="lib" hidden>
+<style>
+#lib{display:flex;flex-direction:column;gap:14px}
+#libDetail{position:sticky;top:0;background:var(--paper);padding:8px 0;margin:0;font-size:22px;min-height:52px;z-index:2}
+#libDetail b{font:30px var(--kai);color:var(--seal)}
+.lday h2{font-size:18px;margin-bottom:6px}
+.lgrid{display:flex;flex-wrap:wrap;gap:6px}
+.lgrid button{width:48px;height:48px;border-radius:10px;background:var(--card);border:2px solid var(--line);font:28px/1 var(--kai)}
+.lgrid .weak{border-color:var(--sun)}
+</style>
+  <div class="shead"><button id="libBack">回地图</button><h2>我的字库</h2></div>
+  <p id="libDetail">点一个字，听一听。黄框的字还不太熟。</p>
+  <div id="libList"></div>
+</section>
+
+</main>
+<script src="chars.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const KEY = "hanzi500.v1", IV = [0, 1, 2, 4, 7, 15];
+// S.c[字序号] = [盒子1-5, 下次复习的天数]; S.done[天] = 完成日期
+let S = { t: 0, done: {}, c: {}, stars: 0 };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+
+/* ---------- 保存：本机 + 账号 ---------- */
+let ref = null, cloudOK = false, writing = false, dirty = false;
+function save() {
+  S.t = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  saveCloud();
+}
+function saveCloud() {
+  if (!ref || !cloudOK) return;
+  if (writing) { dirty = true; return; }
+  writing = true;
+  ref.set(JSON.parse(JSON.stringify(S))).catch(() => {}).finally(() => {
+    writing = false; if (dirty) { dirty = false; saveCloud(); }
+  });
+}
+async function initCloud() {
+  try {
+    if (!window.claude || !claude.use) return;
+    const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    if (!db || !user) return;
+    const id = await user.id();
+    ref = db.doc("data/users/" + id + "/progress");
+    const snap = await ref.get();
+    if (snap.metadata && snap.metadata.fromCache) return;
+    const remote = snap.exists ? snap.data() : null;
+    cloudOK = true;
+    if (remote && (remote.t || 0) > (S.t || 0)) {
+      S = Object.assign({ t: 0, done: {}, c: {}, stars: 0 }, JSON.parse(JSON.stringify(remote)));
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+      if (!$("#home").hidden) renderHome();
+    } else if (S.t) saveCloud();
+    $("#syncNote").textContent = "进度已保存到你的账号，换设备登录也能接着学。";
+  } catch (e) {}
+}
+
+/* ---------- 读音 ---------- */
+let tts = null, showPy = false;
+function zhVoice() {
+  const vs = speechSynthesis.getVoices();
+  return { n: vs.length, v: vs.find(v => /^(zh|cmn)/i.test(v.lang) && /CN|Hans/i.test(v.lang)) || vs.find(v => /^(zh|cmn)/i.test(v.lang)) };
+}
+function speak(text) {
+  try {
+    if ("speechSynthesis" in window) {
+      const { n, v } = zhVoice();
+      if (v || !n || !tts) {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "zh-CN"; if (v) u.voice = v; u.rate = 0.8;
+        speechSynthesis.speak(u); return;
+      }
+    }
+    if (tts) tts.speak(text, { language: "zh", rate: 0.85 }).catch(() => {});
+  } catch (e) {}
+}
+const say = i => speak(CH[i].c + "，" + CH[i].w + "的" + CH[i].c);
+if (!("speechSynthesis" in window)) showPy = true;
+(async () => { try { if (window.claude && claude.use) { tts = await claude.use("tts"); } } catch (e) {} })();
+
+/* ---------- 工具 ---------- */
+const today = () => new Date().toLocaleDateString("sv");
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const dayIdx = d => CH.map((x, i) => x.d === d ? i : -1).filter(i => i >= 0);
+const nextDay = () => { for (let d = 1; d <= 30; d++) if (!S.done[d]) return d; return 31; };
+const learned = () => CH.map((x, i) => S.done[x.d] ? i : -1).filter(i => i >= 0);
+function show(id) { for (const v of ["home", "session", "done", "lib"]) $("#" + v).hidden = v !== id; scrollTo(0, 0); }
+const speakerSVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+
+/* ---------- 首页 ---------- */
+function renderHome() {
+  const n = learned().length, nd = nextDay();
+  $("#starN").textContent = S.stars;
+  $("#learnN").textContent = n;
+  $("#learnBar").style.width = (n / 5) + "%";
+  const go = $("#go");
+  if (nd > 30) { go.textContent = "500 字全部学完，来复习"; $("#hint").textContent = "太厉害了！每天复习一会儿，字就不会忘。"; }
+  else {
+    go.textContent = "开始第 " + nd + " 天：" + THEMES[nd - 1];
+    $("#hint").textContent = S.done[nd - 1] === today()
+      ? "今天的任务完成了。新字建议明天再学，现在可以复习。"
+      : "每天 17 个新字，先复习旧字，再学新字。";
+  }
+  $("#goReview").disabled = $("#goLib").disabled = !n;
+  const map = $("#map"); map.textContent = "";
+  for (let d = 1; d <= 30; d++) {
+    const b = document.createElement("button");
+    b.className = S.done[d] ? "done" : d === nd ? "now" : "";
+    b.disabled = d > nd;
+    b.innerHTML = "<b>" + d + "</b><span>" + (S.done[d] ? "完成" : THEMES[d - 1]) + "</span>";
+    b.setAttribute("aria-label", "第" + d + "天 " + THEMES[d - 1] + (S.done[d] ? " 已完成" : ""));
+    b.onclick = () => startDay(d);
+    map.appendChild(b);
+  }
+}
+$("#go").onclick = () => { const nd = nextDay(); nd > 30 ? startReview() : startDay(nd); };
+$("#goReview").onclick = startReview;
+$("#goLib").onclick = () => { renderLib(); show("lib"); };
+let resetArmed = false;
+$("#reset").onclick = e => {
+  if (!resetArmed) { resetArmed = true; e.target.textContent = "再点一次，确认清空（不能恢复）"; return; }
+  resetArmed = false; e.target.textContent = "清空全部进度";
+  S = { t: 0, done: {}, c: {}, stars: 0 }; save(); renderHome();
+};
+
+/* ---------- 一次学习 ---------- */
+let steps = [], si = 0, curDay = 0, replay = false, earned = 0, pool = [];
+let q = [], qTotal = 0, missed, graded, ci = 0;
+
+function startDay(d) {
+  const fresh = dayIdx(d);
+  replay = !!S.done[d]; curDay = d; earned = 0; steps = []; si = 0;
+  pool = [...new Set(learned().concat(fresh))];
+  if (!replay) {
+    const due = Object.keys(S.c).map(Number).filter(i => S.c[i][1] <= d && CH[i].d < d)
+      .sort((a, b) => S.c[a][1] - S.c[b][1] || S.c[a][0] - S.c[b][0]).slice(0, 20);
+    if (due.length) steps.push({ type: "quiz", title: "先看看老朋友", items: due, review: true });
+  }
+  for (let g = 0; g < fresh.length; g += 6) {
+    const grp = fresh.slice(g, g + 6);
+    steps.push({ type: "cards", title: "认识新字", items: grp });
+    steps.push({ type: "quiz", title: "小测验", items: grp });
+  }
+  steps.push({ type: "quiz", title: "今日闯关", items: fresh });
+  show("session"); renderStep();
+}
+function startReview() {
+  const all = learned(); if (!all.length) return;
+  const d = nextDay() - 1;
+  const weak = shuffle(all.slice()).sort((a, b) => (S.c[a] ? S.c[a][0] : 1) - (S.c[b] ? S.c[b][0] : 1)).slice(0, 20);
+  replay = true; curDay = d; earned = 0; si = 0; pool = all;
+  steps = [{ type: "quiz", title: "复习学过的字", items: weak, review: true }];
+  show("session"); renderStep();
+}
+function setBar(frac) { $("#stepBar").style.width = Math.round(100 * (si + frac) / steps.length) + "%"; }
+function renderStep() {
+  const st = steps[si];
+  if (!st) return finish();
+  $("#stepTitle").textContent = st.title;
+  if (st.type === "cards") { ci = 0; renderCard(); }
+  else { q = shuffle(st.items.slice()); qTotal = q.length; missed = new Set(); graded = new Set(); renderQ(); }
+}
+function renderCard() {
+  const st = steps[si], i = st.items[ci], x = CH[i];
+  setBar(ci / st.items.length);
+  $("#stage").innerHTML =
+    '<div class="tian"><span>' + x.c + '</span></div>' +
+    '<p class="py">' + x.p + '</p>' +
+    '<p class="word">' + x.w.replace(x.c, "<b>" + x.c + "</b>") + '</p>' +
+    '<button class="listen" id="hear" aria-label="听读音">' + speakerSVG + '</button>' +
+    '<p class="count">' + (ci + 1) + " / " + st.items.length + '</p>' +
+    '<button class="btn" id="next">' + (ci + 1 < st.items.length ? "记住了，下一个" : "去小测验") + '</button>';
+  $("#hear").onclick = () => say(i);
+  $("#next").onclick = () => { ci++; if (ci >= st.items.length) { si++; renderStep(); } else renderCard(); };
+  say(i);
+}
+function renderQ() {
+  const st = steps[si];
+  if (!q.length) { si++; return renderStep(); }
+  const cur = q[0], x = CH[cur];
+  setBar(1 - q.length / Math.max(qTotal, 1));
+  const others = shuffle(pool.filter(i => i !== cur)).slice(0, 3);
+  const opts = shuffle([cur].concat(others));
+  const stage = $("#stage");
+  stage.innerHTML =
+    '<p class="ask">听一听，是哪个字？</p>' +
+    '<button class="listen" id="hear" aria-label="再听一次">' + speakerSVG + '</button>' +
+    '<p class="py" id="qpy"' + (showPy ? "" : " hidden") + '>' + x.p + '（请爸爸妈妈读）</p>' +
+    '<div class="opts"></div>' +
+    '<p class="count">还剩 ' + q.length + ' 个</p>';
+  $("#hear").onclick = () => say(cur);
+  const box = stage.querySelector(".opts");
+  let locked = false;
+  opts.forEach(i => {
+    const b = document.createElement("button");
+    b.textContent = CH[i].c;
+    b.onclick = () => {
+      if (locked) return;
+      if (i === cur) {
+        locked = true; b.className = "ok";
+        const clean = !missed.has(cur);
+        if (clean) earned++;
+        if (st.review && !graded.has(cur)) { graded.add(cur); grade(cur, clean); }
+        q.shift();
+        if (!clean && !graded.has("r" + cur)) { graded.add("r" + cur); q.push(cur); }
+        setTimeout(renderQ, 650);
+      } else {
+        b.className = "no"; b.disabled = true; missed.add(cur);
+        if (st.review && !graded.has(cur)) { graded.add(cur); grade(cur, false); }
+        say(cur);
+      }
+    };
+    box.appendChild(b);
+  });
+  say(cur);
+}
+function grade(i, ok) {
+  const b = S.c[i] ? S.c[i][0] : 1, nb = ok ? Math.min(5, b + 1) : 1;
+  S.c[i] = [nb, Math.max(curDay, 1) + IV[nb]];
+  save();
+}
+function finish() {
+  const fresh = replay ? [] : dayIdx(curDay);
+  if (!replay) {
+    fresh.forEach(i => { if (!S.c[i]) S.c[i] = [1, curDay + 1]; });
+    S.done[curDay] = today();
+  }
+  S.stars += earned; save();
+  $("#stamp").innerHTML = replay ? "练习<br>完成" : "第" + curDay + "天<br>完成";
+  $("#doneMsg").textContent = "得到 " + earned + " 颗星星！" + (replay ? "" : "现在一共认识 " + learned().length + " 个字。");
+  $("#doneChars").textContent = fresh.map(i => CH[i].c).join("");
+  show("done");
+  speak(replay ? "练习完成，真棒！" : "第" + curDay + "天完成，你真棒！");
+}
+$("#backHome").onclick = () => { renderHome(); show("home"); };
+$("#quit").onclick = () => { try { speechSynthesis.cancel(); } catch (e) {} renderHome(); show("home"); };
+$("#pyToggle").onclick = e => {
+  showPy = !showPy; e.target.setAttribute("aria-pressed", showPy);
+  e.target.textContent = showPy ? "隐藏拼音" : "显示拼音";
+  const p = $("#qpy"); if (p) p.hidden = !showPy;
+};
+if (showPy) { $("#pyToggle").textContent = "隐藏拼音"; $("#pyToggle").setAttribute("aria-pressed", "true"); }
+
+/* ---------- 字库 ---------- */
+function renderLib() {
+  const list = $("#libList"); list.textContent = "";
+  for (let d = 1; d <= 30; d++) {
+    if (!S.done[d]) continue;
+    const wrap = document.createElement("div"); wrap.className = "lday";
+    wrap.innerHTML = "<h2>第 " + d + " 天 · " + THEMES[d - 1] + '</h2><div class="lgrid"></div>';
+    dayIdx(d).forEach(i => {
+      const b = document.createElement("button");
+      b.textContent = CH[i].c;
+      if (S.c[i] && S.c[i][0] <= 1) b.className = "weak";
+      b.onclick = () => { $("#libDetail").innerHTML = "<b>" + CH[i].c + "</b> " + CH[i].p + " · " + CH[i].w; say(i); };
+      wrap.lastChild.appendChild(b);
+    });
+    list.appendChild(wrap);
+  }
+}
+$("#libBack").onclick = () => show("home");
+
+renderHome();
+initCloud();
+</script>
+<script src="../top.js?v=c401fad1" data-c="hero500" data-n="识字小勇士" data-race="0"></script>
+</body>
+</html>

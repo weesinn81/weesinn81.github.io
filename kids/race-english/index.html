@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>独角兽英文赛车</title>
+<meta name="description" content="听故事、拼单词、听写。适合：4 岁到 7 岁。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="独角兽英文赛车">
+<meta property="og:description" content="听故事、拼单词、听写。适合：4 岁到 7 岁。">
+<meta property="og:url" content="https://weesinn81.github.io/kids/race-english/">
+<meta property="og:image" content="https://weesinn81.github.io/kids/media/race-english.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5b4b88">
+<meta name="apple-mobile-web-app-title" content="英文赛车">
+<link rel="icon" type="image/png" href="../media/race-english-icon.png">
+<link rel="apple-touch-icon" href="../media/race-english-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 欢快、温柔、鼓励，不惩罚，像幼儿园里的绘本游戏
+   IDEA: 一条彩虹赛道上的问答关卡，开进正确答案的车道就加速
+   PICTURE: 俯视赛道 + 独角兽驾驶的小赛车，赛道本身就是画面
+   COLOUR and TYPE: 奶油黄底、深紫字、亮粉强调、草地绿；ZCOOL KuaiLe 童趣字
+   LAYOUT: 左侧题目卡与进度，右侧大赛道；窄屏依次叠放 题目-赛道-按钮 */
+:root{color-scheme:light dark;--bg:light-dark(#fff4cf,#1c1538);--ink:light-dark(#35185f,#fbefff);--card:light-dark(#fff,#2b2157);--line:light-dark(#f2d88a,#41357a);--soft:light-dark(#6e5296,#cbbbef);--pink:#ff4f9a;--teal:#14b8a6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;max-width:1140px;margin:0 auto;padding:18px max(3vw,14px) 12px}
+h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:400;text-wrap:balance}
+header p{margin:0;color:var(--soft);flex:1 1 220px}
+.pill{border:0;background:var(--card);border-radius:999px;padding:10px 18px;min-height:48px;box-shadow:0 4px 0 var(--line);display:inline-flex;align-items:center;gap:8px}
+.stage{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;max-width:1140px;margin:0 auto;padding:0 max(3vw,14px) 24px}
+.side{display:flex;flex-direction:column;gap:16px}
+.qcard{background:var(--card);border-radius:28px;padding:16px 16px 18px;box-shadow:0 8px 0 var(--line);text-align:center}
+.qtext{font-size:24px;line-height:1.25;margin:4px 0 10px;font-family:"Andika","ZCOOL KuaiLe",sans-serif;font-weight:700;text-wrap:balance}
+.pic{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;min-height:130px}
+.pic .op{font-size:40px;margin:0 6px}.vt{display:inline-grid;grid-template-columns:repeat(3,1.05em);font-size:54px;line-height:1.15;text-align:center;font-variant-numeric:tabular-nums;margin:2px auto}
+.vt .mk{font-size:24px;line-height:1;height:22px;color:var(--pink)}.vt .bd{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--pink)}.vt .opc{color:var(--soft)}.vt .q{color:var(--pink)}
+.vt .hl{background:light-dark(#ffe1ef,rgba(255,79,154,.25))}.vt .ln{grid-column:1/-1;border-top:4px solid currentColor;margin:4px 0}
+.emo{font-size:84px;line-height:1.15;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.ms{font-family:"Fredoka","ZCOOL KuaiLe",sans-serif;font-weight:600;font-size:44px;line-height:1.15;overflow-wrap:anywhere}.zh{font-size:22px;color:var(--pink)}.num{font-family:"Fredoka",sans-serif;font-size:64px;line-height:1.1}.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:180px;margin:4px auto}.dots i{width:18px;height:18px;border-radius:50%;background:#facc15}.vnote{color:var(--soft);font-size:15px;margin:12px 0 0}.pic{flex-direction:column}.zi{font-family:"Kaiti SC","STKaiti","KaiTi","楷体","Ma Shan Zheng",serif;font-size:96px;line-height:1.1}.kai{font-family:"Kaiti SC","STKaiti","KaiTi","楷体","Ma Shan Zheng",serif}.py{font-family:"Andika",sans-serif;font-size:36px;font-weight:700;color:var(--pink);line-height:1.2}.spk{color:var(--pink);padding:6px}.en{font-family:"Andika",sans-serif;font-weight:700;font-size:44px;line-height:1.15;letter-spacing:.02em}.story{font-family:"Andika",sans-serif;font-size:19px;line-height:1.55;text-align:left;margin:4px 0 0;max-width:34ch}.emo.sm{font-size:48px}.sen{font-family:"Andika",sans-serif;font-size:24px;line-height:1.9;margin:6px 0 0}.sen.big{font-size:34px}.bx{display:inline-flex;gap:4px;vertical-align:bottom}.bx i{font-style:normal;display:inline-grid;place-items:end center;min-width:.9em;height:1.25em;border-bottom:4px solid var(--soft);font-weight:700;color:var(--ink)}.bx i.cur{border-color:var(--pink);background:light-dark(#ffe1ef,rgba(255,79,154,.25));border-radius:6px 6px 0 0}.kj{margin-top:6px;font-size:22px;color:var(--pink)}
+.grp{display:flex;flex-wrap:wrap;justify-content:center;max-width:120px}.gone{position:relative;opacity:.3}.gone::after{content:'';position:absolute;left:10%;right:10%;top:50%;height:4px;background:#35185f;transform:rotate(-40deg);border-radius:2px}.bk{display:inline-flex;border:3px dashed #f2a7c9;border-radius:14px;padding:3px;margin:2px}.pic .pic{min-height:0}
+.word{font-size:46px;line-height:1.1;padding:8px 18px;border-radius:20px;background:var(--bg)}
+.dot{display:inline-block;width:46px;height:46px;border-radius:50%;margin-left:10px;vertical-align:middle;border:4px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.fig{position:relative;height:min(78vh,660px);min-height:420px;border-radius:28px;overflow:hidden;box-shadow:0 8px 0 var(--line);touch-action:manipulation;background:#7ed957}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.ctrls{display:flex;gap:12px}
+.ctrls button{flex:1;height:76px;border:0;border-radius:24px;background:var(--pink);color:#fff;box-shadow:0 6px 0 #c22d71;display:grid;place-items:center}
+.ctrls button:active{transform:translateY(4px);box-shadow:0 2px 0 #c22d71}
+.track{position:relative;height:64px;background:var(--card);border-radius:32px;box-shadow:0 6px 0 var(--line);padding:0 46px 0 20px;display:flex;align-items:center;justify-content:space-between}
+.track i{width:14px;height:14px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.track i.on{background:#facc15;transform:scale(1.35)}
+.track .flag{position:absolute;right:10px;top:16px;width:30px;height:30px}
+#mk{position:absolute;top:6px;left:4px;width:50px;height:50px;transition:left .8s cubic-bezier(.3,1.4,.5,1)}
+.tips{max-width:1140px;margin:0 auto;padding:8px max(3vw,14px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.tips h2{grid-column:1/-1;margin:8px 0 0;font-size:28px;font-weight:400}
+.tips div{background:var(--card);border-radius:22px;padding:14px 18px;box-shadow:0 5px 0 var(--line)}
+.tips b{font-weight:400;color:var(--pink);font-size:20px}.tips p{margin:4px 0 0;color:var(--soft)}
+.ov{position:fixed;inset:0;background:rgba(36,16,74,.6);display:grid;place-items:center;padding:14px;z-index:9}
+.ov[hidden]{display:none}
+.panel{background:var(--card);border-radius:32px;width:min(100%,600px);max-height:94vh;overflow:auto;padding:22px clamp(16px,4vw,30px) 26px;text-align:center;box-shadow:0 10px 0 var(--line)}
+.panel h2{margin:0 0 4px;font-size:clamp(32px,6vw,44px);font-weight:400;line-height:1.1}
+.panel h3{margin:16px 0 8px;font-size:20px;font-weight:400;color:var(--soft)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.opt{border:3px solid var(--line);background:var(--bg);border-radius:20px;min-height:56px;padding:8px 16px;font-size:20px}
+.opt[aria-pressed=true]{border-color:var(--pink);background:var(--pink);color:#fff}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.modes .opt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px}
+.modes small{font-size:14px;opacity:.8}
+.sw{width:56px;height:56px;border-radius:50%;border:4px solid var(--card);box-shadow:0 0 0 3px var(--line)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 5px var(--pink)}
+.go{margin-top:20px;border:0;background:var(--teal);color:#fff;font-size:30px;border-radius:26px;padding:12px 48px;min-height:68px;box-shadow:0 6px 0 #0c7d71}
+.go.alt{background:var(--card);color:var(--ink);box-shadow:0 6px 0 var(--line);border:3px solid var(--line);font-size:22px;padding:10px 28px}
+#pv{width:120px;height:150px;display:block;margin:6px auto 0}
+.stars{font-size:0;margin:10px 0}.stars svg{width:36px;height:36px}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.side{display:contents}.qcard{order:1}.fig{order:2;height:56vh;min-height:340px}.ctrls{order:3}.track{order:4}.qtext{font-size:22px;margin:0 0 4px}.pic{min-height:70px}.qcard{padding:10px 12px 12px}.word{font-size:34px}.emo{font-size:64px}.en{font-size:36px}.story{font-size:17px}.sen{font-size:21px}.vt{font-size:40px}#again{margin-top:6px!important;min-height:40px}header{padding-top:12px;gap:10px}header p{display:none}h1{font-size:24px;flex:1;white-space:nowrap}.pill{padding:8px 14px}.ctrls button{height:64px}}
+@media(prefers-reduced-motion:reduce){#mk{transition:none}}
+</style></head><body>
+<header>
+  <h1>独角兽英文赛车</h1>
+  <p>Read, spell and listen! 读故事、拼单词、听写：开进正确答案的车道，独角兽就喷彩虹加速！</p>
+  <button class="pill" id="snd" aria-pressed="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="wave" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>声音：开</span></button>
+  <button class="pill" id="menu">换游戏</button>
+</header>
+<main class="stage">
+  <div class="side">
+    <section class="qcard" aria-live="polite">
+      <div class="qtext" id="qt">准备出发！</div>
+      <div class="pic" id="pic"></div>
+      <button class="pill" id="again" style="margin-top:10px">再听一遍</button>
+    </section>
+    <div class="ctrls">
+      <button id="L" aria-label="往左开"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M26 6L10 20l16 14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="Rt" aria-label="往右开"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M14 6l16 14-16 14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="track" aria-label="比赛进度"><span id="dots" style="display:contents"></span>
+      <svg class="flag" viewBox="0 0 30 30"><path d="M5 3v26" stroke="#6e5296" stroke-width="3"/><path d="M6 4h20l-5 6 5 6H6z" fill="#ff4f9a"/></svg>
+      <svg id="mk" viewBox="0 0 100 100"></svg>
+    </div>
+  </div>
+  <div class="fig" id="fig"><canvas id="cv" role="img" aria-label="赛道：点一点车道，独角兽赛车就开过去"></canvas></div>
+</main>
+<section class="tips">
+  <h2>给爸爸妈妈的小贴士</h2>
+  <div><b>读故事（理解）</b><p>听故事、读故事，再回答 2–4 个问题。4–5 岁是两三句的短故事，用图片作答；6–7 岁是四五句的故事，要回答“什么时候、为什么、心情怎样”这类理解题。</p></div>
+  <div><b>故事拼字 · 听写</b><p>拼字题给出带图的句子，听写题只有声音（4–5 岁有图片提示），孩子一个字母一个字母拼出来，拼完会读一遍拼法。词汇按年龄从 cat、dog 加到 rabbit、pencil，7 岁的听写还有 said、they、friend 这类常见词。拼字母时答案卡开得比平时快一些。</p></div>
+  <div><b>拼读和押韵</b><p>4–5 岁找单词的第一个字母；6–7 岁找中间的元音（c_t），分辨 sh / ch / th / wh。押韵题 4–5 岁用图片作答，题目会把三个选项按车道顺序读出来。6 岁起的错误字母会故意放容易混的 b / d、p / q、m / n。</p></div>
+  <div><b>关于发音</b><p>英文用设备自带的英语语音朗读，优先选英式发音；拼写也按英式，比如 colour、favourite、Mum。</p></div>
+  <div><b>不怕犯错</b><p>车速分很慢、慢、正常三档，默认“慢”。答错不扣分，同一步换个顺序再来，孩子可以放心尝试。</p></div>
+  <div><b>怎么玩</b><p>直接点答案所在的车道，或按左右按钮、键盘方向键。建议打开声音，题目会读出来。</p></div>
+</section>
+
+<div class="ov" id="start">
+  <div class="panel">
+    <h2>选好就出发！</h2>
+    <canvas id="pv" width="240" height="300" aria-hidden="true"></canvas>
+    <h3>小朋友几岁啦？</h3>
+    <div class="row" id="lvs"></div>
+    <h3>车速</h3>
+    <div class="row" id="spds"></div>
+    <h3>今天玩什么？</h3>
+    <div class="modes" id="modes"></div>
+    <h3>选一辆赛车</h3>
+    <div class="row" id="cars"></div>
+    <button class="go" id="go">出发！</button>
+  </div>
+</div>
+<div class="ov" id="end" hidden>
+  <div class="panel">
+    <h2 id="endT">冲过终点啦！</h2>
+    <div class="stars" id="endS"></div>
+    <p id="endP" style="font-size:20px;margin:0"></p>
+    <div class="row"><button class="go" id="re">再玩一次</button><button class="go alt" id="chg">换个游戏</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const GOAL=12;
+const COLORS=[['红色','#ef4444'],['黄色','#facc15'],['蓝色','#3b82f6'],['绿色','#22c55e'],['紫色','#a855f7'],['橙色','#fb923c'],['粉色','#f472b6']];
+const STAR=(()=>{let d='';for(let i=0;i<10;i++){const r=i%2?19:44,a=-Math.PI/2+i*Math.PI/5;d+=(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(54+r*Math.sin(a)).toFixed(1)}return d+'Z'})();
+const SH={circle:['圆形','M50 10A40 40 0 1 1 49.9 10Z'],square:['正方形','M14 14H86V86H14Z'],triangle:['三角形','M50 8L92 86H8Z'],star:['五角星',STAR],heart:['爱心','M50 88C18 66 4 46 12 28C20 10 42 10 50 28C58 10 80 10 88 28C96 46 82 66 50 88Z']};
+const P2={};for(const k in SH)P2[k]=new Path2D(SH[k][1]);
+const APPLE='M50 30C30 16 10 30 12 56C14 82 34 94 50 86C66 94 86 82 88 56C90 30 70 16 50 30Z';
+const ITEMS={apple:'苹果',star:'星星',balloon:'气球'};
+const MODES={story:['读故事 Story','听故事，回答问题'],spell:['故事拼字 Spell','看句子，拼出缺的词'],dict:['听写 Dictation','听单词，逐个字母拼'],phonics:['拼读 Phonics','首字母 · 元音 · sh / ch'],rhyme:['押韵 Rhymes','cat – hat'],mix:['大挑战','全部混在一起']};
+const ENDMSG={story:'Great reader! 故事小达人！',spell:'Super speller! 拼字小能手！',dict:'Well done! 听写真棒！',phonics:'Phonics star! 拼读小明星！',rhyme:'Rhyme time! 押韵难不倒你！',mix:'Champion! 英文小赛车手！'};
+const CARS=['#ff4f9a','#38bdf8','#facc15','#a855f7'];
+const RAIN=['#ff5f8f','#ffb347','#ffe066','#6ee7b7','#7cc4ff','#c08cff'];
+const UNI=`<path d="M50 4L59 36H41Z" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/><path d="M45 18l10-3M44 26l12-3" stroke="#f59e0b" stroke-width="2"/>${RAIN.map((c,i)=>`<circle cx="${22+i*3}" cy="${44+i*8}" r="11" fill="${c}"/>`).join('')}<path d="M30 40L26 22L42 34Z M70 40L74 22L58 34Z" fill="#fff" stroke="#e9d5ff" stroke-width="3"/><circle cx="52" cy="62" r="30" fill="#fff" stroke="#e9d5ff" stroke-width="3"/><circle cx="41" cy="58" r="5" fill="#35185f"/><circle cx="63" cy="58" r="5" fill="#35185f"/><circle cx="43" cy="56" r="1.8" fill="#fff"/><circle cx="65" cy="56" r="1.8" fill="#fff"/><ellipse cx="34" cy="70" rx="6" ry="4" fill="#fbcfe8"/><ellipse cx="70" cy="70" rx="6" ry="4" fill="#fbcfe8"/><path d="M45 74q7 6 14 0" stroke="#35185f" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+$('#mk').innerHTML=UNI;
+
+let S={age:5,spd:10,mode:'story',car:CARS[0],sound:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem('uniEnglish')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('uniEnglish',JSON.stringify(S))}catch(e){}};
+
+function icon(k,s,col){
+  const o=`<svg viewBox="0 0 100 100" width="${s}" height="${s}">`;
+  if(k==='apple')return o+`<path d="${APPLE}" fill="#ef4444"/><path d="M50 30Q51 16 60 9" stroke="#7c4a1e" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M55 22Q70 6 84 16Q70 30 55 22Z" fill="#22c55e"/><ellipse cx="33" cy="50" rx="7" ry="12" fill="#fff" opacity=".5"/></svg>`;
+  if(k==='star')return o+`<path d="${STAR}" fill="#facc15" stroke="#f59e0b" stroke-width="4" stroke-linejoin="round"/></svg>`;
+  if(k==='balloon')return o+`<path d="M50 74Q44 86 54 98" stroke="#94a3b8" stroke-width="3" fill="none"/><ellipse cx="50" cy="38" rx="28" ry="33" fill="${col}"/><path d="M45 72h10l-5 6z" fill="${col}"/><ellipse cx="40" cy="26" rx="6" ry="10" fill="#fff" opacity=".5"/></svg>`;
+  return o+`<path d="${SH[k][1]}" fill="${col}" stroke-linejoin="round"/></svg>`;
+}
+const HEX={red:'#ef4444',blue:'#3b82f6',green:'#22c55e',yellow:'#facc15',purple:'#a855f7',pink:'#f472b6',brown:'#92400e',white:'#ffffff',black:'#1f2937'};
+/* 单词, 图, 中文, 句子 */
+const W1=[['cat','🐱','猫','The ___ says meow.'],['dog','🐶','狗','The ___ can run fast.'],['pig','🐷','猪','The pink ___ likes mud.'],['hen','🐔','母鸡','The ___ lays an egg.'],
+ ['fox','🦊','狐狸','The red ___ has a long tail.'],['bus','🚌','巴士','We go to school by ___.'],['sun','☀️','太阳','The ___ is hot.'],['bed','🛏️','床','I sleep in my ___.'],
+ ['cup','🥤','杯子','I drink from a ___.'],['hat','🎩','帽子','Dad has a big ___.'],['egg','🥚','蛋','The hen lays an ___.'],['bag','👜','包','My books are in my ___.'],
+ ['box','📦','盒子','The toy is in the ___.'],['ant','🐜','蚂蚁','An ___ is very small.'],['bee','🐝','蜜蜂','The ___ says buzz.'],['cow','🐮','奶牛','The ___ gives us milk.'],['car','🚗','汽车','Mum drives a ___.']];
+const W2=[['fish','🐟','鱼','A ___ swims in the sea.'],['frog','🐸','青蛙','The green ___ can jump.'],['duck','🦆','鸭子','The ___ says quack.'],['cake','🍰','蛋糕','I eat ___ on my birthday.'],
+ ['bird','🐦','鸟','The ___ can fly.'],['tree','🌳','树','The monkey is up in the ___.'],['star','⭐','星星','A ___ shines at night.'],['moon','🌙','月亮','The ___ is out at night.'],
+ ['ball','⚽','球','Kick the ___!'],['book','📚','书','I read a ___.'],['milk','🥛','牛奶','The cow gives us ___.'],['rain','🌧️','雨','Take an umbrella. It may ___.'],
+ ['ship','🚢','船','A big ___ sails on the sea.'],['lion','🦁','狮子','The ___ is the king of the jungle.'],['bear','🐻','熊','The brown ___ likes honey.']];
+const W3=[['apple','🍎','苹果','An ___ is red and sweet.'],['horse','🐴','马','I can ride a ___.'],['train','🚆','火车','The ___ goes choo choo.'],['shell','🐚','贝壳','I found a ___ on the beach.'],
+ ['sheep','🐑','绵羊','The ___ says baa.'],['chick','🐤','小鸡','A baby hen is a ___.'],['house','🏠','房子','We live in a big ___.'],['plane','✈️','飞机','The ___ flies in the sky.'],
+ ['snake','🐍','蛇','A ___ has no legs.'],['tiger','🐯','老虎','A ___ has stripes.'],['zebra','🦓','斑马','A ___ is black and white.'],['mouse','🐭','老鼠','The ___ likes cheese.'],
+ ['bread','🍞','面包','I eat ___ with jam.'],['rabbit','🐰','兔子','The ___ has long ears.'],['monkey','🐵','猴子','The ___ eats bananas.'],['flower','🌸','花','A ___ smells nice.'],
+ ['banana','🍌','香蕉','A ___ is long and yellow.'],['pencil','✏️','铅笔','I write with a ___.'],['turtle','🐢','乌龟','A ___ walks slowly.'],['rocket','🚀','火箭','The ___ goes up to the moon.']];
+const SIGHT=[['said','','说（过去式）','Mum ___ hello.'],['they','','他们','___ are my friends.'],['was','','是（过去式）','It ___ hot today.'],['come','','来','___ here, please.'],
+ ['where','','哪里','___ is my bag?'],['what','','什么','___ is your name?'],['friend','','朋友','Ali is my ___.'],['school','','学校','I go to ___.'],['here','','这里','___ is my book.']];
+const words=dict=>({4:W1,5:W1.concat(W2),6:W2.concat(W3),7:W3.concat(dict?SIGHT:[])})[S.age]||W1;
+/* 故事：图, 文, 问题[问, 答, 错误选项, 类型] */
+const ST1=[['🐱🛏️','I see a cat. The cat is on the bed.',[['What do I see?','🐱',['🐶','🐷'],'emo'],['Where is the cat?','🛏️',['🚗','🌳'],'emo']]],
+ ['👦⚽🐶','Sam has a red ball. He kicks the ball to his dog.',[['What does Sam have?','⚽',['📚','🍎'],'emo'],['What colour is the ball?','red',['blue','green'],'col'],['Who gets the ball?','🐶',['🐱','🐦'],'emo']]],
+ ['☀️🍦','It is hot. The sun is big. Mia has an ice cream.',[['What is big?','☀️',['🌙','⭐'],'emo'],['What does Mia have?','🍦',['🍰','🍎'],'emo']]],
+ ['🐸🐛','A frog is in the pond. It sees a bug. Jump! The frog eats the bug.',[['Who is in the pond?','🐸',['🐮','🐱'],'emo'],['What does the frog eat?','🐛',['🍌','🍰'],'emo']]],
+ ['👦🍎👩','Ben has three apples. He gives one apple to Mum.',[['How many apples does Ben have?',3,[2,4],'num'],['Who gets an apple?','👩',['👴','👶'],'emo']]],
+ ['🌙🦉','It is night. The moon is out. The owl says hoo hoo.',[['What is out?','🌙',['☀️','🌈'],'emo'],['Who says hoo hoo?','🦉',['🐶','🐮'],'emo']]],
+ ['👧👜📚','Lily has a pink bag. In the bag, there is a book.',[['What colour is the bag?','pink',['blue','green'],'col'],['What is in the bag?','📚',['⚽','🍌'],'emo']]],
+ ['🚌🏫','The bus is yellow. The kids get on the bus. They go to school.',[['What colour is the bus?','yellow',['red','purple'],'col'],['Where do they go?','🏫',['🏠','🏖️'],'emo']]],
+ ['🐔🥚','The hen has two eggs. One egg cracks. Out comes a chick!',[['How many eggs are there?',2,[1,3],'num'],['What comes out?','🐤',['🐶','🐟'],'emo']]],
+ ['🌧️☂️','It is raining. Dad has a blue umbrella. Splash! Ali jumps in the water.',[['What is the weather?','🌧️',['☀️','❄️'],'emo'],['What colour is the umbrella?','blue',['red','yellow'],'col']]]];
+const ST2=[['🌳☁️👦','Tom and his dad went to the park on Sunday. They took a big red kite. The wind was strong, so the kite flew high in the sky. Tom was very happy.',
+   [['When did they go to the park?','Sunday',['Monday','Friday']],['What did they take?','a kite',['a ball','a bike']],['Why did the kite fly high?','the wind',['the rain','the sun']],['How did Tom feel?','happy',['sad','angry']]]],
+ ['🐶👧','Amy has a little brown puppy called Max. Every morning, Max wakes Amy up. He licks her face! Then they eat breakfast together.',
+   [["What is the puppy's name?",'Max',['Amy','Sam']],['What colour is Max?','brown',['white','black'],'col'],['What does Max lick?',"Amy's face",['a bone','his paw']]]],
+ ['🌧️🖍️🌈','It was raining, so Leo could not play outside. He got paper and crayons and drew a big rainbow. Then the rain stopped, and a real rainbow came out!',
+   [['Why did Leo stay inside?','it was raining',['he was sick','it was night']],['What did Leo draw?','a rainbow',['a car','a cat']],['What did Leo draw with?','crayons',['paint','pencils']]]],
+ ['🎂👵','Grandma baked a cake for Nina\'s birthday. The cake had seven candles. Nina made a wish and blew them out. Then everyone sang a song.',
+   [['Who baked the cake?','Grandma',['Mum','Nina']],['How many candles were there?',7,[6,8],'num'],['What did everyone do?','sang a song',['went to sleep','went swimming']]]],
+ ['🐢🐦🌊','A little turtle wanted to see the sea. He walked slowly for three days. A kind bird showed him the way. At last, he swam in the big blue sea.',
+   [['What did the turtle want to see?','the sea',['the moon','a tree']],['How did he walk?','slowly',['quickly','sadly']],['Who helped him?','a bird',['a fish','a cat']],['How many days did he walk?',3,[2,5],'num']]],
+ ['📦🚗','Kai found a small box under his bed. He opened it slowly. Inside, there was an old toy car. It was Dad\'s toy when he was a little boy!',
+   [['Where was the box?','under the bed',['in the car','at school']],['What was inside?','a toy car',['a book','a cake']],['Whose toy was it?',"Dad's",["Mum's","Kai's"]]]],
+ ['🛒🥭🐟','On Saturday, Mei and her mum went to the market. They bought fish, carrots and mangoes. Mei carried the mangoes because they are her favourite fruit.',
+   [['When did they go?','Saturday',['Sunday','Monday']],['Where did they go?','the market',['the zoo','the beach']],["What is Mei's favourite fruit?",'mangoes',['apples','bananas']]]],
+ ['🐜🍞','An ant found a big piece of bread. It was too heavy for one ant, so the ant called its friends. Together, they carried the bread home.',
+   [['What did the ant find?','bread',['cheese','a leaf']],['Why did it call its friends?','too heavy',['too hot','too small']],['Where did they take the bread?','home',['to school','to the sea']]]]];
+const DIG=[['sh','ship','🚢'],['sh','shell','🐚'],['sh','sheep','🐑'],['sh','shoe','👟'],['ch','chick','🐤'],['ch','cheese','🧀'],['ch','cherry','🍒'],['th','thumb','👍'],['wh','whale','🐳']];
+const CVC=['cat','dog','pig','hen','fox','bus','sun','bed','cup','hat','bag','box'];
+const RH=[[['cat','🐱'],['hat','🎩'],['bat','🦇']],[['dog','🐶'],['frog','🐸']],[['cake','🍰'],['snake','🐍']],[['bee','🐝'],['tree','🌳']],[['car','🚗'],['star','⭐']],
+ [['moon','🌙'],['spoon','🥄']],[['king','🤴'],['ring','💍']],[['hen','🐔'],['ten','🔟'],['pen','🖊️']],[['fox','🦊'],['box','📦'],['socks','🧦']],[['house','🏠'],['mouse','🐭']],
+ [['goat','🐐'],['boat','⛵'],['coat','🧥']],[['bear','🐻'],['pear','🍐']],[['rain','🌧️'],['train','🚆']],[['fish','🐟'],['dish','🍽️']]];
+const CONFL={b:'dpq',d:'bpq',p:'qbd',q:'pg',m:'nw',n:'mhu',u:'nv',a:'eou',e:'aio',i:'eyl',o:'aue',c:'ksa',k:'ch',s:'cz',g:'jq',j:'gy',v:'wf',w:'vm',f:'vt',h:'nk',t:'fl',l:'it',r:'wn',y:'iv',z:'sx',x:'zk'};
+const fin=(opts,id)=>({opts,right:opts.find(o=>o.id===id)});
+const emo=e=>`<div class="emo">${e}</div>`,enw=t=>`<div class="en">${t}</div>`,zhw=t=>`<div class="zh">${t}</div>`;
+const SPK='<div class="spk"><svg viewBox="0 0 24 24" width="64" height="64"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div>';
+function letOpts(c){const n=S.age>=6?2:S.age===5?1:0,out=[];for(const x of shuf([...(CONFL[c]||'')]))if(out.length<n&&x!==c)out.push(x);
+  while(out.length<2){const x='abcdefghijklmnopqrstuvwxyz'[R(0,25)];if(x!==c&&!out.includes(x))out.push(x)}return fin(shuf([c,...out].map(x=>({k:'let',t:x,id:x}))),c)}
+const opt=(v,k)=>k==='emo'?{k,t:v,id:v}:k==='col'?{k,c:HEX[v],id:v}:k==='num'?{k,v,id:v}:{k:'txt',t:v,id:v};
+const boxes=(L,k)=>`<span class="bx">${L.map((c,i)=>`<i class="${i===k?'cur':''}">${i<k?c:''}</i>`).join('')}</span>`;
+function spellQ(w,dict){const L=[...w[0]],n=L.length,sent=w[3].replace('___',w[0]),pic=w[1]&&(!dict||S.age<=5);
+  const steps=L.map((c,i)=>({text:i?`Next letter 下一个字母（${i+1}/${n}）`:dict?'Dictation 听写：拼出你听到的词':'Fill in the word 拼出缺的词',
+    say:i?null:dict?[[w[0]],[sent],[`Spell ${w[0]}.`]]:[[sent],[`Spell ${w[0]}.`]],after:c,fast:true,...letOpts(c)}));
+  return{steps,story:dict?[[w[0]],[sent]]:[[sent]],view:k=>(pic?emo(w[1]):dict?SPK:'')+(dict?`<div class="sen big">${boxes(L,k)}</div>`:`<p class="sen">${w[3].replace('___',boxes(L,k))}</p>`)+(k>=n?enw(w[0])+zhw(w[2]):''),
+    done:`${w[0]}. ${L.join(', ')}. ${w[0]}!`}}
+let lastStory=-1;
+function story(){const P=S.age>=6?ST2:ST1;let i;do i=R(0,P.length-1);while(i===lastStory&&P.length>1);lastStory=i;const[sc,tx,qs]=P[i];
+  const steps=qs.map((x,j)=>{const k=x[3]||'txt';return{text:x[0],say:j?[[x[0]]]:[[tx],[x[0]]],after:k==='emo'?'':String(x[1]),...fin(shuf([x[1],...x[2]].map(v=>opt(v,k))),x[1])}});
+  return{steps,story:[[tx]],view:k=>`<div class="emo sm">${sc}</div><p class="story">${tx}</p>`+(k>=steps.length?zhw('The end! 故事读完啦'):''),done:`${steps[steps.length-1].after} The end!`}}
+function phonics(){
+  if(S.age<=5){const w=pick(words()),c=w[0][0];
+    return{steps:[{text:'What sound does it start with? 第一个字母是？',say:[[w[0]],[`What sound does ${w[0]} start with?`]],...letOpts(c)}],
+      view:k=>emo(w[1])+enw((k?c:'?')+w[0].slice(1))+(k?zhw(w[2]):''),done:`${w[0]} starts with ${c}.`}}
+  if(Math.random()<.5){const w=pick(CVC),v=w[1],ws=shuf([...'aeiou'].filter(x=>x!==v)).slice(0,2),it=W1.find(x=>x[0]===w);
+    return{steps:[{text:'Which vowel is in the middle? 中间是哪个元音？',say:[[w],['Which vowel is in the middle?']],...fin(shuf([v,...ws].map(x=>({k:'let',t:x,id:x}))),v)}],
+      view:k=>emo(it[1])+enw(w[0]+(k?v:'?')+w[2]),done:`${w}. ${w[0]}, ${v}, ${w[2]}. ${w}!`}}
+  const it=pick(DIG),ws=shuf(['sh','ch','th','wh'].filter(x=>x!==it[0])).slice(0,2);
+  return{steps:[{text:'Which sound does it start with? 开头是哪个音？',say:[[it[1]],[`Which sound does ${it[1]} start with?`]],...fin(shuf([it[0],...ws].map(x=>({k:'let',t:x,id:x}))),it[0])}],
+    view:k=>emo(it[2])+enw((k?it[0]:'??')+it[1].slice(2)),done:`${it[1]} starts with ${it[0]}.`}}
+function rhyme(){const sets=shuf(RH.slice()),[t,a]=shuf(sets[0].slice()),d=[pick(sets[1]),pick(sets[2])],small=S.age<=5,k=small?'emo':'txt';
+  const opts=shuf([a,...d].map(x=>({...opt(small?x[1]:x[0],k),id:x[0],nm:x[0]})));
+  return{steps:[{text:`Which one rhymes with “${t[0]}”? 哪个和它押韵？`,say:[[`Which one rhymes with ${t[0]}?`]].concat(small?[[opts.map(o=>o.nm).join('... ')]]:[]),...fin(opts,a[0])}],
+    view:k2=>emo(t[1])+enw(t[0])+(k2?zhw(`${t[0]} – ${a[0]}`):''),done:`${t[0]}, ${a[0]}!`}}
+function gen(t){if(t==='mix')t=pick(['story','spell','dict','phonics','rhyme']);
+  if(t==='spell')return spellQ(pick(words(false)),false);if(t==='dict')return spellQ(pick(words(true)),true);
+  return{story,phonics,rhyme}[t]()}
+
+/* sound */
+let AC=null;
+function tone(f,t0,d,type='sine',v=.18){if(!AC||!S.sound)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t0+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d)}
+const ding=()=>{tone(660,0,.25);tone(880,.1,.25);tone(1180,.2,.4)};
+const boop=()=>{tone(260,0,.22,'triangle');tone(200,.12,.3,'triangle')};
+let ENV=null;
+function pickV(){try{const vs=speechSynthesis.getVoices();ENV=vs.find(v=>/^en[-_]GB/i.test(v.lang))||vs.find(v=>/^en[-_](AU|US)/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+pickV();try{speechSynthesis.addEventListener('voiceschanged',pickV)}catch(e){}
+function say(x){if(!S.sound||!x)return;const parts=typeof x==='string'?[[x]]:x;
+  try{speechSynthesis.cancel();for(const[t,l]of parts){if(!t)continue;const u=new SpeechSynthesisUtterance(t);
+    if(l==='zh'){u.lang='zh-CN';u.rate=.9}else{if(ENV)u.voice=ENV;u.lang=ENV?ENV.lang:'en-GB';u.rate=.78}u.pitch=1.1;speechSynthesis.speak(u)}}catch(e){}}
+
+/* canvas */
+const cv=$('#cv'),cx=cv.getContext('2d'),fig=$('#fig');let W=300,H=400;
+const figRO=new ResizeObserver(()=>{const r=fig.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)});figRO.observe(fig);
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+const G={run:false,lane:1,carX:null,gate:null,old:null,q:null,score:0,scroll:0,boost:0,shake:0,parts:[],wait:0,finish:null,retry:false,tries:0,t:0};
+const deco=Array.from({length:16},(_,i)=>({side:i%2,y:Math.random()*1.2-.1,x:Math.random(),k:pick(['tree','tree','flower','flower','bush'])}));
+function geo(){const roadW=Math.min(W*.86,540),roadL=(W-roadW)/2,laneW=roadW/3,carW=laneW*.46,carH=carW*1.5,cw=laneW*.8,ch=Math.min(cw*.85,H*.17);
+  return{roadW,roadL,laneW,carW,carH,carY:H-carH*.75-14,cw,ch}}
+const laneX=(g,i)=>g.roadL+g.laneW*(i+.5);
+
+function drawCar(c,x,y,w,col){
+  const h=w*1.5,r=w*.27,hy=y+h*.1;c.save();
+  c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(x+4,y+8,w*.56,h*.54,0,0,7);c.fill();
+  c.fillStyle='#2b2240';for(const sx of[-1,1])for(const sy of[-1,1]){rr(c,x+sx*w*.47-w*.13,y+sy*h*.3-h*.12,w*.26,h*.24,w*.06);c.fill()}
+  c.fillStyle=col;rr(c,x-w*.45,y-h*.5,w*.9,h,w*.32);c.fill();
+  c.fillStyle='rgba(255,255,255,.35)';rr(c,x-w*.36,y-h*.46,w*.18,h*.5,w*.09);c.fill();
+  c.fillStyle='#2b2240';rr(c,x-w*.56,y+h*.42,w*1.12,h*.1,w*.05);c.fill();
+  c.fillStyle='#fff7b0';for(const sx of[-1,1]){c.beginPath();c.arc(x+sx*w*.27,y-h*.41,w*.075,0,7);c.fill()}
+  RAIN.forEach((cl,i)=>{const a=Math.PI*(.12+i*.15);c.fillStyle=cl;c.beginPath();c.arc(x+Math.cos(a)*r*1.05,hy+Math.sin(a)*r*.95,r*.42,0,7);c.fill()});
+  c.fillStyle='#fff';c.strokeStyle='#e9d5ff';c.lineWidth=2;
+  for(const sx of[-1,1]){c.beginPath();c.moveTo(x+sx*r*.35,hy-r*.8);c.lineTo(x+sx*r*.95,hy-r*1.25);c.lineTo(x+sx*r*.85,hy-r*.4);c.closePath();c.fill();c.stroke()}
+  c.beginPath();c.arc(x,hy,r,0,7);c.fill();c.stroke();
+  c.fillStyle='#fbbf24';c.strokeStyle='#f59e0b';c.beginPath();c.moveTo(x-r*.24,hy-r*.8);c.lineTo(x+r*.24,hy-r*.8);c.lineTo(x,hy-r*2.1);c.closePath();c.fill();c.stroke();
+  c.fillStyle='#35185f';for(const sx of[-1,1]){c.beginPath();c.arc(x+sx*r*.38,hy-r*.05,r*.13,0,7);c.fill()}
+  c.fillStyle='#fff';for(const sx of[-1,1]){c.beginPath();c.arc(x+sx*r*.38+r*.04,hy-r*.1,r*.05,0,7);c.fill()}
+  c.fillStyle='#fbcfe8';for(const sx of[-1,1]){c.beginPath();c.ellipse(x+sx*r*.6,hy+r*.3,r*.17,r*.11,0,0,7);c.fill()}
+  c.strokeStyle='#35185f';c.lineWidth=Math.max(1.5,r*.08);c.lineCap='round';c.beginPath();c.arc(x,hy+r*.25,r*.2,.2,Math.PI-.2);c.stroke();
+  c.restore();
+}
+function drawBalloon(x,y,s,col){cx.strokeStyle='#94a3b8';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y+s*.3);cx.quadraticCurveTo(x-s*.08,y+s*.4,x+s*.03,y+s*.5);cx.stroke();
+  cx.fillStyle=col;cx.beginPath();cx.ellipse(x,y-s*.06,s*.3,s*.36,0,0,7);cx.fill();cx.beginPath();cx.moveTo(x-s*.05,y+s*.3);cx.lineTo(x+s*.05,y+s*.3);cx.lineTo(x,y+s*.36);cx.fill();
+  cx.fillStyle='rgba(255,255,255,.5)';cx.beginPath();cx.ellipse(x-s*.1,y-s*.18,s*.06,s*.1,0,0,7);cx.fill()}
+function drawGate(g,gt,fade){
+  const LC=['#ff8fc7','#7cc4ff','#ffd66b'];
+  gt.opts.forEach((o,i)=>{
+    const wob=gt.wrong===i?Math.sin(G.t*30)*Math.max(0,1-(G.t-gt.wt)*1.5)*6:0,x=laneX(g,i)+wob,y=gt.y,s=Math.min(g.cw,g.ch)*.78;
+    cx.save();cx.globalAlpha=fade?.45:1;
+    cx.fillStyle='rgba(0,0,0,.18)';rr(cx,x-g.cw/2+3,y-g.ch/2+6,g.cw,g.ch,18);cx.fill();
+    cx.fillStyle='#fff';cx.strokeStyle=LC[i];cx.lineWidth=6;rr(cx,x-g.cw/2,y-g.ch/2,g.cw,g.ch,18);cx.fill();cx.stroke();
+    if(o.k==='num'){cx.fillStyle='#35185f';cx.font=`${s*([.9,.62,.46][String(o.v).length-1]||.4)}px "ZCOOL KuaiLe",sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(o.v,x,y+s*.05)}
+    else if(o.k==='col'){drawBalloon(x,y,s,o.c);if(o.c==='#ffffff'){cx.strokeStyle='#cbd5e1';cx.lineWidth=2;cx.beginPath();cx.ellipse(x,y-s*.06,s*.3,s*.36,0,0,7);cx.stroke()}}
+    else if(o.k==='txt')fitText(o.t,x,y,g.cw,g.ch,'"Andika",sans-serif');
+    else if(o.k==='let'){cx.fillStyle='#35185f';cx.textAlign='center';cx.textBaseline='middle';cx.font=`700 ${s*(o.t.length>1?.62:.8)}px "Andika",sans-serif`;cx.fillText(o.t,x,y)}
+    else if(o.k==='emo'){cx.textAlign='center';cx.textBaseline='middle';cx.font=`${s*.78}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;cx.fillText(o.t,x,y+s*.04)}
+    else{cx.save();cx.translate(x-s/2,y-s/2);cx.scale(s/100,s/100);cx.fillStyle=o.c;cx.fill(P2[o.s]);cx.restore()}
+    cx.restore()})
+}
+function fitText(t,x,y,w,h,fam){cx.fillStyle='#35185f';cx.textAlign='center';cx.textBaseline='middle';
+  cx.font=`100px ${fam}`;let lines=[t];const sp=[...t].map((c,i)=>c===' '?i:-1).filter(i=>i>0);
+  if(sp.length&&cx.measureText(t).width/100*h*.4>w*.86){const i=sp.reduce((a,b)=>Math.abs(b-t.length/2)<Math.abs(a-t.length/2)?b:a);lines=[t.slice(0,i),t.slice(i+1)]}
+  const lw=Math.max(...lines.map(l=>cx.measureText(l).width)),f=Math.min(h*(lines.length>1?.34:.42),100*w*.86/lw);
+  cx.font=`${f}px ${fam}`;lines.forEach((l,i)=>cx.fillText(l,x,y+(i-(lines.length-1)/2)*f*1.1))}
+function burst(x,y,n=28){for(let i=0;i<n;i++){const a=Math.random()*7,v=120+Math.random()*260;G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,l:1,c:pick(RAIN),s:4+Math.random()*6})}}
+function confetti(){for(let i=0;i<140;i++)G.parts.push({x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*80,vy:80+Math.random()*160,l:2.5,c:pick(RAIN.concat(['#fff'])),s:5+Math.random()*6,sq:1})}
+
+function update(dt,g){
+  G.t+=dt;const st0=G.q&&G.q.steps[G.si],T=(S.spd||10)*(st0&&st0.fast?.6:1),v=(g.carY+g.ch)/T,sp=v*(G.boost>0?1.7:1)*(G.run?1:.35);
+  G.scroll=(G.scroll+sp*dt)%720;
+  for(const d of deco){d.y+=sp*dt/H;if(d.y>1.15){d.y=-.12;d.x=Math.random();d.k=pick(['tree','tree','flower','flower','bush'])}}
+  if(G.carX==null)G.carX=laneX(g,1);
+  G.carX+=(laneX(g,G.lane)-G.carX)*Math.min(1,dt*12);
+  if(G.run){
+    if(G.wait>0){G.wait-=dt;if(G.wait<=0)next(g)}
+    const gt=G.gate;
+    if(gt){gt.y+=sp*dt;if(gt.y>=g.carY-g.carH/2-g.ch/2)resolve(g,gt)}
+    if(G.old){G.old.y+=sp*dt;if(G.old.y>H+g.ch)G.old=null}
+    if(G.finish){G.finish.y+=sp*dt;if(!G.finish.hit&&G.finish.y>=g.carY-g.carH/2){G.finish.hit=1;confetti();ding();say('You did it! Hooray!');setTimeout(endGame,1600)}}
+  }
+  G.boost-=dt;G.shake-=dt;
+  G.parts=G.parts.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;if(!p.sq)p.vy+=300*dt;p.l-=dt*(p.sq?.4:1.2);return p.l>0&&p.y<H+20});
+}
+function resolve(g,gt){
+  G.gate=null;const q=G.q,st=q.steps[G.si];
+  if(G.lane===gt.ans){G.score++;G.boost=1.3;burst(laneX(g,G.lane),gt.y);ding();G.retry=false;G.si++;track();
+    $('#pic').innerHTML=q.view(G.si);const last=G.si>=q.steps.length;
+    const praise=[pick(['Great!','Well done!','Good job!','Yes!','Super!'])];
+    say(last?[praise,[q.done]]:st.fast?[[st.after]]:[praise,[st.after]]);
+    if(G.score>=GOAL&&last)setTimeout(()=>{G.finish={y:-40}},900);else G.wait=last?3.2:st.fast?1:2}
+  else{G.shake=.6;G.tries++;gt.wrong=G.lane;gt.wt=G.t;G.old=gt;boop();say(pick(['Oops! Try again.','Try again!']));G.retry=true;G.wait=2}
+}
+function next(g){
+  if(!G.q||(!G.retry&&G.si>=G.q.steps.length)){G.q=gen(S.mode);G.si=0}
+  const st=G.q.steps[G.si];if(G.retry)shuf(st.opts);
+  G.gate={y:-g.ch,opts:st.opts.slice(),ans:st.opts.indexOf(st.right),wrong:-1};
+  $('#qt').textContent=st.text;$('#pic').innerHTML=G.q.view(G.si);say(st.say);
+}
+function draw(g){
+  const{roadW,roadL,laneW}=g,sc=G.scroll;
+  for(let y=-160+sc%160;y<H;y+=160){cx.fillStyle='#7ed957';cx.fillRect(0,y,W,80);cx.fillStyle='#74cf4e';cx.fillRect(0,y+80,W,80)}
+  if(roadL>26)for(const d of deco){const x=d.side?roadL+roadW+14+d.x*(roadL-28):14+d.x*(roadL-28),y=d.y*H;
+    if(d.k==='tree'){const r=Math.min(26,roadL*.32);cx.fillStyle='rgba(0,0,0,.15)';cx.beginPath();cx.arc(x+5,y+6,r,0,7);cx.fill();cx.fillStyle='#2f9e44';cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.fillStyle='#51cf66';cx.beginPath();cx.arc(x-r*.3,y-r*.3,r*.55,0,7);cx.fill()}
+    else if(d.k==='bush'){cx.fillStyle='#40c057';for(const o of[-8,0,8]){cx.beginPath();cx.arc(x+o,y+Math.abs(o)*.3,9,0,7);cx.fill()}cx.fillStyle='#ff6b9d';cx.beginPath();cx.arc(x+3,y-3,3,0,7);cx.fill()}
+    else{const c=RAIN[Math.floor(d.x*6)];cx.fillStyle=c;for(let i=0;i<5;i++){const a=i*1.256;cx.beginPath();cx.arc(x+Math.cos(a)*6,y+Math.sin(a)*6,5,0,7);cx.fill()}cx.fillStyle='#ffe066';cx.beginPath();cx.arc(x,y,4,0,7);cx.fill()}}
+  cx.fillStyle='#6b5a8e';cx.fillRect(roadL,0,roadW,H);
+  for(let i=-1,y=-30+sc%30;y<H;y+=30,i++){const c=RAIN[((i-Math.floor(sc/30))%6+60)%6];cx.fillStyle=c;cx.fillRect(roadL-10,y,10,30);cx.fillRect(roadL+roadW,y,10,30)}
+  cx.fillStyle='rgba(255,255,255,.75)';for(const k of[1,2])for(let y=-60+sc%60;y<H;y+=60){rr(cx,roadL+laneW*k-4,y,8,32,4);cx.fill()}
+  if(G.finish){const f=G.finish,s=14;for(let r=0;r<2;r++)for(let c=0;c*s<roadW;c++){cx.fillStyle=(r+c)%2?'#fff':'#2b2240';cx.fillRect(roadL+c*s,f.y-s+r*s,Math.min(s,roadW-c*s),s)}
+    RAIN.forEach((c,i)=>{cx.strokeStyle=c;cx.lineWidth=7;cx.beginPath();cx.arc(W/2,f.y,roadW*.5-i*7,Math.PI,0);cx.stroke()})}
+  if(G.old)drawGate(g,G.old,true);
+  if(G.gate)drawGate(g,G.gate,false);
+  const x=G.carX+(G.shake>0?Math.sin(G.t*50)*G.shake*10:0);
+  if(G.boost>0){const tw=g.carW*.84,a=Math.min(1,G.boost);RAIN.forEach((c,i)=>{const gr=cx.createLinearGradient(0,g.carY+g.carH*.4,0,g.carY+g.carH*.4+g.carH*2.2*a);gr.addColorStop(0,c);gr.addColorStop(1,c+'00');cx.fillStyle=gr;cx.fillRect(x-tw/2+i*tw/6,g.carY+g.carH*.4,tw/6+1,g.carH*2.2*a)})}
+  drawCar(cx,x,g.carY,g.carW,S.car);
+  for(const p of G.parts){cx.globalAlpha=Math.min(1,p.l);cx.fillStyle=p.c;if(p.sq)cx.fillRect(p.x,p.y,p.s,p.s*.6);else{cx.beginPath();cx.arc(p.x,p.y,p.s,0,7);cx.fill()}}
+  cx.globalAlpha=1;
+}
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(W>0&&H>0){const g=geo();update(dt,g);draw(g)}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* UI */
+function track(){$('#dots').innerHTML=Array.from({length:GOAL},(_,i)=>`<i class="${i<G.score?'on':''}"></i>`).join('');
+  const t=$('.track');$('#mk').style.left=`${4+(t.clientWidth-90)*Math.min(1,G.score/GOAL)}px`}
+const steer=d=>{if(G.run)G.lane=Math.max(0,Math.min(2,G.lane+d))};
+$('#L').onclick=()=>steer(-1);$('#Rt').onclick=()=>steer(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a'){steer(-1);e.preventDefault()}if(e.key==='ArrowRight'||e.key==='d'){steer(1);e.preventDefault()}});
+cv.addEventListener('pointerdown',e=>{if(!G.run)return;const r=cv.getBoundingClientRect(),g=geo(),x=e.clientX-r.left;G.lane=Math.max(0,Math.min(2,Math.floor((x-g.roadL)/g.laneW)))});
+$('#again').onclick=()=>{const q=G.q,st=q&&q.steps[G.si];if(st)say(G.si===0?st.say:(q.story||[]).concat(st.say||[]))};
+function sndUI(){$('#snd').setAttribute('aria-pressed',S.sound);$('#snd span').textContent='声音：'+(S.sound?'开':'关');$('#wave').style.opacity=S.sound?1:.2}
+$('#snd').onclick=()=>{S.sound=!S.sound;if(!S.sound)try{speechSynthesis.cancel()}catch(e){}save();sndUI()};sndUI();
+
+function opts(){
+  $('#lvs').innerHTML=[4,5,6,7].map(a=>`<button class="opt" data-a="${a}" aria-pressed="${S.age===a}">${a} 岁</button>`).join('');
+  $('#spds').innerHTML=[[14,'很慢'],[10,'慢'],[7,'正常']].map(([v,n])=>`<button class="opt" data-s="${v}" aria-pressed="${S.spd===v}">${n}</button>`).join('');
+  $('#modes').innerHTML=Object.entries(MODES).map(([k,[n,s]])=>`<button class="opt" data-m="${k}" aria-pressed="${S.mode===k}">${n}<small>${s}</small></button>`).join('');
+  $('#cars').innerHTML=CARS.map(c=>`<button class="sw" data-c="${c}" style="background:${c}" aria-label="赛车颜色" aria-pressed="${S.car===c}"></button>`).join('');
+  const p=$('#pv').getContext('2d');p.clearRect(0,0,240,300);drawCar(p,120,170,120,S.car);
+}
+$('#start').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a)S.age=+b.dataset.a;if(b.dataset.s)S.spd=+b.dataset.s;if(b.dataset.m)S.mode=b.dataset.m;if(b.dataset.c)S.car=b.dataset.c;save();opts()});
+function begin(){
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
+  Object.assign(G,{run:true,lane:1,gate:null,old:null,q:null,score:0,boost:0,parts:[],wait:.8,finish:null,retry:false,tries:0,si:0});
+  $('#start').hidden=true;$('#end').hidden=true;$('#qt').textContent='准备出发！';$('#pic').innerHTML='';track();say('Ready? Go!');
+}
+function endGame(){G.run=false;$('#endS').innerHTML=Array.from({length:GOAL},()=>`<svg viewBox="0 0 100 100"><path d="${STAR}" fill="#facc15" stroke="#f59e0b" stroke-width="5"/></svg>`).join('');
+  $('#endT').textContent=ENDMSG[S.mode];
+  $('#endP').textContent=`答对了 ${G.score} 次`+(G.tries?`，还勇敢地重新试了 ${G.tries} 次！`:'，一次都没出错！');$('#end').hidden=false}
+$('#go').onclick=begin;$('#re').onclick=begin;
+const menu=()=>{G.run=false;try{speechSynthesis.cancel()}catch(e){}$('#end').hidden=true;opts();$('#start').hidden=false};
+$('#chg').onclick=menu;$('#menu').onclick=menu;
+opts();track();
+}
+</script>
+<script src="../top.js?v=c401fad1" data-c="race-english" data-n="独角兽英文赛车" data-race="1"></script>
+</body></html>

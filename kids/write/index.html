@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一笔一画</title>
+<meta name="description" content="看笔顺，跟着描，再自己写。适合：会拿笔就可以。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="一笔一画">
+<meta property="og:description" content="看笔顺，跟着描，再自己写。适合：会拿笔就可以。">
+<meta property="og:url" content="https://weesinn81.github.io/kids/write/">
+<meta property="og:image" content="https://weesinn81.github.io/kids/media/write.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5b4b88">
+<meta name="apple-mobile-web-app-title" content="一笔一画">
+<link rel="icon" type="image/png" href="../media/write-icon.png">
+<link rel="apple-touch-icon" href="../media/write-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+<style>
+/* 布局思路：一块教室黑板。深绿板面、白粉笔字、黄粉笔是孩子的笔迹，木头边框只出现在页头。单一深色主题，不随系统切换。 */
+:root{--board:#1E4A3A;--deep:#153629;--chalk:#F4F1E6;--dim:#A9C4B6;--yellow:#FFD75E;--pink:#FF9E8A;--wood:#B77B45;
+--display:"ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif;--kai:"LXGW WenKai","Kaiti SC","STKaiti","KaiTi",serif;--body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--board);color:var(--chalk);font:17px/1.6 var(--body);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.2;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+main{max-width:720px;margin:0 auto;padding:22px 16px 60px}
+[hidden]{display:none!important}
+.grid{position:relative;aspect-ratio:1;background:var(--deep);border:3px solid var(--chalk);border-radius:8px;overflow:hidden}
+.grid::before,.grid::after{content:"";position:absolute;pointer-events:none;opacity:.3}
+.grid::before{left:50%;top:0;bottom:0;border-left:2px dashed var(--chalk)}
+.grid::after{top:50%;left:0;right:0;border-top:2px dashed var(--chalk)}
+.grid canvas,.grid .hw{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.btn{background:var(--yellow);color:var(--deep);border-radius:999px;padding:10px 20px;font-weight:700;min-height:46px;text-decoration:none;display:inline-block}
+.btn.line{background:none;color:var(--chalk);box-shadow:inset 0 0 0 2px var(--chalk)}
+.btn:active{transform:translateY(2px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--wood);border-bottom:4px solid #7A4E27;position:sticky;top:0;z-index:5}
+.bar{max-width:720px;margin:0 auto;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-family:var(--display);font-size:26px;color:#2B1A0A;text-decoration:none}
+.total{background:var(--deep);color:var(--yellow);border-radius:999px;padding:3px 14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<header><div class="bar">
+  <a class="brand" href="#home">一笔一画</a>
+  <span class="total" aria-label="我的星星">★ <span id="total">0</span></span>
+</div></header>
+
+<main>
+
+<style>
+.hero{display:grid;grid-template-columns:1fr minmax(0,210px);gap:20px;align-items:center}
+.hero h1{font-size:clamp(34px,9vw,52px)}
+.hero p{color:var(--dim);margin:10px 0 16px;max-width:26em}
+.hero .grid span{position:absolute;inset:0;display:grid;place-items:center;font:150px/1 var(--kai);color:var(--chalk);opacity:.07}
+@media (max-width:520px){.hero{grid-template-columns:1fr}.hero .grid{max-width:210px;order:-1}}
+h2{font-size:28px;margin:36px 0 4px}
+.sub{color:var(--dim);font-size:15px;margin:0 0 14px}
+.lvls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.lvls button{border:2px solid var(--chalk);border-radius:999px;padding:4px 14px;min-height:40px;font-weight:600;font-size:15px}
+.lvls button[aria-pressed=true]{background:var(--chalk);color:var(--deep)}
+.lvl{font-family:var(--display);font-size:19px;color:var(--yellow);margin:14px 0 10px;display:flex;justify-content:space-between;gap:12px}
+.lvl span{font-family:var(--body);font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
+.ct{background:var(--deep);border:2px solid var(--chalk);border-radius:10px;padding:6px 0 3px;text-align:center}
+.ct span{font:36px/1.1 var(--kai);display:block}
+.ct em{font-style:normal;font-size:12px;color:var(--yellow);letter-spacing:1px}
+.ct:active,.basic:active .grid{background:#0F2A20}
+.any{display:flex;gap:8px;margin-top:6px}
+.any input{flex:1;min-width:0;background:var(--deep);border:2px solid var(--chalk);border-radius:999px;padding:8px 18px;font-size:18px}
+.any input::placeholder{color:var(--dim)}
+#anyMsg{color:var(--pink);font-size:15px;min-height:1.6em;margin:4px 0 0}
+.basics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.basic{text-align:center;padding:0}
+.basic b{font-family:var(--display);font-weight:400;font-size:20px;display:block;margin-top:4px;line-height:1.2}
+.basic small{color:var(--dim);font-size:13px}
+.rules{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.rules button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--deep);border-radius:12px;padding:10px 12px;border:2px dashed var(--dim)}
+.rules i{font:34px/1 var(--kai);font-style:normal;color:var(--yellow)}
+.rules small{display:block;color:var(--dim);font-size:13px;line-height:1.3}
+@media (max-width:480px){.rules{grid-template-columns:1fr}}
+</style>
+<section id="v-home">
+  <div class="hero">
+    <div>
+      <h1>一笔一画，<br>把字写对</h1>
+      <p>500 多个常用字，分成十关。先看粉笔怎么走，再跟着描，最后自己默写，每一笔的顺序和方向都会帮你检查。</p>
+      <a class="btn" href="#write">开始写字</a>
+    </div>
+    <div class="grid"><span>永</span><div class="hw" id="demo" aria-label="笔顺演示"></div></div>
+  </div>
+
+  <h2>选一个字来写</h2>
+  <p class="sub">描红完成得 1 颗星，默写完成得 2 颗，默写一笔不错得 3 颗。</p>
+  <div class="lvls" id="lvls"></div>
+  <div id="level"></div>
+
+  <h2>想写别的字？</h2>
+  <p class="sub">输入任何一个汉字，比如自己的名字，一样可以看笔顺和练习。</p>
+  <form class="any" id="anyForm"><input id="any" maxlength="8" placeholder="在这里输入一个字" autocomplete="off" aria-label="输入一个汉字"><button class="btn">写这个字</button></form>
+  <p id="anyMsg" aria-live="polite"></p>
+
+  <h2>八种基本笔画</h2>
+  <p class="sub">所有汉字都是用这些笔画搭起来的。点一下听名字。</p>
+  <div class="basics" id="basics"></div>
+
+  <h2>笔顺口诀</h2>
+  <p class="sub">点一条，看例字是怎么写的。</p>
+  <ul class="rules" id="rules"></ul>
+</section>
+
+<style>
+.back{color:var(--dim);text-decoration:none;font-size:15px}
+.info{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
+.info h2{margin:0;font:46px/1 var(--kai)}
+.info .py{font-size:26px;font-weight:700;color:var(--yellow)}
+.info .en{color:var(--dim)}
+.modes{display:flex;gap:8px;margin-bottom:14px}
+.modes button{flex:1;border:2px solid var(--chalk);border-radius:999px;padding:6px 4px;min-height:42px;font-weight:600}
+.modes button[aria-pressed=true]{background:var(--chalk);color:var(--deep)}
+#pad{max-width:360px;margin:0 auto;touch-action:none}
+#hw{touch-action:none}
+#pad.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#status{text-align:center;font-family:var(--display);font-size:21px;min-height:2.6em;margin:12px 0 6px;display:grid;place-items:center;line-height:1.3}
+.prog{max-width:360px;height:8px;margin:0 auto 16px;border-radius:99px;background:var(--deep);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--yellow);border-radius:99px;transition:width .25s}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.ctl .btn{flex:1;padding:10px 8px;white-space:nowrap}
+</style>
+<section id="v-write" hidden>
+  <a class="back" href="#home">← 回去选字</a>
+  <div class="info"><h2 id="wChar"></h2><span class="py" id="wPy"></span><span class="en" id="wEn"></span></div>
+  <div class="modes">
+    <button data-mode="watch">① 看笔顺</button>
+    <button data-mode="trace">② 描红</button>
+    <button data-mode="free">③ 默写</button>
+  </div>
+  <div class="grid" id="pad"><div class="hw" id="hw" aria-label="写字板"></div></div>
+  <div id="status" aria-live="polite"></div>
+  <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+  <div class="ctl">
+    <button class="btn line" id="prev">上一个字</button>
+    <button class="btn line" id="again">重来</button>
+    <button class="btn line" id="say">读一读</button>
+    <button class="btn" id="next">下一个字</button>
+  </div>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js"></script>
+<script>
+/* 字表：每项是「字 + 拼音 + 组词」。十关，从简单到复杂。 */
+const LV=[
+["数字和天地","一yī一个 二èr二月 三sān三天 四sì四季 五wǔ五星 六liù六月 七qī七天 八bā八月 九jiǔ九月 十shí十分 百bǎi一百 千qiān千万 万wàn万一 人rén大人 口kǒu人口 手shǒu小手 足zú足球 目mù目光 耳ěr耳朵 头tóu点头 大dà大小 小xiǎo小心 多duō多少 少shǎo少年 上shàng上面 下xià下雨 左zuǒ左手 右yòu右手 中zhōng中国 天tiān今天 地dì土地 日rì日出 月yuè月亮 水shuǐ喝水 火huǒ火车 山shān高山 石shí石头 田tián田地 土tǔ泥土 木mù树木 禾hé禾苗 米mǐ大米 云yún白云 雨yǔ雨水 风fēng大风 电diàn电话 工gōng工人 厂chǎng工厂 门mén大门 刀dāo小刀 力lì力气 了le好了"],
+["家人和动植物","爸bà爸爸 妈mā妈妈 哥gē哥哥 姐jiě姐姐 弟dì弟弟 妹mèi妹妹 爷yé爷爷 奶nǎi奶奶 我wǒ我们 你nǐ你好 他tā他们 她tā她们 它tā它们 们men人们 儿ér儿子 女nǚ女儿 子zǐ孩子 男nán男生 友yǒu朋友 朋péng朋友 家jiā回家 好hǎo你好 爱ài可爱 亲qīn亲人 马mǎ小马 牛niú牛奶 羊yáng山羊 鱼yú金鱼 鸟niǎo小鸟 狗gǒu小狗 猫māo小猫 虫chóng虫子 兔tù兔子 鸡jī小鸡 鸭yā鸭子 猪zhū小猪 虎hǔ老虎 龙lóng恐龙 蛇shé大蛇 象xiàng大象 花huā花朵 草cǎo小草 树shù大树 叶yè树叶 果guǒ水果 瓜guā西瓜 竹zhú竹子 林lín树林 森sēn森林 毛máo毛巾 皮pí皮球 牙yá牙齿"],
+["动作","看kàn看见 听tīng听话 说shuō说话 读dú读书 写xiě写字 问wèn问好 走zǒu走路 跑pǎo跑步 跳tiào跳高 坐zuò请坐 立lì立正 站zhàn车站 来lái回来 去qù出去 出chū出门 入rù入口 开kāi开心 关guān关门 吃chī好吃 喝hē喝水 玩wán好玩 笑xiào大笑 哭kū哭了 唱chàng唱歌 画huà画画 打dǎ打球 拍pāi拍手 拉lā拉手 找zhǎo寻找 给gěi送给 拿ná拿走 放fàng放学 回huí回家 到dào到达 进jìn进来 过guò过年 见jiàn再见 叫jiào叫声 想xiǎng想念 学xué学生 习xí学习 做zuò做事 用yòng有用 买mǎi买菜 卖mài买卖 洗xǐ洗手 穿chuān穿衣 睡shuì睡觉 起qǐ起来 飞fēi飞机 游yóu游泳 帮bāng帮助"],
+["学校和时间","书shū看书 本běn本子 笔bǐ铅笔 纸zhǐ白纸 字zì写字 文wén中文 语yǔ语文 数shù数学 课kè上课 校xiào学校 老lǎo老师 师shī老师 生shēng学生 同tóng同学 班bān班长 桌zhuō桌子 年nián新年 时shí时间 分fēn分钟 今jīn今天 明míng明天 昨zuó昨天 早zǎo早上 晚wǎn晚上 午wǔ中午 夜yè夜晚 星xīng星星 期qī星期 春chūn春天 夏xià夏天 秋qiū秋天 冬dōng冬天 前qián前面 后hòu后面 里lǐ里面 外wài外面 东dōng东方 西xī西瓜 南nán南方 北běi北方 高gāo高兴 低dī高低 长cháng长短 短duǎn短信 远yuǎn远近 近jìn附近 快kuài快乐 慢màn慢走 新xīn新年 旧jiù新旧 先xiān先生 再zài再见"],
+["颜色身体和感觉","红hóng红色 黄huáng黄色 蓝lán蓝天 绿lǜ绿色 白bái白色 黑hēi黑色 青qīng青草 紫zǐ紫色 色sè颜色 光guāng阳光 心xīn开心 身shēn身体 体tǐ体育 眼yǎn眼睛 睛jīng眼睛 嘴zuǐ嘴巴 脸liǎn笑脸 鼻bí鼻子 发fà头发 脚jiǎo小脚 美měi美丽 丽lì美丽 真zhēn真好 冷lěng寒冷 热rè热水 暖nuǎn温暖 凉liáng凉快 甜tián甜的 香xiāng花香 干gān干净 净jìng干净 忙máng帮忙 胖pàng胖子 瘦shòu瘦小 轻qīng轻重 重zhòng重要 圆yuán圆形 方fāng方向 正zhèng正在 直zhí一直 平píng平安 安ān安全 全quán全部 对duì对错 错cuò错误 难nán困难 易yì容易 乐lè快乐 怕pà害怕 急jí着急 饿è饥饿 渴kě口渴"],
+["吃穿住行","饭fàn米饭 菜cài白菜 面miàn面条 包bāo书包 茶chá喝茶 蛋dàn鸡蛋 肉ròu牛肉 糖táng糖果 汤tāng喝汤 油yóu加油 盐yán食盐 豆dòu豆子 衣yī衣服 服fú衣服 鞋xié鞋子 帽mào帽子 裤kù裤子 床chuáng起床 灯dēng电灯 窗chuāng窗户 房fáng房子 屋wū房屋 楼lóu高楼 桥qiáo小桥 路lù马路 车chē汽车 船chuán小船 机jī飞机 汽qì汽车 球qiú足球 钱qián零钱 表biǎo手表 钟zhōng闹钟 杯bēi杯子 碗wǎn饭碗 盘pán盘子 筷kuài筷子 伞sǎn雨伞 刷shuā牙刷 巾jīn毛巾 镜jìng镜子 箱xiāng箱子 盒hé盒子 瓶píng瓶子 袋dài口袋 椅yǐ椅子 墙qiáng墙上 店diàn商店 场chǎng操场 园yuán公园 院yuàn医院 城chéng城市"],
+["大自然","江jiāng长江 河hé小河 湖hú湖水 海hǎi大海 洋yáng海洋 波bō波浪 浪làng海浪 泉quán泉水 冰bīng冰雪 雪xuě下雪 霜shuāng冰霜 雷léi打雷 阳yáng太阳 空kōng天空 气qì空气 沙shā沙子 泥ní泥土 岛dǎo小岛 岸àn河岸 村cūn农村 庄zhuāng村庄 农nóng农民 麦mài小麦 苗miáo树苗 根gēn树根 枝zhī树枝 桃táo桃花 梨lí梨子 苹píng苹果 梅méi梅花 松sōng松树 柳liǔ柳树 杨yáng杨树 荷hé荷花 菊jú菊花 蜂fēng蜜蜂 蝶dié蝴蝶 蛙wā青蛙 燕yàn燕子 鹅é白鹅 猴hóu猴子 熊xióng小熊 狼láng大狼 鹿lù小鹿 鼠shǔ老鼠 狐hú狐狸 蚂mǎ蚂蚁 蚁yǐ蚂蚁 贝bèi贝壳 虾xiā小虾 蟹xiè螃蟹 鲸jīng鲸鱼"],
+["小小常用字","的de我的 是shì不是 不bù不要 有yǒu没有 没méi没有 在zài现在 和hé和平 也yě也是 都dōu都是 很hěn很好 还hái还有 就jiù就是 又yòu又来 才cái刚才 这zhè这里 那nà那里 哪nǎ哪里 谁shuí是谁 什shén什么 么me什么 怎zěn怎么 样yàng一样 几jǐ几个 个gè一个 只zhī一只 些xiē一些 把bǎ一把 条tiáo一条 张zhāng一张 块kuài一块 件jiàn一件 双shuāng一双 次cì一次 位wèi座位 第dì第一 每měi每天 自zì自己 己jǐ自己 可kě可以 以yǐ可以 会huì学会 能néng能力 要yào需要 请qǐng请进 让ràng让开 吗ma好吗 呢ne你呢 吧ba好吧 啊ā啊呀 得de跑得快 着zhe看着 从cóng从前"],
+["生活和社会","国guó国家 民mín人民 市shì城市 区qū社区 街jiē大街 道dào道路 公gōng公园 共gòng公共 医yī医生 病bìng生病 药yào吃药 警jǐng警察 军jūn军人 王wáng国王 主zhǔ主人 客kè客人 名míng名字 姓xìng姓名 岁suì几岁 信xìn写信 话huà说话 歌gē唱歌 舞wǔ跳舞 音yīn声音 声shēng大声 节jié节日 礼lǐ礼物 物wù动物 动dòng运动 运yùn运气 活huó生活 事shì故事 故gù故事 情qíng心情 感gǎn感谢 谢xiè谢谢 祝zhù祝福 福fú幸福 喜xǐ喜欢 欢huān欢迎 迎yíng欢迎 送sòng送礼 接jiē接送 等děng等待 住zhù住在 交jiāo交通 通tōng通过 办bàn办法 法fǎ方法 作zuò工作 业yè作业 考kǎo考试 试shì试试"],
+["进阶字","思sī思想 念niàn想念 知zhī知道 识shí认识 认rèn认真 记jì日记 忘wàng忘记 懂dǒng懂事 答dá回答 题tí问题 讲jiǎng讲话 告gào告诉 诉sù告诉 教jiāo教书 练liàn练习 算suàn计算 计jì计算 图tú图画 彩cǎi彩色 影yǐng电影 视shì电视 网wǎng上网 脑nǎo电脑 世shì世界 界jiè世界 梦mèng做梦 变biàn变化 化huà文化 成chéng成功 功gōng功课 努nǔ努力 勇yǒng勇敢 敢gǎn勇敢 希xī希望 望wàng希望 愿yuàn愿意 意yì意思 理lǐ道理 亮liàng明亮 静jìng安静 清qīng清楚 楚chǔ清楚 特tè特别 别bié别人 常cháng经常 经jīng已经 已yǐ已经 最zuì最好 更gèng更好 非fēi非常 因yīn因为 为wèi因为 所suǒ所以 永yǒng永远"]];
+const LIST=[],IDX={};
+LV.forEach((l,i)=>l[1].split(" ").forEach(e=>{const m=e.match(/^(.)([^\u4e00-\u9fff]+)(.+)$/);if(m&&!(m[1] in IDX)){IDX[m[1]]=LIST.length;LIST.push({c:m[1],py:m[2],w:m[3],lv:i})}}));
+
+const BASIC=[["横","héng","h 14,50 86,50"],["竖","shù","s 50,14 50,86"],["撇","piě","p 66,16 60,44 44,66 22,84"],["捺","nà","n 30,18 42,44 58,66 82,82"],["点","diǎn","d 38,30 50,44 62,60"],["提","tí","t 24,72 46,60 76,36"],["折","zhé","hz 22,30 74,30 74,80"],["钩","gōu","sg 50,14 50,86 37,75"]];
+const RULES=[["先横后竖","十"],["先撇后捺","人"],["从上到下","三"],["从左到右","川"],["先外后内再封口","国"],["先中间后两边","小"]];
+const CHALK="#F4F1E6",YELLOW="#FFD75E",PINK="#FF9E8A",OUTLINE="#2F6350";
+const $=id=>document.getElementById(id);
+
+/* 八种基本笔画：小画布上的粉笔示意 */
+const SMOOTH={p:1,n:1,d:1,t:1};
+function catmull(p){const o=[];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;
+  for(let k=0;k<10;k++){const t=k/10,t2=t*t,t3=t2*t,f=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(3*b[j]-a[j]-3*c[j]+d[j])*t3);o.push([f(0),f(1)])}}
+  o.push(p[p.length-1]);return o}
+function resample(p){const o=[p[0]];let carry=0;for(let i=1;i<p.length;i++){const[ax,ay]=p[i-1],[bx,by]=p[i],L=Math.hypot(bx-ax,by-ay);if(!L)continue;
+  let pos=1-carry;while(pos<=L){o.push([ax+(bx-ax)*pos/L,ay+(by-ay)*pos/L]);pos++}carry=L-(pos-1)}return o}
+function prof(k,t,rem){switch(k){case"p":case"t":return 1.05-.7*t;case"n":return t<.8?.5+.75*t/.8:1.25-(t-.8)/.2*.8;case"d":return .55+.6*t;case"sg":return rem<10?.4+.6*rem/10:1;default:return 1}}
+function drawBasics(){document.querySelectorAll("[data-b]").forEach(cv=>{const w=Math.round(cv.getBoundingClientRect().width*(window.devicePixelRatio||1));if(!w)return;if(cv.width!==w)cv.width=cv.height=w;
+  const x=cv.getContext("2d"),[k,...q]=BASIC[cv.dataset.b][2].split(" "),pts=q.map(v=>v.split(",").map(Number)),d=resample(SMOOTH[k]?catmull(pts):pts),n=d.length,s=w/100;
+  x.clearRect(0,0,w,w);x.fillStyle=CHALK;d.forEach((p,i)=>{x.beginPath();x.arc(p[0]*s,p[1]*s,3.5*prof(k,i/(n-1),n-1-i)*s,0,7);x.fill()})})}
+
+function say(t){try{const s=window.speechSynthesis;if(!s)return;const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.75;
+  const v=s.getVoices().find(v=>/^(zh[-_]CN|cmn)/i.test(v.lang))||s.getVoices().find(v=>/^zh/i.test(v.lang));if(v)u.voice=v;s.cancel();s.speak(u)}catch(e){}}
+
+/* 笔顺数据：每个字用到时才取一次 */
+const cache={};
+function loadChar(c){return cache[c]||(cache[c]=import(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(c)}.json/+esm`).then(m=>m.default).catch(e=>{delete cache[c];throw e}))}
+const loader=(c,ok,err)=>{loadChar(c).then(ok,err)};
+
+/* 星星：每个字记最好成绩，存在这台设备的浏览器里 */
+let best={};try{best=JSON.parse(localStorage.getItem("ybyh-stars"))||{}}catch(e){}
+function setBest(c,n){if((best[c]||0)>=n)return;best[c]=n;try{localStorage.setItem("ybyh-stars",JSON.stringify(best))}catch(e){}renderHome()}
+const starStr=n=>"★".repeat(n)+"☆".repeat(3-n);
+
+let S={c:"一",mode:"watch",lv:0};
+const cur=()=>S.c in IDX?LIST[IDX[S.c]]:{c:S.c,py:"",w:""};
+
+/* 首页 */
+function renderHome(){
+  $("total").textContent=Object.values(best).reduce((a,b)=>a+b,0);
+  $("lvls").innerHTML=LV.map((l,i)=>`<button data-lv="${i}" aria-pressed="${i===S.lv}">第 ${i+1} 关</button>`).join("");
+  const list=LIST.filter(x=>x.lv===S.lv),done=list.filter(x=>best[x.c]).length;
+  $("level").innerHTML=`<div class="lvl">${LV[S.lv][0]}<span>写过 ${done} / ${list.length} 个</span></div><div class="tiles">${list.map(x=>`<button class="ct" data-c="${x.c}" aria-label="写 ${x.c}"><span>${x.c}</span><em>${starStr(best[x.c]||0)}</em></button>`).join("")}</div>`;
+}
+$("basics").innerHTML=BASIC.map((b,i)=>`<button class="basic" data-say="${b[0]}"><div class="grid"><canvas data-b="${i}"></canvas></div><b>${b[0]}</b><small>${b[1]}</small></button>`).join("");
+$("rules").innerHTML=RULES.map(r=>`<li><button data-c="${r[1]}" data-m="watch"><i>${r[1]}</i><span>${r[0]}<small>看「${r[1]}」怎么写</small></span></button></li>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say);
+  const l=e.target.closest("[data-lv]");if(l){S.lv=+l.dataset.lv;renderHome()}
+  const c=e.target.closest("#v-home [data-c]");if(c)openChar(c.dataset.c,c.dataset.m)});
+$("anyForm").addEventListener("submit",e=>{e.preventDefault();const m=$("any").value.match(/[\u3400-\u9fff]/);
+  if(!m){$("anyMsg").textContent="请输入一个汉字。";return}$("anyMsg").textContent="";$("any").value="";openChar(m[0])});
+
+/* 写字板 */
+let W=null,P={};
+function status(t){$("status").textContent=t}
+function bar(done,n){$("bar").style.width=(n?done/n*100:0)+"%"}
+function padSize(){return Math.round($("hw").getBoundingClientRect().width)}
+function make(opts){const el=$("hw"),w=padSize();el.innerHTML="";
+  return HanziWriter.create(el,S.c,Object.assign({width:w,height:w,padding:w*.07,strokeColor:CHALK,outlineColor:OUTLINE,drawingColor:YELLOW,highlightColor:PINK,drawingWidth:Math.max(8,w*.028),
+    strokeAnimationSpeed:.8,delayBetweenStrokes:350,showCharacter:false,showOutline:true,charDataLoader:loader,
+    onLoadCharDataError:()=>{status("这个字的笔画没有取到。检查一下网络，再点「重来」");},
+    onLoadCharDataSuccess:d=>{P.n=d.strokes.length;const ch=cur();$("wEn").textContent=(ch.w?ch.w+" · ":"")+`共 ${P.n} 笔`;
+      if(P.mode==="watch")status(`一共 ${P.n} 笔，看粉笔怎么走`);else prompt(0)}},opts))}
+function prompt(i){bar(i,P.n);status(P.mode==="trace"?`第 ${i+1} / ${P.n} 笔，跟着粉红色写`:`写第 ${i+1} / ${P.n} 笔`);if(P.mode==="trace"&&W)try{W.highlightStroke(i)}catch(e){}}
+function setMode(m){S.mode=m;P={mode:m,n:0,miss:0};bar(0,1);
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));
+  if(!window.HanziWriter){status("写字板没有加载出来。检查一下网络，再刷新页面");return}
+  if(!padSize())return;status("粉笔准备中…");
+  if(m==="watch"){W=make({});W.animateCharacter({onComplete:()=>{bar(1,1);status(`一共 ${P.n} 笔。看清楚了就去描红吧`)}})}
+  else{W=make({showOutline:m==="trace",showHintAfterMisses:m==="trace"?1:2});
+    W.quiz({
+      onCorrectStroke:d=>{if(d.strokesRemaining>0)prompt(d.strokeNum+1);else bar(1,1)},
+      onMistake:d=>{P.miss++;const pad=$("pad");pad.classList.remove("shake");void pad.offsetWidth;pad.classList.add("shake");
+        status(m==="free"&&d.mistakesOnStroke>=2?"照着粉红色的提示写这一笔":"再试一次，注意从哪里起笔")},
+      onComplete:()=>{const n=m==="trace"?1:P.miss===0?3:2;setBest(S.c,n);const ch=cur();say(ch.w?ch.c+"，"+ch.w:ch.c);
+        status(m==="trace"?"描红完成，得 1 颗星！再试试默写":n===3?"一笔不错，得 3 颗星！":"写完了，得 2 颗星！")}})}}
+function enter(){const ch=cur();$("wChar").textContent=ch.c;$("wPy").textContent=ch.py;$("wEn").textContent=ch.w;setMode(S.mode)}
+function openChar(c,m){S.c=c;if(c in IDX)S.lv=LIST[IDX[c]].lv;if(m)S.mode=m;if(location.hash==="#write")enter();else location.hash="write"}
+function step(d){const i=S.c in IDX?IDX[S.c]:(d>0?-1:0);S.c=LIST[(i+d+LIST.length)%LIST.length].c;S.lv=cur().lv;enter()}
+
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+$("again").onclick=()=>setMode(S.mode);
+$("say").onclick=()=>{const ch=cur();say(ch.w?ch.c+"，"+ch.w:ch.c)};
+$("prev").onclick=()=>step(-1);
+$("next").onclick=()=>step(1);
+let rz=0;addEventListener("resize",()=>{drawBasics();clearTimeout(rz);rz=setTimeout(()=>{const w=padSize();if(w&&W)try{W.updateDimensions({width:w,height:w,padding:w*.07})}catch(e){}},200)});
+
+/* 首页的演示：「永」字循环书写 */
+function demo(){const el=$("demo"),w=Math.round(el.getBoundingClientRect().width);if(!w||!window.HanziWriter||el.firstChild)return;
+  HanziWriter.create(el,"永",{width:w,height:w,padding:w*.08,strokeColor:CHALK,showOutline:false,showCharacter:false,strokeAnimationSpeed:.7,delayBetweenStrokes:300,delayBetweenLoops:1500,charDataLoader:loader,onLoadCharDataError:()=>{}}).loopCharacterAnimation()}
+
+function route(){const w=location.hash==="#write";$("v-home").hidden=w;$("v-write").hidden=!w;window.scrollTo(0,0);
+  if(w)enter();else{if(W)try{W.cancelQuiz()}catch(e){}renderHome();drawBasics();demo()}}
+addEventListener("hashchange",route);
+function start(d){if(d&&typeof d.c==="string"&&/^[\u3400-\u9fff]$/.test(d.c))S={c:d.c,mode:["watch","trace","free"].includes(d.mode)?d.mode:"watch",lv:Math.min(LV.length-1,Math.max(0,d.lv|0))};renderHome();route()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(d=>start(d||{})):start(hot?.data??{});
+</script>
+<script src="../top.js?v=c401fad1" data-c="write" data-n="一笔一画" data-race="0"></script>
+</body>
+</html>
