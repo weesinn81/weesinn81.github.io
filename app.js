@@ -51,7 +51,7 @@ const drawAgain=()=>{
 };
 $('#jump').innerHTML=CATS.map(k=>'<a href="#k-'+k.id+'">'+esc(k.n.replace('马来西亚',''))+'</a>').join('')+'<a href="#k-luxian">先读哪一门</a>';
 $('#paths').innerHTML=PATHS.map(p=>'<div class="route"><h3>'+esc(p[0])+'</h3><p>'+p[1].map(s=>{const c=by(s);return '<a href="'+href(c)+'" style="'+st(c)+'">'+esc(c.b)+'</a>'}).join('')+'</p></div>').join('');
-const draw=()=>{const sum=k=>CS.reduce((a,c)=>a+(c[k]||0),0).toLocaleString('en');$('#n').textContent=CS.length;$('#nc').textContent=sum('ch');$('#nq').textContent=sum('q');drawCase();drawCats();drawAgain()};
+const draw=()=>{const sum=k=>CS.reduce((a,c)=>a+(c[k]||0),0).toLocaleString('en');$('#n').textContent=CS.filter(c=>!c.tool).length;$('#nc').textContent=sum('ch');$('#nq').textContent=sum('q');drawCase();drawCats();drawAgain()};
 if(!leaving)draw();
 
 // ---------- 搜索 ----------

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a8221a">
+<title>奇门遁甲排盘</title>
+<meta name="description" content="今日吉时、九宫盘面、问事解说、择日择时，一站完成。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="奇门遁甲排盘">
+<meta property="og:description" content="今日吉时、九宫盘面、问事解说、择日择时，一站完成。">
+<meta property="og:url" content="https://weesinn81.github.io/qimen/">
+<meta property="og:image" content="https://weesinn81.github.io/media/qimen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-title" content="奇门遁甲">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1>奇门遁甲</h1>
+      <p class="sub">时家奇门 · 转盘 · 拆补法。今日吉时、排盘、解盘、择日一站完成。</p>
+    </div>
+    <form class="ctl" id="f">
+      <input type="datetime-local" id="dt" aria-label="起局时间（北京时间 UTC+8）" required>
+      <button type="button" id="prev" aria-label="前一时辰">◀ 前一时辰</button>
+      <button type="button" id="next" aria-label="后一时辰">后一时辰 ▶</button>
+      <button type="button" id="now">此刻</button>
+      <button type="submit" class="pri">排盘</button>
+      <p class="solar" id="solar"></p>
+    </form>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="主导航">
+  <a href="#jin" data-v="jin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>今日</a>
+  <a href="#pan" data-v="pan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>排盘</a>
+  <a href="#jie" data-v="jie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>解盘</a>
+  <a href="#ze" data-v="ze"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/></svg>择时</a>
+  <a href="#wo" data-v="wo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/></svg>我的</a>
+</nav>
+
+<main>
+<!-- 今日 -->
+<section class="view" id="v-jin">
+  <div class="band hero">
+    <div class="wrap now">
+      <div class="nowcard">
+        <p class="note" id="nowDate"></p>
+        <p class="shi" id="nowShi"></p>
+        <p id="nowRange" class="note"></p>
+        <div class="count"><span id="nowLeft"></span></div>
+        <dl class="kv" id="nowInfo"></dl>
+        <div class="acts"><button type="button" class="pri" id="nowOpen">看此刻盘面</button><a class="btn" href="#jie" id="nowAsk">问一件事</a></div>
+      </div>
+      <div class="compass" aria-label="此刻八方吉凶">
+        <div class="cmp" id="cmp"></div>
+        <p class="note" style="text-align:center">此刻八方：<b class="ji">蓝</b>为宜往，<b class="xiong">红</b>为忌往</p>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2>今日十二时辰</h2>
+      <p class="lead" id="dayLead">按综合运势给每个时辰打分。点任一时辰查看盘面。</p>
+      <div class="strip" id="strip"></div>
+    </div>
+  </div>
+  <div class="band soft">
+    <div class="wrap">
+      <h2>今天做这些事，什么时候最好</h2>
+      <p class="lead">从今天白天的时辰（5 点到 21 点）里挑出得分最高的一个。</p>
+      <div class="today" id="todayBest"></div>
+      <div class="panel mingp" id="mingCard"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 排盘 -->
+<section class="view" id="v-pan">
+  <div class="band">
+    <div class="wrap main">
+      <div>
+        <div class="board" id="board" role="grid" aria-label="九宫盘"></div>
+        <div class="legend">
+          <span>每宫：上 <b>八神</b>，中 <b>九星</b> 与 <b class="xiong">天盘干</b>，下 <b>八门</b> 与 地盘干</span>
+          <span><b class="ji">蓝</b> 吉门 · <b class="xiong">红</b> 凶门</span>
+          <span>空 = 旬空 · 马 = 驿马</span>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="pillars" id="pillars"></div>
+        <div>
+          <p class="ju" id="ju"></p>
+          <dl class="kv" id="info"></dl>
+        </div>
+        <div class="panel" id="detail" aria-live="polite"></div>
+        <div class="acts" style="margin:0"><a class="btn" href="#jie">去解盘 →</a><button type="button" id="copyPan">复制盘面</button><button type="button" id="sharePan">生成分享图</button></div>
+      </aside>
+    </div>
+  </div>
+  <div class="band soft">
+    <div class="wrap">
+      <h2>本局格局</h2>
+      <p class="lead">按天盘干与地盘干的组合、六仪击刑、三奇入墓、门迫与伏吟反吟自动检出。点格局可定位到所在宫。</p>
+      <div class="pats" id="pats"></div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2>这一局是怎样排出来的</h2>
+      <p class="lead">按本局的实际数字，把排盘步骤走一遍。</p>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 解盘 -->
+<section class="view" id="v-jie">
+  <div class="band">
+    <div class="wrap">
+      <div class="ask">
+        <div>
+          <h2>你想问什么</h2>
+          <p class="lead" style="margin:0">选一类事项，程序按传统取用神，综合门、星、神、格局、旺衰、空亡与生克给出解说。起局时间以页面顶部为准，一般取起念发问的那一刻。</p>
+        </div>
+        <div class="chips" id="topics" role="group" aria-label="事项类别"></div>
+        <div class="row">
+          <label class="field">具体问题（可选，便于记录）<input id="q" maxlength="120" placeholder="例：下周的面试能否通过"></label>
+          <button type="button" class="pri" id="doJie">解盘</button>
+        </div>
+      </div>
+      <div class="main">
+        <div>
+          <div class="board mini" id="board2" role="grid" aria-label="九宫盘（金框为用神所在宫）"></div>
+          <p class="note">金框为用神所在宫。点宫位可在“排盘”页看详解。</p>
+        </div>
+        <article class="panel jie" id="jieOut" aria-live="polite"></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 择时 -->
+<section class="view" id="v-ze">
+  <div class="band">
+    <div class="wrap">
+      <h2>择日择时</h2>
+      <p class="lead">先看日历挑日子，再看当天哪个时辰最好。日历里每天显示白天得分最高的时辰。点日期看当天十二时辰，点时辰即载入盘面并解盘。</p>
+      <div class="ask">
+        <div class="row">
+          <label class="field" style="flex:1 1 200px">事项<select id="zeTopic"></select></label>
+          <div class="seg" role="group" aria-label="月份"><button type="button" id="mPrev" aria-label="上个月">◀</button><span id="mLabel"></span><button type="button" id="mNext" aria-label="下个月">▶</button></div>
+        </div>
+      </div>
+      <div class="cal" id="cal"></div>
+      <div class="legend"><span><i class="sw" style="background:var(--blue)"></i> 越蓝越吉</span><span><i class="sw" style="background:var(--red)"></i> 越红越凶</span><span>格内时间为当天最佳时辰</span></div>
+      <h3 class="dayh" id="dayTitle"></h3>
+      <div class="tl" id="zeList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 我的 -->
+<section class="view" id="v-wo">
+  <div class="band">
+    <div class="wrap">
+      <h2>设置</h2>
+      <div class="set">
+        <label class="field">出生日期（用于年命，可不填）<input id="sBirth" type="date" min="1900-01-01" max="2100-12-31"></label>
+        <label class="field">性别（婚恋取用神用）<select id="sGender"><option value="">不指定</option><option value="m">男</option><option value="f">女</option></select></label>
+        <label class="field">子时换日<select id="sZi"><option value="late">23:00 换日（早子时派，默认）</option><option value="midnight">0:00 换日（夜子时用次日日干起时）</option></select></label>
+        <label class="field">真太阳时<select id="sCity"></select></label>
+        <label class="field">自定义经度（东经，度）<input id="sLon" type="number" step="0.1" min="70" max="140" inputmode="decimal"></label>
+      </div>
+      <p class="note" id="mingNote"></p>
+      <p class="note">输入时间一律按北京时间（UTC+8）。开启真太阳时后，按出生地或所在地经度和均时差校正后再起局，适合对时间要求严格的流派。</p>
+    </div>
+  </div>
+  <div class="band soft">
+    <div class="wrap">
+      <h2>我的记录</h2>
+      <p class="lead">解盘后点“保存记录”即存入本机，可写下事后的实际结果，用来复盘验证。数据只保存在这台设备上。</p>
+      <div class="acts" style="margin:0 0 16px"><input id="hs" type="search" placeholder="搜索问题或事项" aria-label="搜索记录" style="font:16px sans-serif;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--cell);color:var(--ink);flex:1 1 220px"><button type="button" id="hExport">复制全部记录</button></div>
+      <div class="hist" id="hist"></div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2>入门：怎样读一张奇门盘</h2>
+      <p class="lead">奇门以“天、地、人、神”四盘断事：九星为天时，八门为人事，八神为神助，天地盘十干为事体。</p>
+      <details open><summary>一、先定用神</summary><p>求财看生门与戊，事业看开门与值符，考试看景门与天辅，婚恋看乙（女）、庚（男）与六合，合作看六合与丁，出行看开门与驿马，健康看天芮（病）与天心（医），官司看惊门与开门，寻物看时干。求测人自身看日干（填了出生日期则看年命），所问之事看时干。</p></details>
+      <details><summary>二、看用神所落之宫</summary><p>同宫的门、星、神决定吉凶的主调：吉门（开休生）、吉神（值符、太阴、六合、九地、九天）、吉星（任冲辅心禽）越多越好；逢凶门凶神则阻力大。</p></details>
+      <details><summary>三、论旺衰与生克</summary><p>用神五行在月令为旺、相则有力，为休、囚、死则力弱。宫生用神为得地，宫克用神为受制。门克宫叫“门迫”，吉门遇之不吉。日干宫与用神宫的生克，反映你与这件事的关系。</p></details>
+      <details><summary>四、留意空亡、驿马与格局</summary><p>用神落空亡，事多虚而不实，常要等到出空才见分晓；带驿马主动、主快。青龙返首、飞鸟跌穴等为吉格，击刑、入墓、伏吟反吟等为凶格。</p></details>
+      <details><summary>五、定应期与方位</summary><p>用神所落宫的地支、空亡出空之时、驿马之动，常用来推断应期。吉门吉神所在方位为宜往之方，寻人寻物则向用神所在方位找。</p></details>
+    </div>
+  </div>
+  <div class="band soft">
+    <div class="wrap">
+      <h2>星、门、神速查</h2>
+      <p class="lead">下表为传统取象，吉凶随宫位、旺衰而变。</p>
+      <div class="cols">
+        <div class="scroll"><h4>九星</h4><table id="tStar"></table></div>
+        <div class="scroll"><h4>八门</h4><table id="tDoor"></table></div>
+        <div class="scroll"><h4>八神</h4><table id="tGod"></table></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>节气交接时刻由太阳视黄经推算，误差约十分钟以内，交节前后起局请留意。定局用拆补法（以日柱符头定上中下元），转盘排法。解说由程序按传统规则自动生成。</p>
+    <p>奇门遁甲是中国传统术数文化。本应用仅供传统文化学习与娱乐参考，不构成任何医疗、法律、投资或其他专业建议。 · <a href="privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="shareDlg" aria-label="分享图">
+  <div class="dlg">
+    <img id="shareImg" alt="盘面与断语分享图">
+    <p class="note">手机上长按图片即可保存或转发；电脑上右键另存为。</p>
+    <div class="acts"><button type="button" class="pri" id="shareGo">分享 / 保存</button><button type="button" id="shareClose">关闭</button></div>
+  </div>
+</dialog>
+
+<script src="qimen.js"></script>
+<script src="interpret.js"></script>
+<script src="app.js"></script>
+<script src="../up.js" data-c="qimen"></script>
+</body>
+</html>

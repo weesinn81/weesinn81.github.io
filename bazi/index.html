@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>子平八字</title>
+<meta name="description" content="输入出生的年月日时，排出四柱，看五行和大运。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="子平八字">
+<meta property="og:description" content="输入出生的年月日时，排出四柱，看五行和大运。">
+<meta property="og:url" content="https://weesinn81.github.io/bazi/">
+<meta property="og:image" content="https://weesinn81.github.io/media/bazi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/bazi-icon.png">
+<link rel="apple-touch-icon" href="../media/bazi-icon.png">
+<meta name="apple-mobile-web-app-title" content="八字">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    html{background:#F5EFE3;color-scheme:light}
+    /* 上面多了一条返回条，页面跟着缩短 */
+    body{display:flex;flex-direction:column}#root{height:auto;min-height:0}</style>
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="../up.js" data-c="bazi"></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

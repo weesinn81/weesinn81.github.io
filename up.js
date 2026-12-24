@@ -6,7 +6,7 @@ const note=()=>{try{localStorage.setItem('tsk:last',JSON.stringify({c,h:location
 note();addEventListener('hashchange',note);addEventListener('scroll',(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(note,800)}})(),{passive:true});
 // ---------- 字放大：标准、大、特大，三段轮流，每门课都记得 ----------
 // 平常都是标准大小，自己按了才会变大。
-const SZ=[1,1.22,1.5],NM=['字放大','字再大','字变回标准'],px=/^(jp|malay|phys)$/.test(c),own=c==='fresh';
+const SZ=[1,1.22,1.5],NM=['字放大','字再大','字变回标准'],px=/^(jp|malay|phys)$/.test(c),own=/^(fresh|qimen|bazi)$/.test(c);
 let lv=0;try{const v=localStorage.getItem('tsk:fs');lv=+v||0}catch(e){}
 const base=parseFloat(getComputedStyle(document.body).fontSize)||16;
 const size=()=>{const k=SZ[lv],r=document.documentElement;r.dataset.big=lv;
