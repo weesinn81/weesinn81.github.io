@@ -1,4 +1,5 @@
 // 朗读：把正在看的这一章读出来，用手机、电脑自带的语音。快慢可调，读到哪里标到哪里。
+// iPhone、iPad 例外：苹果只给网页用很差的声音，所以那里完全不用网页的声音，改成打开一页只有正文的“听读页”，让手机自己的“朗读屏幕”（Siri 的声音）来读。
 (function(){
 'use strict';
 const me=document.currentScript,C=me.dataset.c||'',NEXT=me.dataset.toc||'../toc.json',syn=window.speechSynthesis;
@@ -158,6 +159,8 @@ const fun=/\b(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Bubbles|Bells|Wh
 const norm=l=>(l||'').replace('_','-').replace(/^cmn-(Hans|Hant)?-?/i,'zh-').replace(/^zh-(Hans|Hant)-/i,'zh-');
 const vs=l=>{const a=syn?syn.getVoices():[];return a.map(v=>{const g=norm(v.lang),i=PRE[l].findIndex(p=>g.toLowerCase()===p.toLowerCase());return{v,i,s:i<0?-1:100-i*20+(good.test(v.name)?30:0)-(fun.test(v.name)?60:0)+(v.default?4:0)}}).filter(x=>x.i>=0).sort((a,b)=>b.s-a.s).map(x=>x.v)};
 const voice=l=>{const a=vs(l),w=LS.g('voice','');return l==='zh'&&w&&a.find(v=>v.voiceURI===w)||a[0]||null};
+// iPad 的浏览器自称是 Mac，要靠触控点数来认
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>0;
 const RT=[.5,.6,.7,.8,.9,1,1.15,1.3,1.5,1.75,2];let rate=+LS.g('rate',1)||1;if(!RT.includes(rate))rate=1;
 
 /* ---------- 四、画面 ---------- */
@@ -171,6 +174,17 @@ const css=document.createElement('style');css.textContent=
 '.rd .rd-n{width:100%;min-height:52px;padding:8px 18px;border-radius:26px;background:var(--k);color:var(--t);font-size:18px;font-weight:700;text-align:center;margin:8px 0 2px}'+
 '.rd-s{border-bottom:1px solid var(--l);padding:4px 0 12px;margin-bottom:4px!important;font-size:15px}.rd-s label{display:flex;align-items:center;gap:10px;min-height:44px}.rd-s select{flex:1;min-width:0;font:inherit;min-height:44px;padding:4px 8px;color:inherit;background:var(--b);border:1.5px solid var(--l);border-radius:8px}.rd-s input{width:22px;height:22px;accent-color:#a5632a;margin:0}.rd-s p{margin:4px 0 0;color:var(--m)}.rd-w{margin:0 0 8px!important;padding:2px 0;font-size:15px}'+
 '.rd-sp{height:150px}.rd-hl{background:#ffe08a!important;color:#1d1710!important}::highlight(rd){background-color:#ffe08a;color:#1d1710}@media print{.rd,.rd-sp{display:none!important}}';
+css.textContent+=
+'.rd-on,.rd-on body{background:#f2ece1!important;overflow:visible!important;height:auto!important}:root.rd-on[data-theme=dark],:root.rd-on[data-theme=dark] body{background:#2f2a25!important}@media(prefers-color-scheme:dark){:root.rd-on:not([data-theme=light]),:root.rd-on:not([data-theme=light]) body{background:#2f2a25!important}}'+
+'.rd-on body{display:block!important;margin:0!important;padding:0!important;max-width:none!important;width:auto!important;transform:none!important;position:static!important}.rd-on body>*:not(.rd-l){display:none!important}'+
+'.rd-l{display:flex;flex-direction:column;min-height:100vh;background:var(--b);--z:19px}:root[data-big="1"] .rd-l{--z:23px}:root[data-big="2"] .rd-l{--z:28px}.rd-l.rd-lc{position:fixed;inset:0;z-index:2147483600;overflow:hidden}.rd-l.rd-lc article,.rd-l.rd-lc .rd-le{visibility:hidden}'+
+'.rd-l article{width:100%;max-width:680px;margin:0 auto;padding:18px max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));font-size:var(--z);line-height:1.75;overflow-wrap:anywhere}.rd-l h2{font:inherit;font-size:1.2em;font-weight:700;line-height:1.4;margin:1.5em 0 .5em}.rd-l h2:first-child{font-size:1.4em;margin-top:.3em}.rd-l article p{margin:0 0 .85em}'+
+'.rd-l article>*{border:0!important;background:none!important;color:inherit!important;text-align:left!important;text-wrap:wrap!important;text-indent:0!important;max-width:none!important;letter-spacing:normal!important}.rd-l article>*::before,.rd-l article>*::after{content:none!important}'+
+'.rd-lt{order:-1;position:sticky;top:0;z-index:2;background:var(--b);border-bottom:1px solid var(--l);padding:calc(4px + env(safe-area-inset-top,0px)) 12px 10px}.rd-lt.rd-op{position:static}.rd-lt>*{max-width:656px;margin:0 auto}.rd-lt>div:first-child{display:flex;justify-content:space-between}.rd-lt button{min-height:44px;padding:0 8px;font-size:16px}.rd-lt .rd-how{text-decoration:underline;text-underline-offset:3px}.rd-lt>p{font-size:18px;font-weight:700;padding:0 8px}'+
+'.rd-lh{padding:2px 8px 6px;font-size:17px;line-height:1.6}.rd-lh p{margin:10px 0 4px}.rd-lh ol{margin:0;padding-left:1.5em}.rd-lh li{margin:0 0 8px}.rd .rd-lh button{width:100%;min-height:52px;border-radius:26px;background:var(--k);color:var(--t);font-size:18px;font-weight:700;margin-top:6px}'+
+'.rd-le{width:100%;max-width:680px;margin:0 auto;padding:14px 20px calc(60px + env(safe-area-inset-bottom,0px))}@media print{.rd-l{display:none!important}}';
+// “接着上次看”那条提示出现时，按钮让到它上面，不被盖住
+css.textContent+='body:has(>.mk-t) .rd-o{bottom:calc(150px + env(safe-area-inset-bottom,0px))}';
 document.head.appendChild(css);
 const I={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.800 0 0 0 1.200.7l10.800-6.800a.8.800 0 0 0 0-1.400L9.200 4.500a.8.800 0 0 0-1.200.7z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.500" height="14" rx="1.200"/><rect x="13.500" y="5" width="4.500" height="14" rx="1.200"/></svg>',prev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2.400v12H6zM18.500 7v10a.7.700 0 0 1-1.100.6L10 12.600a.7.700 0 0 1 0-1.200l7.400-5a.7.700 0 0 1 1.100.6z"/></svg>',next:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.600 6H18v12h-2.400zM5.500 7v10a.7.700 0 0 0 1.100.6l7.400-5a.7.700 0 0 0 0-1.200l-7.400-5a.7.700 0 0 0-1.100.6z"/></svg>',ear:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.200v5.600a1 1 0 0 0 1 1h2.800l4.400 3.700a.8.800 0 0 0 1.300-.6V5.100a.8.800 0 0 0-1.300-.6L7.800 8.200H5a1 1 0 0 0-1 1z"/><path d="M16.300 8.600a4.800 4.800 0 0 1 0 6.800M18.700 6.200a8.200 8.200 0 0 1 0 11.600" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/></svg>'};
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
@@ -226,7 +240,46 @@ function speed(d){const k=RT.indexOf(rate)+d;if(k<0||k>=RT.length)return;rate=RT
 function shut(){stop();mark(null);bar.hidden=true;sp.remove();stale=true;show()}
 function up(){bars=null;bar.hidden=false;open.hidden=true;sp.hidden=false;document.body.append(sp);ui();if(!T)fetch(NEXT).then(r=>r.json()).then(t=>T=t[C]||[]).catch(()=>T=[])}
 function show(){if(!bar.hidden)return;open.hidden=NO.test(hash())&&!ONE}
-open.firstChild.onclick=()=>{up();stale=true;free=0;start(null)};
+open.firstChild.onclick=()=>{if(IOS)return listen();up();stale=true;free=0;start(null)};
+
+/* ---------- 六、iPhone、iPad：给 Siri 读的听读页 ---------- */
+let ear=null,y0=0,yo=0;
+const toc=()=>T?Promise.resolve():fetch(NEXT).then(r=>r.json()).then(t=>{T=t[C]||[]}).catch(()=>{T=[]});
+const hd=y=>window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+function page(k){                                                            // 把这一章的字放进听读页；公式、单位已经翻成中文
+  const A=el('article');A.lang='zh-CN';let p=null,b=-1,at=null;
+  const neat=t=>t.replace(/([。！？；：，、])\s*，/g,'$1').replace(/([一-鿿，。；：、！？])\s+(?=[一-鿿，。；：、！？])/g,'$1');
+  L.forEach((q,j)=>{if(q.b!==b){b=q.b;p=el(q.h?'h2':'p');p.q=q;A.append(p)}if(j===k&&k)at=p;
+    if(q.l==='zh')p.append(neat(q.v));else{const x=el('span');x.lang=q.l==='ja'?'ja':'ms';x.textContent=q.v+' ';p.append(x)}});
+  if(!L.length)A.append(el('p','','这一页没有可以读的文章。请回到课文，选一章再按“朗读”。'));
+  ear.querySelector('article').replaceWith(A);
+  tail();
+  return at}
+function tail(){const e=ear.querySelector('.rd-le'),n=after();e.innerHTML='';if(n){const x=el('button','rd-n');x.type='button';x.textContent='读下一章：'+n[1];x.onclick=()=>flip(n);e.append(x)}}
+const cover=y=>{ear.classList.toggle('rd-lc',!y);document.documentElement.classList.toggle('rd-on',y)};
+function how(y){const t=ear.querySelector('.rd-lt'),b=ear.querySelector('.rd-how');ear.querySelector('.rd-lh').hidden=!y;t.classList.toggle('rd-op',y);b.setAttribute('aria-expanded',y);b.textContent=y?'收起':'怎么设定'}
+async function listen(){
+  if(ear)return;L=parse();const k=L.length?here():0;y0=scrollY;
+  document.querySelectorAll('.mk-t').forEach(e=>e.remove());
+  ear=el('div','rd rd-l','<article></article><div class="rd-le"></div><div class="rd-lt"><div><button type="button" class="rd-x">‹ 回到课文</button><button type="button" class="rd-how"></button></div><p aria-hidden="true">两只手指，从屏幕最上面往下滑，就开始读</p><div class="rd-lh"><p>每台 iPhone 先设定一次：</p><ol><li>打开“设置 Settings”，点“辅助功能 Accessibility”，再点“Read &amp; Speak”（旧版叫“朗读内容 Spoken Content”）。</li><li>点“朗读屏幕 Speak Screen”，把它打开。</li><li>回到上一页，点“声音 Voices”，选“中文 Chinese”，再选 Siri Voice 2。要连 Wi-Fi，等它下载完。</li><li>回到这一页，两只手指从屏幕最上面往下滑。</li></ol><p>要快要慢：读的时候，点控制条上的“…”，选“说话速度 Speaking Rate”。</p><button type="button" class="rd-ok">设定好了</button></div></div>');
+  const go2=at=>{if(at)hd(at.getBoundingClientRect().top+scrollY-ear.querySelector('.rd-lt').offsetHeight-12);else hd(0);yo=scrollY};
+  ear.querySelector('.rd-x').onclick=()=>leave(true);
+  let at=page(k);
+  ear.querySelector('.rd-how').onclick=()=>{const y=ear.querySelector('.rd-lh').hidden;how(y);if(y)hd(0)};
+  ear.querySelector('.rd-ok').onclick=()=>{LS.s('ear','1');how(false);go2(at)};
+  document.body.append(ear);const first=LS.g('ear','')!=='1';how(first);cover(true);if(first)hd(0);else go2(at);yo=scrollY;
+  await toc();if(ear&&!goto)tail()}
+function flip(n){                                                             // 翻到下一章：先让课文换好，也让它记住看到这里
+  goto=true;ear.querySelector('.rd-lt>p').textContent='正在翻到下一章…';how(false);cover(false);location.hash=n[0];let c=0;
+  const w=()=>{if(!ear)return;if(hash()!==n[0]){goto=false;return leave(false)}hd(0);L=parse();if(!L.length&&c++<12)return setTimeout(w,200);
+    setTimeout(()=>{if(!ear)return;goto=false;y0=0;page(0);ear.querySelector('.rd-lt>p').textContent='两只手指，从屏幕最上面往下滑，就开始读';cover(true);hd(0);yo=0},620)};
+  setTimeout(w,450)}
+function leave(back){                                                        // 回到课文里刚才听到的地方
+  if(!ear)return;let q=null;const moved=Math.abs(scrollY-yo)>40;
+  if(moved){const a=ear.querySelector('.rd-lt').offsetHeight+4;const p=[...ear.querySelectorAll('article>*')].find(x=>x.getBoundingClientRect().bottom>a+6);q=p&&p.q}
+  document.documentElement.classList.remove('rd-on');ear.remove();ear=null;L=[];stale=true;bars=null;
+  if(back){if(q&&q.el.isConnected)hd(box(q).top+scrollY-top()-14);else hd(y0)}show()}
+addEventListener('hashchange',()=>{if(ear&&!goto)leave(false)});
 go.onclick=()=>{free=0;if(on)stop();else start(stale?null:i)};
 $('.rd-pv').onclick=()=>jump(-1);$('.rd-nt').onclick=()=>jump(1);$('.rd-sl').onclick=()=>speed(-1);$('.rd-fa').onclick=()=>speed(1);$('.rd-off').onclick=shut;
 nx.onclick=()=>{const n=after();if(n)turn(n)};
