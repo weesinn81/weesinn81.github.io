@@ -94,7 +94,7 @@ $('#resetq').addEventListener('click',()=>{ans={};store.set('ans',ans);renderQui
 function renderCh(id,savedY){
   const i=ids.indexOf(id),c=CH[i];
   const qs=QZ.map((q,k)=>q.c===id?k:-1).filter(k=>k>=0);
-  $('#view-ch').innerHTML='<div class="kicker">第 '+(i+1)+' 章 · '+c.part.replace(' ','　')+'</div><h1>'+c.title+'</h1><p class="lead">'+c.lead+'</p>'+
+  $('#view-ch').innerHTML='<div class="kicker">第 '+(i+1)+' 章 · '+c.part.replace(' ','　')+'</div><h1>'+c.title+'</h1><p class="lead">'+window.TEX(c.lead)+'</p>'+
     (savedY>400?'<p><button type="button" class="btn ghost" id="jump">回到上次读到的位置</button></p>':'')+
     '<div class="prose">'+fmt(c.html)+'</div>'+
     '<h2 class="qh">本章自测</h2>'+qs.map(qHTML).join('')+
