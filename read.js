@@ -189,7 +189,9 @@ const rr=q=>{const r=document.createRange();try{q.x.n?r.setStart(q.x.n,q.x.o):r.
 const box=q=>{const r=rr(q);let b=r.getBoundingClientRect();if(!b.height)b=q.el.getBoundingClientRect();return b};
 const HL=window.Highlight&&CSS.highlights;let hot=null;
 function mark(q){if(HL){q?CSS.highlights.set('rd',new Highlight(rr(q))):CSS.highlights.delete('rd')}else{if(hot)hot.classList.remove('rd-hl');hot=q?q.el:null;if(hot)hot.classList.add('rd-hl')}}
-const top=()=>{let y=8;const h=document.querySelector('header');if(h&&/sticky|fixed/.test(getComputedStyle(h).position))y=Math.max(y,h.getBoundingClientRect().bottom);return y};
+// 卷动时会黏在最上面的横条（每门课不一样），量一次它的高度
+let bars=null;const top=()=>{if(!bars)bars=[...document.querySelectorAll('body *')].filter(e=>{if(/^(TH|TD|TR|THEAD|SVG|PATH)$/i.test(e.tagName)||e.closest('.rd,.mk'))return false;const c=getComputedStyle(e);return/sticky|fixed/.test(c.position)&&parseFloat(c.top)<=4&&e.offsetWidth>innerWidth*.5&&e.offsetHeight&&e.offsetHeight<innerHeight*.4});return Math.max(8,...bars.map(e=>e.offsetHeight+Math.max(0,parseFloat(getComputedStyle(e).top)||0)))};
+addEventListener('resize',()=>bars=null);
 function see(q,force){if(!force&&Date.now()-free<6000)return;const b=box(q),a=top()+10,z=innerHeight-bar.offsetHeight-16;if(b.top>=a&&b.bottom<=z)return;
   moving=true;window.scrollTo({top:Math.max(0,b.top+scrollY-a-Math.min(70,(z-a)*.18)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});setTimeout(()=>moving=false,700)}
 function ui(){go.innerHTML=on?I.pause:I.play;go.setAttribute('aria-label',on?'暂停':'播放');$('output').textContent=(rate%1?rate:rate.toFixed(1))+' 倍';$('.rd-sl').disabled=rate===RT[0];$('.rd-fa').disabled=rate===RT[RT.length-1]}
@@ -222,7 +224,7 @@ let goto=false;
 const jump=d=>{if(!L.length)return;const b=L[Math.min(i,L.length-1)].b;let k;if(d>0){k=L.findIndex(q=>q.b>b);if(k<0)return}else{const f=L.findIndex(q=>q.b===b);k=i>f?f:Math.max(0,L.findIndex(q=>q.b===(L[Math.max(0,f-1)].b)))}free=0;if(on)start(k);else{i=k;mark(L[i]);ti.textContent=L[i].head;see(L[i],1)}};
 function speed(d){const k=RT.indexOf(rate)+d;if(k<0||k>=RT.length)return;rate=RT[k];LS.s('rate',rate);ui();if(on){free=0;start(i)}}
 function shut(){stop();mark(null);bar.hidden=true;sp.remove();stale=true;show()}
-function up(){bar.hidden=false;open.hidden=true;sp.hidden=false;document.body.append(sp);ui();if(!T)fetch(NEXT).then(r=>r.json()).then(t=>T=t[C]||[]).catch(()=>T=[])}
+function up(){bars=null;bar.hidden=false;open.hidden=true;sp.hidden=false;document.body.append(sp);ui();if(!T)fetch(NEXT).then(r=>r.json()).then(t=>T=t[C]||[]).catch(()=>T=[])}
 function show(){if(!bar.hidden)return;open.hidden=NO.test(hash())&&!ONE}
 open.firstChild.onclick=()=>{up();stale=true;free=0;start(null)};
 go.onclick=()=>{free=0;if(on)stop();else start(stale?null:i)};
