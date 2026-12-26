@@ -96,4 +96,4 @@ const boot=async d=>{try{const r=await fetch('rounds.json');if(!r.ok)throw 0;con
  $('s1').textContent=`${M.stocks} 檔大家熟悉的台股，日期在 ${M.from_.slice(0,4)} 到 ${M.to.slice(0,4)} 年之間。股票和日期都由電腦隨機抽，沒有挑過答案。`;$('s2').textContent=`漲跌超過 ${M.th}% 才算漲或跌，其他算持平，這樣三種結果大約各佔三分之一。`;
  const k=d?.k?Q.findIndex((x,i)=>i%5===0&&key(x)===d.k):-1;if(k>=0&&Array.isArray(d.A)&&d.n>=0&&d.n<5){A=d.A.map(a=>a===null?undefined:a);go(k/5,d.n);if(d.e)end()}else go(hash()??rnd());rec()}catch{$('sub').textContent='題目沒有載入成功，請重新整理再試一次。'}};
 boot();
-}</script></body></html>
+}</script><script src="survey.js"></script></body></html>
