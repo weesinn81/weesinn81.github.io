@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三天後漲還是跌</title>
+<meta name="description" content="看 K 線、法人和月營收，猜三天後漲還是跌。五題一組，不告訴你是哪一檔股票。">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="三天後，漲還是跌？">
+<meta property="og:description" content="真實台股，不告訴你是哪一檔、哪一天。五題，你能對幾題？">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--y:#ffd21f;--ink:#141414;--red:#d3202a;--green:#0a6b45;--w:#fff;--flat:#5b5846;--soft:#f1efe4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--y);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+main,.in{max-width:1080px;margin:auto}main{padding:18px max(4vw,16px) 24px}
+h1{font-weight:900;font-size:clamp(28px,6vw,48px);line-height:1.12;margin:0}h2{font-weight:900;font-size:19px;line-height:1.3;margin:0 0 4px}p{margin:6px 0;max-width:62ch}small{font-size:14px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px}
+#dots{display:flex;gap:6px;align-items:center;font-weight:700}#dots i{width:26px;height:26px;border:3px solid var(--ink);display:grid;place-items:center;font:900 14px/1 inherit;font-style:normal}#dots .now{background:var(--w)}#dots .ok{background:var(--ink);color:var(--y)}#dots .no{background:transparent}
+.grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px;margin-top:14px}.card{background:var(--w);border:3px solid var(--ink);padding:10px 12px}
+.side{display:grid;gap:12px;align-content:stretch}
+svg{display:block;width:100%}#k{height:clamp(240px,40vh,380px)}#c{height:104px}svg text{font-size:13px;fill:var(--ink)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:4px 0 0}.kv dt,.kv dd{margin:0}.kv dd{font-weight:900;text-align:right;font-variant-numeric:tabular-nums}.up{color:var(--red)}.dn{color:var(--green)}
+#ask{font-weight:900;font-size:22px;margin:16px 0 8px}.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button{font:inherit;font-weight:900;min-height:48px;padding:0 18px;border:3px solid var(--ink);background:var(--w);color:var(--ink);cursor:pointer;border-radius:0}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pick button{min-height:76px;font-size:24px;line-height:1.2;color:#fff;padding:4px}.pick small{display:block;font-weight:700}.go{background:var(--ink);color:var(--y);font-size:20px;min-height:56px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+#say{font-weight:900;font-size:clamp(28px,6vw,44px);line-height:1.15;margin:16px 0 4px;max-width:none}
+.base{margin:14px 0 0;display:grid;gap:10px}.base div{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:4px 14px;align-items:center}.bar{display:flex;border:3px solid var(--ink);height:34px;font-weight:700;font-size:14px;color:#fff}.bar span{display:grid;place-items:center;overflow:hidden}
+input{font:inherit;font-weight:700;width:86px;height:48px;border:3px solid var(--ink);background:var(--w);color:var(--ink);padding:0 10px;border-radius:0}
+.dark{background:var(--ink);color:#fff;padding:32px max(4vw,16px)}.dark a{color:var(--y);font-weight:700}.dark ul{padding-left:1.2em;margin:8px 0;max-width:72ch}.dark li{margin:6px 0}.dark h2{font-size:24px}
+#end ol{list-style:none;padding:0;margin:12px 0}#end li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;padding:9px 0;border-top:3px solid var(--ink);font-weight:700}
+#pic{display:block;width:100%;max-width:400px;margin-top:12px;border:3px solid var(--ink)}#pic:not([src]){display:none}[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.base div{grid-template-columns:minmax(0,1fr)}#k{height:250px}}
+</style></head><body><main>
+<div class="top"><h1>三天後，漲還是跌？</h1><div id="dots" role="img"></div></div>
+<p id="sub">真實的台股，但不告訴你是哪一檔、哪一天。看完線索，猜三個交易日後的收盤價。</p>
+<section id="play"><div class="grid"><div class="card"><h2>K 線，最近 60 天</h2><svg id="k" role="img" aria-label="K 線和成交量"></svg><small id="kx"></small></div>
+<div class="side"><div class="card"><h2>籌碼：法人最近 10 天買賣超</h2><svg id="c" role="img" aria-label="外資和投信每日買賣超"></svg><dl class="kv" id="cx"></dl></div>
+<div class="card"><h2>消息：最新公布的月營收</h2><dl class="kv" id="rx"></dl></div><div class="card"><h2>大盤：加權指數</h2><dl class="kv" id="wx"></dl></div></div></div>
+<div id="q1"><p id="ask">你覺得三天後會怎樣？</p><div class="pick" id="pick"></div></div>
+<div id="q2" hidden><p id="say" tabindex="-1"></p><p id="who"></p><button class="go" id="next" type="button">下一題</button>
+<h2 style="margin-top:22px">過去遇到同樣的線索，三天後怎麼走？</h2><div class="base" id="base"></div><p id="basex"></p></div></section>
+<section id="end" hidden><p id="esay" style="font-weight:900;font-size:clamp(34px,8vw,64px);line-height:1.1;margin:18px 0 6px;max-width:none"></p><p id="ex"></p><ol id="el"></ol>
+<div class="row"><button class="go" id="more" type="button">再來五題</button><button id="copy" type="button">複製成績</button><button id="mk" type="button">做成圖片</button></div><small id="ok" role="status"></small><img id="pic" alt="成績圖"></section>
+<div class="row"><label for="no" style="font-weight:700">跟朋友玩同一組：第</label><input id="no" type="number" inputmode="numeric" min="1"><span style="font-weight:700">組</span><button id="jump" type="button">去這組</button></div>
+</main>
+<section class="dark"><div class="in"><h2 id="hh">你的紀錄</h2><p id="hx">答完第一題就會開始累積。</p><dl class="kv" id="hk" style="max-width:420px"></dl>
+<h2 style="margin-top:26px">題目怎麼來的</h2><ul><li id="s1"></li><li id="s2"></li><li>線索都是當天收盤後就已經公開的資料。月營收法定 10 日前公布，這裡過了 12 日才當作已公布。</li><li>K 線把配息還原，並換算成倍數，所以看不到真正的股價。</li><li>歷史統計和題目用的是同一批股票和期間，相鄰幾天的走勢也會重疊。差幾個百分點，不代表線索真的有用。</li><li>股票都是現在還有名的公司，倒閉或下市的不在裡面。</li><li>資料來源：Yahoo Finance（股價）、FinMind（法人、月營收）。這是遊戲，不是投資建議。</li></ul></div></section>
+<script>{
+const $=i=>document.getElementById(i),NAME=['漲','持平','跌'],COL=['var(--red)','var(--flat)','var(--green)'],SHOW=60;
+let M,Q=[],set=0,n=0,A=[],hist={},busy=0;
+try{hist=JSON.parse(localStorage.getItem('guess-game')||'{}')||{}}catch{}
+const sg=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d)+'%',cl=v=>v>0?'up':v<0?'dn':'',kv=L=>L.map(([a,b,c])=>`<dt>${a}</dt><dd class="${c||''}">${b}</dd>`).join(''),sum=a=>a.reduce((x,y)=>x+y,0);
+const cur=()=>Q[set*5+n],key=x=>x.s+x.d,sets=()=>Q.length/5,half=()=>'±'+M.th+'% 內';
+function kline(x,end){const s=$('k'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=x.k.slice(0,end),hi=Math.max(...L.map(k=>k[1])),lo=Math.min(...L.map(k=>k[2])),N=SHOW+3,vh=H*.18,ph=H-vh-14,st=(W-8)/N,X=i=>4+st*(i+.5),Y=v=>6+(hi-v)/(hi-lo||1)*(ph-6);
+ let o=`<rect x="${X(SHOW)-st/2}" y="0" width="${st*3}" height="${H}" fill="${end>SHOW?'#ffd21f66':'#f1efe4'}"/>`;
+ L.forEach((k,i)=>{const[a,h,l,c]=k,up=c>=a,f=up?'#d3202a':'#0a6b45',y=Y(Math.max(a,c)),b=Math.max(1.2,Math.abs(Y(a)-Y(c)));o+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${f}"/><rect x="${X(i)-st*.36}" y="${y}" width="${st*.72}" height="${b}" fill="${f}"/><rect x="${X(i)-st*.36}" y="${H-x.v[i]/100*vh}" width="${st*.72}" height="${x.v[i]/100*vh}" fill="${f}" opacity=".45"/>`});
+ const ma=L.map((_,i)=>i<19?null:sum(L.slice(i-19,i+1).map(k=>k[3]))/20);let d='';ma.forEach((v,i)=>{if(v)d+=(d?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)});o+=`<path d="${d}" fill="none" stroke="#141414" stroke-width="1.8"/>`;
+ if(end>SHOW)o+=`<line x1="${X(SHOW-1)}" x2="${W-2}" y1="${Y(1000)}" y2="${Y(1000)}" stroke="#141414" stroke-dasharray="3 3"/>`;else o+=`<text x="${X(SHOW+1)}" y="${ph/2}" text-anchor="middle" style="font-weight:900;font-size:24px">?</text>`;s.innerHTML=o}
+function chips(x){const s=$('c'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const mx=Math.max(3,...x.f.map(Math.abs),...x.t.map(Math.abs)),w=(W-44)/10,mid=(H-18)/2;let o=`<line x1="0" x2="${W-44}" y1="${mid}" y2="${mid}" stroke="#141414"/>`;
+ for(let i=0;i<10;i++)[x.f[i],x.t[i]].forEach((v,j)=>{const h=Math.max(1,Math.abs(v)/mx*(mid-2));o+=`<rect x="${i*w+w*.12+j*w*.4}" y="${v>=0?mid-h:mid}" width="${w*.34}" height="${h}" fill="${j?'#141414':v>=0?'#d3202a':'#0a6b45'}"/>`});
+ o+=`<text x="0" y="${H-3}">10 天前</text><text x="${W-44}" y="${H-3}" text-anchor="end">今天</text><text x="${W}" y="16" text-anchor="end">買超</text><text x="${W}" y="${mid*2-2}" text-anchor="end">賣超</text>`;s.innerHTML=o}
+function clues(x){const F=sum(x.f.slice(5)),T=sum(x.t.slice(5));kline(x,A[n]===undefined?SHOW:SHOW+3);chips(x);
+ $('kx').textContent='紅漲綠跌，黑線是 20 日均線，下面是成交量。';
+ $('cx').innerHTML=kv([['外資 5 天合計（紅綠長條）',(F>=0?'買超 ':'賣超 ')+Math.abs(F).toFixed(0)+'%',cl(F)],['投信 5 天合計（黑色長條）',Math.abs(T)<.5?'幾乎沒動':(T>=0?'買超 ':'賣超 ')+Math.abs(T).toFixed(0)+'%',Math.abs(T)<.5?'':cl(T)],...(x.m===null?[]:[['融資餘額 5 天變化',sg(x.m),cl(x.m)]])])+'<dt style="grid-column:1/-1"><small>買賣超是佔平均一天成交量的比例。</small></dt>';
+ $('rx').innerHTML=kv([['跟去年同月比',sg(x.r.y,0),cl(x.r.y)],['跟上個月比',sg(x.r.m,0),cl(x.r.m)],...(x.r.h?[['近一年來','最高']]:x.r.l?[['近一年來','最低']]:[])]);
+ $('wx').innerHTML=kv([['最近 5 天',sg(x.w[0]),cl(x.w[0])],['最近 20 天',sg(x.w[1]),cl(x.w[1])]])}
+function dots(){$('dots').innerHTML=`<span>第 ${set+1} 組</span>`+[0,1,2,3,4].map(i=>{const a=A[i];return`<i class="${a===undefined?(i===n?'now':''):a===Q[set*5+i].c?'ok':'no'}">${a===undefined?i+1:a===Q[set*5+i].c?'✓':'✕'}</i>`}).join('');$('dots').setAttribute('aria-label',`第 ${set+1} 組，第 ${n+1} 題，共 5 題`)}
+function show(){const x=cur(),done=A[n]!==undefined;$('play').hidden=false;$('end').hidden=true;$('q1').hidden=done;$('q2').hidden=!done;dots();clues(x);$('no').value=set+1;if(done)reveal(x)}
+function reveal(x){const a=A[n],w=a===x.c;$('say').textContent=`${w?'猜對了':'猜錯了'}，三天後${x.c===1?'持平（'+sg(x.a)+'）':x.a>0?'漲 '+x.a.toFixed(1)+'%':'跌 '+Math.abs(x.a).toFixed(1)+'%'}`;
+ const ymd=s=>s.replace(/-/g,'/');$('who').textContent=`這是 ${x.n}（${x.s}，${x.g}），${ymd(x.d)} 收盤到 ${ymd(x.e)}。你猜${NAME[a]}。`;$('next').textContent=n<4?'下一題':'看成績';
+ const row=(t,b)=>`<div><span>${t}</span><span class="bar" role="img" aria-label="漲 ${b[0]}%，持平 ${b[1]}%，跌 ${b[2]}%">${[0,1,2].map(k=>`<span style="flex:${b[k]} 0 0;background:${COL[k]}">${NAME[k]} ${b[k]}%</span>`).join('')}</span></div>`;
+ $('base').innerHTML=row('<b>所有日子平均</b>',M.base.all)+x.g2.map(g=>row(M.label[g],M.base[g])).join('');
+ const gap=Math.max(...x.g2.map(g=>Math.max(...[0,1,2].map(k=>Math.abs(M.base[g][k]-M.base.all[k])))));$('basex').textContent=gap<=4?'這幾個線索跟平均都差不到 5 個百分點，單看任何一個都幫不上什麼忙。':`跟平均差最多的線索，差了 ${gap} 個百分點。比亂猜多一點資訊，但離「看得準」還很遠。`}
+function pick(a){if(A[n]!==undefined)return;const x=cur();A[n]=a;if(hist[key(x)]===undefined){hist[key(x)]=[a,x.c];try{localStorage.setItem('guess-game',JSON.stringify(hist))}catch{}}show();rec();$('say').focus({preventScroll:true});$('k').scrollIntoView({block:innerWidth<760?'start':'nearest'})}
+function rec(){const v=Object.values(hist).filter(Array.isArray),N=v.length;if(!N)return;const r=v.filter(x=>x[0]===x[1]).length,p=r/N,z=(p-1/3)/Math.sqrt(2/9/N);$('hh').textContent=`你答了 ${N} 題，對 ${r} 題（${Math.round(p*100)}%）`;
+ $('hx').textContent='閉著眼睛亂猜，平均會對 33%。'+(N<30?`題數還少，再答 ${30-N} 題比較看得出來是實力還是運氣。`:z>2?'你明顯比亂猜好。':z<-2?'你明顯比亂猜差，反過來做可能還好一點。':'目前跟亂猜分不出差別。')+'同一題只算第一次。';
+ $('hk').innerHTML=kv([0,1,2].map(k=>{const g=v.filter(x=>x[0]===k);return[`你猜「${NAME[k]}」的時候`,g.length?`${g.length} 次對 ${g.filter(x=>x[1]===k).length} 次`:'還沒猜過']}))}
+const right=()=>A.filter((a,i)=>a===Q[set*5+i].c).length;
+function end(){$('play').hidden=true;$('end').hidden=false;dots();const r=right();$('esay').textContent=`五題對 ${r} 題`;$('ex').textContent=['全錯也不容易，亂猜平均還會對 1 到 2 題。','亂猜平均會對 1 到 2 題，跟你差不多。','比亂猜好一點點，但五題還看不出是不是實力。','不錯，亂猜能對三題以上的機會大約五分之一。','很厲害，亂猜能對四題以上的機會大約 5%。','全對！亂猜全對的機會只有 0.4%。再來一組看看是不是運氣？'][r];
+ $('el').innerHTML=A.map((a,i)=>{const x=Q[set*5+i];return`<li><span>${a===x.c?'✓':'✕'}</span><span>${x.n}，${x.d.slice(0,7).replace('-',' 年 ').replace(' 0',' ')} 月，你猜${NAME[a]}</span><span class="${cl(x.a)}">${sg(x.a)}</span></li>`}).join('');$('ok').textContent='';$('pic').removeAttribute('src');scrollTo(0,0)}
+function go(k,q){set=((k%sets())+sets())%sets();n=q||0;show();scrollTo(0,0)}
+const rnd=()=>{const L=[...Array(sets()).keys()],f=L.filter(k=>k!==set&&hist[key(Q[k*5])]===undefined);return f.length?f[Math.floor(Math.random()*f.length)]:Math.floor(Math.random()*sets())};
+const text=()=>`三天後漲還是跌？第 ${set+1} 組，我五題對 ${right()} 題 ${A.map((a,i)=>a===Q[set*5+i].c?'⭕':'❌').join('')}\n不告訴你是哪一檔、哪一天，你來試試同一組？`;
+$('next').onclick=()=>{if(n<4){n++;show();scrollTo(0,0);$('k').scrollIntoView({block:'nearest'})}else end()};$('more').onclick=()=>{A=[];go(rnd())};
+$('jump').onclick=()=>{const k=Number($('no').value);if(Number.isInteger(k)&&k>=1&&k<=sets()){A=[];go(k-1)}else $('no').value=set+1};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('ok').textContent='已複製，貼給朋友比比看。'}catch{$('ok').textContent=text()}};
+$('mk').onclick=async()=>{try{await document.fonts.load('900 90px "Noto Sans TC"','三天後漲還是跌')}catch{}const c=document.createElement('canvas');c.width=c.height=1080;const g=c.getContext('2d'),tx=(t,x,y,s,al='left',w=900)=>{g.font=`${w} ${s}px "Noto Sans TC","PingFang TC",sans-serif`;g.fillStyle='#141414';g.textAlign=al;g.fillText(t,x,y)};
+ g.fillStyle='#ffd21f';g.fillRect(0,0,1080,1080);tx('三天後，漲還是跌？',70,140,72);tx(`第 ${set+1} 組`,70,205,36,'left',700);tx(`五題對 ${right()} 題`,70,480,150);
+ g.lineWidth=8;g.strokeStyle='#141414';A.forEach((a,i)=>{const x=70+i*192,y=570,o=a===Q[set*5+i].c;g.fillStyle=o?'#141414':'#fff';g.fillRect(x,y,172,172);g.strokeRect(x,y,172,172);g.strokeStyle=o?'#ffd21f':'#141414';g.lineWidth=18;g.beginPath();if(o){g.moveTo(x+42,y+90);g.lineTo(x+76,y+124);g.lineTo(x+132,y+54)}else{g.moveTo(x+50,y+50);g.lineTo(x+122,y+122);g.moveTo(x+122,y+50);g.lineTo(x+50,y+122)}g.stroke();g.lineWidth=8;g.strokeStyle='#141414'});
+ tx('真實台股，不告訴你是哪一檔、哪一天',70,880,40,'left',700);tx('亂猜平均對 1.7 題，你呢？',70,960,52);$('pic').src=c.toDataURL('image/png');$('ok').textContent='長按圖片（電腦按右鍵）就能儲存，存不了就截圖。'};
+const ro=new ResizeObserver(()=>{if(Q.length&&!$('play').hidden)clues(cur())});ro.observe($('k'));
+const hash=()=>{const m=location.hash.match(/^#g(\d+)$/);return m&&+m[1]>=1&&+m[1]<=sets()?+m[1]-1:null};
+addEventListener('hashchange',()=>{const k=Q.length?hash():null;if(k!==null){A=[];go(k)}});
+const boot=async d=>{try{const r=await fetch('rounds.json');if(!r.ok)throw 0;const j=await r.json();M=j.meta;Q=j.q;
+ $('pick').innerHTML=[['漲','超過 '+M.th+'%'],['持平',half()],['跌','超過 '+M.th+'%']].map(([a,b],k)=>`<button type="button" data-a="${k}" style="background:${COL[k]}">${a}<small>${b}</small></button>`).join('');$('pick').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.a)};
+ $('s1').textContent=`${M.stocks} 檔大家熟悉的台股，日期在 ${M.from_.slice(0,4)} 到 ${M.to.slice(0,4)} 年之間。股票和日期都由電腦隨機抽，沒有挑過答案。`;$('s2').textContent=`漲跌超過 ${M.th}% 才算漲或跌，其他算持平，這樣三種結果大約各佔三分之一。`;
+ const k=d?.k?Q.findIndex((x,i)=>i%5===0&&key(x)===d.k):-1;if(k>=0&&Array.isArray(d.A)&&d.n>=0&&d.n<5){A=d.A.map(a=>a===null?undefined:a);go(k/5,d.n);if(d.e)end()}else go(hash()??rnd());rec()}catch{$('sub').textContent='題目沒有載入成功，請重新整理再試一次。'}};
+boot();
+}</script></body></html>
