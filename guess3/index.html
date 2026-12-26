@@ -43,6 +43,7 @@ input{font:inherit;font-weight:700;width:86px;height:48px;border:3px solid var(-
 <div class="row"><label for="no" style="font-weight:700">跟朋友玩同一組：第</label><input id="no" type="number" inputmode="numeric" min="1"><span style="font-weight:700">組</span><button id="jump" type="button">去這組</button></div>
 </main>
 <section class="dark"><div class="in"><h2 id="hh">你的紀錄</h2><p id="hx">答完第一題就會開始累積。</p><dl class="kv" id="hk" style="max-width:420px"></dl>
+<h2 style="margin-top:26px">再玩另一個</h2><p>真實股價 30 秒跑完一年，自己決定什麼時候買賣。</p><p><a href="../timing/">你抓得準買賣點嗎？</a></p>
 <h2 style="margin-top:26px">題目怎麼來的</h2><ul><li id="s1"></li><li id="s2"></li><li>線索都是當天收盤後就已經公開的資料。月營收法定 10 日前公布，這裡過了 12 日才當作已公布。</li><li>K 線把配息還原，並換算成倍數，所以看不到真正的股價。</li><li>歷史統計和題目用的是同一批股票和期間，相鄰幾天的走勢也會重疊。差幾個百分點，不代表線索真的有用。</li><li>股票都是現在還有名的公司，倒閉或下市的不在裡面。</li><li>資料來源：Yahoo Finance（股價）、FinMind（法人、月營收）。這是遊戲，不是投資建議。</li></ul></div></section>
 <script>{
 const $=i=>document.getElementById(i),NAME=['漲','持平','跌'],COL=['var(--red)','var(--flat)','var(--green)'],SHOW=60;
